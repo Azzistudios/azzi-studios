@@ -569,6 +569,30 @@
       ],
       "destination": "/project-sayidaty-rich-wife",
       "permanent": true
+    },
+    {
+      "source": "/project",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "vanessa-dammous-glass-over-clay"
+        }
+      ],
+      "destination": "/project-vanessa-dammous-glass-over-clay",
+      "permanent": true
+    },
+    {
+      "source": "/project.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "vanessa-dammous-glass-over-clay"
+        }
+      ],
+      "destination": "/project-vanessa-dammous-glass-over-clay",
+      "permanent": true
     }
   ],
   "headers": [

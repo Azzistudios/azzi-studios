@@ -4,7 +4,7 @@
 
   <url>
     <loc>https://azzistudios.com/</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -184,6 +184,16 @@
       <image:loc>https://azzistudios.com/brand_assets/og/nara-social-media.jpg</image:loc>
       <image:title>Nara — Social Media</image:title>
       <image:caption>Social media management for Nara by Azzi Studios, a Beirut-based creative studio.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azzistudios.com/project-vanessa-dammous-glass-over-clay</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azzistudios.com/brand_assets/og/vanessa-dammous-glass-over-clay.jpg</image:loc>
+      <image:title>Vanessa Dammous — Glass over Clay</image:title>
+      <image:caption>Product photography for Vanessa Dammous by Azzi Studios, a Beirut-based creative studio.</image:caption>
     </image:image>
   </url>
   <url>
