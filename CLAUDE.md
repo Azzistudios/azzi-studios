@@ -71,6 +71,20 @@ A picture in `IMGS` needs a file in every `thumbs*` and `mz/*` folder at the sam
 relative path. Convert to sRGB and embed the profile. Turn images upright from
 their orientation tag before resizing. Finished, edited images only.
 
+### YUNG, THE LIST 2026: never cropped
+
+YUNG's usage rules bar any crop or edit and fix the order of the pictures.
+`Project24_Yung_TheList` therefore stays out of `IMGS`, `PROJECT_PAGE`, the
+mosaic and every cropped cell, and has no `mz/` files and no 1200x630 share
+image (the page uses the site default).
+- Home and About show it as one `.gal-row--whole` tile: the cover at 4:5 with
+  `object-fit:contain`. The gallery script lifts that row out before it rebuilds
+  the work page and puts it back after the first grid.
+- `project-yung-the-list.html` carries an explicit `layout` in its `PROJECTS`
+  entry: YUNG's order, and each quote spread (one picture cut in two) as a
+  `joined` pair with no gap, side by side on phones too.
+- Web copies are proportional downscales only.
+
 ## The mosaic
 
 - Hover swaps a cell's picture. A click on a picture opens its project

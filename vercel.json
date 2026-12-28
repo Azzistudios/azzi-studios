@@ -622,6 +622,30 @@
       "source": "/project-vanessa-dammous-glass-over-clay",
       "destination": "/project-caravan-glass-over-clay",
       "permanent": true
+    },
+    {
+      "source": "/project",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "yung-the-list"
+        }
+      ],
+      "destination": "/project-yung-the-list",
+      "permanent": true
+    },
+    {
+      "source": "/project.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "yung-the-list"
+        }
+      ],
+      "destination": "/project-yung-the-list",
+      "permanent": true
     }
   ],
   "headers": [

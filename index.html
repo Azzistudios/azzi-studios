@@ -961,6 +961,11 @@ body.entered .gal-cell{opacity:1;transform:none}
 .gal-row--6 .gal-cell-img{aspect-ratio:1/1}
 
 /* ── Varied project layouts — minimal editorial mix ── */
+/* WHOLE — one picture shown uncropped at its own 4:5 (YUNG). */
+.gal-row--whole{grid-template-columns:minmax(0,1fr);padding:2rem 0 1rem}
+.gal-row--whole .gal-cell{max-width:none;width:auto;justify-self:center}
+.whole-window{aspect-ratio:4/5;height:min(82vh,calc(92vw * 5 / 4));max-width:92vw}
+.whole-window img{width:100%;height:100%;object-fit:contain;display:block;transform:none !important}
 /* SOLO — single landscape hero with slow drift */
 .gal-row--solo{grid-template-columns:1fr;padding:2rem 0 1rem}
 .gal-row--solo .gal-cell{max-width:none;width:100%;justify-self:stretch}
@@ -1666,6 +1671,16 @@ fbq('track', 'PageView');
       </a>
     </div>
 
+    <!-- YUNG — shown WHOLE (4:5, contain). YUNG's usage rules bar any
+         crop, so this project stays out of IMGS, the mosaic and the
+         cropped grid cells; the gallery script re-inserts this row. -->
+    <div class="gal-row gal-row--whole">
+      <a href="project-yung-the-list.html" class="gal-cell gal-cell--whole">
+        <div class="whole-window"><img decoding="async" src="thumbs-xl/Project24_Yung_TheList/AZZISTUDIOS_Yung_TheList_2026_01.jpg" width="1500" height="1875" alt="YUNG — THE LIST 2026 — cover with actor Alexander Uloom, set design and art direction by Azzi Studios, Beirut-based creative studio" loading="lazy"></div>
+        <div class="gal-cell-cap">YUNG — THE LIST 2026</div>
+      </a>
+    </div>
+
     <!-- LIST view -->
     <div class="gal-list-mode">
       <a href="project-plastik-roadster.html"><span>Plastik — Roadster</span><span class="cat">Campaign Production</span></a>
@@ -1681,6 +1696,7 @@ fbq('track', 'PageView');
       <a href="project-nara-in-your-skin.html"><span>Nara — In Your Skin</span><span class="cat">Campaign Production</span></a>
       <a href="project-nara-social-media.html"><span>Nara — Social Media</span><span class="cat">Social Media Management</span></a>
       <a href="project-caravan-glass-over-clay.html"><span>Caravan — Glass over Clay</span><span class="cat">Visual Content</span></a>
+      <a href="project-yung-the-list.html"><span>YUNG — THE LIST 2026</span><span class="cat">Set Design &amp; Art Direction</span></a>
     </div>
 
   </div>
@@ -2985,6 +3001,8 @@ function buildRoom() {
     const id = projectIdFrom(a.getAttribute('href'));
     const img = a.querySelector('img');
     if (!id || !img) return;
+    // No hover preview for a --whole tile: the preview box crops.
+    if (a.classList.contains('gal-cell--whole')) return;
     const src = img.getAttribute('src') || '';
     // Tiles now ship 440px thumbs/ srcs (full-size static srcs were
     // wasted preload bandwidth) — accept either prefix here.
@@ -3499,6 +3517,9 @@ function whenEntered(fn){
   // pattern of blocks, each: [carousel] → [full picture] → [grid].
   // Block 1's carousel is the Asteri hero (the kept .gal-row--hero);
   // every following block builds its own reel from the next project.
+  // Rows marked --whole (YUNG) are kept exactly as authored: lifted out
+  // here, put back after block 1's grid. They never enter `projects`.
+  const wholeRows = Array.from(gallery.querySelectorAll('.gal-row--whole'));
   gallery.querySelectorAll('.gal-row:not(.gal-row--hero)').forEach(r => r.remove());
 
   // While the 3D room is still in front, the work page sits hidden
@@ -3703,6 +3724,7 @@ function whenEntered(fn){
     if (chunk.length) {
       const slots = block === 1 ? GRID1_SLOTS : GRID2_SLOTS;
       add(buildGrid(chunk, slots, block === 1, block !== 1));
+      if (block === 1) wholeRows.forEach(add);
     } else break;
   }
 
