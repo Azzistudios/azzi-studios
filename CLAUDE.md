@@ -93,10 +93,27 @@ image (the page uses the site default).
 
 ## The Instagram row
 
-Home page, above the footer (`.ig`), full width: twelve posts from the top (nine under 1500 px, six under 1200 px) of @azzistudios, each
-linking to its post. Static 720x900 JPGs in `brand_assets/instagram/`, refreshed
-by hand when Marc asks. Every tile and picture is 4:5, so nothing is cropped in
-the row; a reel's picture is the centre 4:5 of its cover.
+Home page, above the footer (`.ig`), full width: twelve posts on wide screens
+(nine under 1500 px, six under 1200 px, three by two on phones), each linking to
+its post.
+
+- **The first three tiles are pinned by hand** (`data-ig="pin"` in `index.html`,
+  pictures in `brand_assets/instagram/`). The Instagram API does not report pins
+  or a hand-arranged grid, so these stay ours. The YUNG cover is one of them and
+  keeps `ig__tile--whole`: it must never be cropped.
+- **The other nine update by themselves.** `.github/workflows/instagram.yml` runs
+  `scripts/instagram_feed.py` every hour: it reads the newest posts (newest
+  first, pinned ones skipped), saves each cover whole at 720 px wide into
+  `brand_assets/instagram/feed/<media id>.jpg`, writes
+  `brand_assets/instagram/feed.json` and commits when something changed. A small
+  script under the section swaps the tiles in from that file.
+- **The nine tiles written in `index.html` are the fallback.** No file, a bad
+  file or fewer than six posts leaves them as they are.
+- **The key** is the repository secret `IG_ACCESS_TOKEN` (Instagram API with
+  Instagram Login, long-lived, 60 days). It is never in the repo, a log or a
+  chat. A weekly job renews it; if Instagram hands back a different key the job
+  stores it only when `IG_SECRETS_PAT` exists, otherwise it fails with a notice.
+- The bot commits to `main`: pull before every edit.
 
 ## The mosaic
 
