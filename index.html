@@ -1283,7 +1283,7 @@ body.entered .archive-cell{opacity:1;transform:none}
   font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;
 }
 /* ── INSTAGRAM row — above the footer ── */
-.ig{max-width:1200px;margin:0 auto;padding:1rem 2rem 4.5rem}
+.ig{padding:1rem 2rem 4.5rem}  /* full width, aligned with the footer */
 .ig__head{
   display:flex;justify-content:space-between;align-items:baseline;
   margin-bottom:0.9rem;
@@ -1291,7 +1291,12 @@ body.entered .archive-cell{opacity:1;transform:none}
 }
 .ig__head a{color:#111;border-bottom:1px solid rgba(17,17,17,0.3);padding-bottom:1px;transition:opacity 0.2s}
 .ig__head a:hover{opacity:0.45}
-.ig__row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.ig__row{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px}
+/* Narrower desktops keep six tiles so they do not get too small. */
+@media(max-width:1200px){
+  .ig__row{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .ig__tile:nth-child(n+7){display:none}
+}
 .ig__tile{display:block;aspect-ratio:4/5;overflow:hidden;background:#F3F3F3}
 .ig__tile img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity 0.3s}
 .ig__tile--whole img{object-fit:contain}
@@ -1856,7 +1861,7 @@ fbq('track', 'PageView');
     <p class="reviews__source"><a href="https://maps.google.com/?cid=13269089547204844255" target="_blank" rel="noopener">All reviews on Google</a></p>
   </section>
 
-  <!-- INSTAGRAM — six posts from the top of @azzistudios, each opening
+  <!-- INSTAGRAM — nine posts from the top of @azzistudios, each opening
        the post. Static files in brand_assets/instagram/, refreshed by
        hand. Every tile is 4:5 and so is every picture: nothing is cropped
        here (the YUNG cover must never be). -->
@@ -1869,6 +1874,9 @@ fbq('track', 'PageView');
       <a class="ig__tile" href="https://www.instagram.com/reel/DhcyZszuF47/" target="_blank" rel="noopener"><img src="brand_assets/instagram/backstage-result.jpg" width="720" height="900" alt="Backstage and result reel from the Nara summer shoot by Azzi Studios" loading="lazy" decoding="async"></a>
       <a class="ig__tile" href="https://www.instagram.com/p/DhXdmNyTCH1/" target="_blank" rel="noopener"><img src="brand_assets/instagram/christmas.jpg" width="720" height="900" alt="Azzi Studios Christmas card" loading="lazy" decoding="async"></a>
       <a class="ig__tile" href="https://www.instagram.com/reel/DhU_cxOtcfQ/" target="_blank" rel="noopener"><img src="brand_assets/instagram/yung-set.jpg" width="720" height="900" alt="On set for YUNG THE LIST 2026 in a Beirut salon" loading="lazy" decoding="async"></a>
+      <a class="ig__tile" href="https://www.instagram.com/p/Df2reX5ju6v/" target="_blank" rel="noopener"><img src="brand_assets/instagram/eloria-launch.jpg" width="720" height="900" alt="Eloria launch campaign, creative direction and set design by Azzi Studios" loading="lazy" decoding="async"></a>
+      <a class="ig__tile" href="https://www.instagram.com/p/Dg7fFG1CPb6/" target="_blank" rel="noopener"><img src="brand_assets/instagram/said-on-set.jpg" width="720" height="900" alt="Things we said on set this year, a post by Azzi Studios" loading="lazy" decoding="async"></a>
+      <a class="ig__tile" href="https://www.instagram.com/p/DgMqvqSjp30/" target="_blank" rel="noopener"><img src="brand_assets/instagram/crossword.jpg" width="720" height="900" alt="The Azzi crossword, a post by Azzi Studios" loading="lazy" decoding="async"></a>
     </div>
   </section>
 

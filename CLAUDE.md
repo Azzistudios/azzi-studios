@@ -93,7 +93,7 @@ image (the page uses the site default).
 
 ## The Instagram row
 
-Home page, above the footer (`.ig`): six posts from the top of @azzistudios, each
+Home page, above the footer (`.ig`), full width: nine posts from the top of @azzistudios, each
 linking to its post. Static 720x900 JPGs in `brand_assets/instagram/`, refreshed
 by hand when Marc asks. Every tile and picture is 4:5, so nothing is cropped in
 the row; a reel's picture is the centre 4:5 of its cover.
