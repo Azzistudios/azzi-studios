@@ -36,9 +36,8 @@
 <meta name="twitter:description" content="Month-to-month management of @naraelixir by Azzi Studios: strategy, calendar, carousels, reels and stories. Median post engagement rate went from 1.1% to 5.1% in month one.">
 <meta name="twitter:image" content="https://azzistudios.com/brand_assets/og/nara-social-media.jpg">
 
-<!-- Resource hints — open TCP/TLS to ImgBB + Cloudinary before
+<!-- Resource hints — open TCP/TLS to the font hosts before
      the first image asks for them. Saves ~100-300ms on the LCP. -->
-<link rel="preconnect" href="https://i.ibb.co" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="dns-prefetch" href="https://player.cloudinary.com">
@@ -657,6 +656,16 @@ body[data-ov-panel="services"] .ov-close{top:calc(55vh + 0.5rem)}
 .ov-about .ova-meta > div + div{margin-top:2.5rem}
 [data-panel="services"] .ova-meta .ov-body{max-width:26rem}
 .ov-about .ova-col{margin-left:calc(20vw - 7.5rem - max(0px, (100vw - 1040px) / 2))}
+/* Laptops and landscape tablets: the two columns would run into each
+   other, so the long facts line wraps and, below 1200px, each column
+   keeps to its own half. */
+@media(min-width:769px) and (max-width:1365px){
+  .ov-about .ov-facts{white-space:normal;max-width:22rem}
+}
+@media(min-width:769px) and (max-width:1199px){
+  .ov-about .ova-col{margin-left:0;padding-right:2rem}
+  .ov-about .ova-meta{margin-left:0}
+}
 [data-panel="about"] .ova-studio{margin-top:2rem}
 .ova-lead{
   font-family:'Space Mono',monospace;
@@ -881,7 +890,21 @@ body[data-ov-panel="services"] .ov-close{top:calc(55vh + 0.5rem)}
   "headline": "Nara — Social Media",
   "description": "Nara — Social Media (2026) — month-to-month social media management for the body care brand Nara: strategy, content calendar, carousels, reels and stories by Azzi Studios, a creative studio in Beirut.",
   "url": "https://azzistudios.com/project-nara-social-media",
-  "image": "https://azzistudios.com/brand_assets/og/nara-social-media.jpg",
+  "image": [
+    "https://azzistudios.com/brand_assets/og/nara-social-media.jpg",
+    "https://azzistudios.com/images-hd/nara-social-media-01.webp",
+    "https://azzistudios.com/images-hd/nara-social-media-02.webp",
+    "https://azzistudios.com/images-hd/nara-social-media-03.webp",
+    "https://azzistudios.com/images-hd/nara-social-media-04.webp",
+    "https://azzistudios.com/images-hd/nara-social-media-05.webp",
+    "https://azzistudios.com/images-hd/nara-social-media-06.webp",
+    "https://azzistudios.com/images-hd/nara-social-media-07.webp",
+    "https://azzistudios.com/images-hd/nara-social-media-08.webp",
+    "https://azzistudios.com/images-hd/nara-social-media-09.webp",
+    "https://azzistudios.com/images-hd/nara-social-media-10.webp",
+    "https://azzistudios.com/images-hd/nara-social-media-11.webp",
+    "https://azzistudios.com/images-hd/nara-social-media-12.webp"
+  ],
   "creator": {
     "@type": "Organization",
     "name": "Azzi Studios",
@@ -899,7 +922,28 @@ body[data-ov-panel="services"] .ov-close{top:calc(55vh + 0.5rem)}
   "locationCreated": {
     "@type": "Place",
     "name": "Beirut, Lebanon"
-  }
+  },
+  "about": "Nara"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Work",
+      "item": "https://azzistudios.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Nara — Social Media",
+      "item": "https://azzistudios.com/project-nara-social-media"
+    }
+  ]
 }
 </script>
 <!-- Meta Pixel Code — gated by the same consent + self-exclusion
@@ -935,11 +979,11 @@ fbq('track', 'PageView');
    Info button lives INSIDE the nav so the scroll-aware fade
    catches title + button together. -->
 <nav class="nav" id="nav">
-  <a href="index.html" class="nav-logo" onclick="sessionStorage.removeItem('azzi_entered')">azzi studios</a>
+  <a href="/" class="nav-logo" onclick="sessionStorage.removeItem('azzi_entered')">azzi studios</a>
   <span class="nav-center" id="navTitle"></span>
   <button type="button" class="info-btn-float" id="infoBtn" aria-expanded="false">Info</button>
   <div class="nav-right">
-    <a href="index.html">Work</a>
+    <a href="/">Work</a>
     <button class="nav-link" type="button" data-panel="about">About</button>
     <button class="nav-link" type="button" data-panel="services">Services</button>
     <button class="nav-link" type="button" data-panel="contact">Contact</button>
@@ -949,8 +993,8 @@ fbq('track', 'PageView');
 
 <!-- ══ MOBILE MENU — opens via the nav hamburger on phones ══ -->
 <div class="mob-menu" id="mobMenu" aria-hidden="true">
-  <a href="index.html" class="mob-menu__top" onclick="sessionStorage.removeItem('azzi_entered')">azzi studios</a>
-  <a href="index.html">Work</a>
+  <a href="/" class="mob-menu__top" onclick="sessionStorage.removeItem('azzi_entered')">azzi studios</a>
+  <a href="/">Work</a>
   <button class="nav-link" type="button" data-panel="about">About</button>
   <button class="nav-link" type="button" data-panel="services">Services</button>
   <button class="nav-link" type="button" data-panel="contact">Contact</button>
@@ -978,7 +1022,8 @@ fbq('track', 'PageView');
             <b>Founded:</b> 2024<br>
             <b>Based:</b> Beirut, Lebanon<br>
             <b>Specializing:</b> Fashion, Luxury, Beauty, Jewellery,<br>Lifestyle, Gastronomy, Spirits, Automotive, Culture &amp; Arts<br>
-            <b>Working:</b> Beirut and the region
+            <b>Working:</b> Beirut and the region<br>
+            <b>More:</b> <a href="/about">About the studio</a>, <a href="/faq">questions and answers</a>
           </p>
         </div>
       </div>
@@ -1002,19 +1047,19 @@ fbq('track', 'PageView');
 
       <div class="ova-meta ova-meta--1">
         <div>
-          <div class="ov-label">Campaign Production</div>
+          <div class="ov-label"><a href="/campaign-production" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(17,17,17,0.3)">Campaign Production</a></div>
           <p class="ov-body">Creative Direction &middot; Art Direction &middot; Photography &middot; Videography &middot; Set Design &middot; 360 Campaigns &middot; Model Shoots &middot; Music Videos</p>
         </div>
         <div>
-          <div class="ov-label">Visual Content</div>
+          <div class="ov-label"><a href="/visual-content" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(17,17,17,0.3)">Visual Content</a></div>
           <p class="ov-body">Product Photography &middot; Model Shoots &middot; Lookbooks &middot; Reels &middot; Monthly Content Production</p>
         </div>
         <div>
-          <div class="ov-label">Visual Identity</div>
+          <div class="ov-label"><a href="/visual-identity" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(17,17,17,0.3)">Visual Identity</a></div>
           <p class="ov-body">Logo &middot; Typography &middot; Colour System &middot; Brand Guidelines &middot; Packaging Design</p>
         </div>
         <div>
-          <div class="ov-label">Social Media Management</div>
+          <div class="ov-label"><a href="/social-media" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(17,17,17,0.3)">Social Media Management</a></div>
           <p class="ov-body">Content Strategy &middot; Content Calendars &middot; Community Management &middot; Account Growth &middot; Paid Social &middot; Analytics &amp; Reporting</p>
         </div>
       </div>
@@ -1062,8 +1107,27 @@ fbq('track', 'PageView');
       <h2 class="proj-case__label">Outcome</h2>
       <p class="proj-case__body">In the first month the median engagement rate of a post went from 1.1% to 5.1%, saves per post from 2.9 to 5.1, and comments from 3 in August to 40 in September. Strategy, content calendar, design and animation by Azzi Studios. Figures: Instagram insights, September 2026 against June to August 2026.</p>
     </div>
+    <div class="proj-case__row">
+      <h2 class="proj-case__label">Service</h2>
+      <p class="proj-case__body"><a href="/social-media" style="border-bottom:1px solid rgba(17,17,17,0.25);padding-bottom:1px">Social media management in Beirut</a></p>
+    </div>
   </section>
 </main>
+<!-- The same pictures for crawlers and browsers that run no script. -->
+<noscript>
+  <img src="/images-hd/nara-social-media-01.webp" alt="Nara — Social Media — social media management by Azzi Studios, picture 1" loading="lazy">
+  <img src="/images-hd/nara-social-media-02.webp" alt="Nara — Social Media — social media management by Azzi Studios, picture 2" loading="lazy">
+  <img src="/images-hd/nara-social-media-03.webp" alt="Nara — Social Media — social media management by Azzi Studios, picture 3" loading="lazy">
+  <img src="/images-hd/nara-social-media-04.webp" alt="Nara — Social Media — social media management by Azzi Studios, picture 4" loading="lazy">
+  <img src="/images-hd/nara-social-media-05.webp" alt="Nara — Social Media — social media management by Azzi Studios, picture 5" loading="lazy">
+  <img src="/images-hd/nara-social-media-06.webp" alt="Nara — Social Media — social media management by Azzi Studios, picture 6" loading="lazy">
+  <img src="/images-hd/nara-social-media-07.webp" alt="Nara — Social Media — social media management by Azzi Studios, picture 7" loading="lazy">
+  <img src="/images-hd/nara-social-media-08.webp" alt="Nara — Social Media — social media management by Azzi Studios, picture 8" loading="lazy">
+  <img src="/images-hd/nara-social-media-09.webp" alt="Nara — Social Media — social media management by Azzi Studios, picture 9" loading="lazy">
+  <img src="/images-hd/nara-social-media-10.webp" alt="Nara — Social Media — social media management by Azzi Studios, picture 10" loading="lazy">
+  <img src="/images-hd/nara-social-media-11.webp" alt="Nara — Social Media — social media management by Azzi Studios, picture 11" loading="lazy">
+  <img src="/images-hd/nara-social-media-12.webp" alt="Nara — Social Media — social media management by Azzi Studios, picture 12" loading="lazy">
+</noscript>
 
 <script src="main.js"></script>
 <script>
@@ -1262,7 +1326,7 @@ const PROJECTS = {
   'peachpuff-summer': {
     title: 'Summer Shoot',
     client: 'Peachpuff Agency',
-    year: '2025',
+    year: '2024',
     discipline: 'Set design & props mastering',
     credits: [
       { role: 'Photographer & Editor', name: '@francescamatta_' },
@@ -1428,7 +1492,7 @@ const PROJECTS = {
     // few pairs so they're ready the moment the user starts scrolling.
     const load = eager ? '' : ' loading="lazy"';
     const prio = eager ? ' fetchpriority="high"' : '';
-    return `<img class="${cls}" src="${esc(src)}" alt="${esc(p.client)} — ${esc(p.title)} — by Azzi Studios"${load}${prio} decoding="async">`;
+    return `<img class="${cls}" src="${esc(src)}" alt="${esc(p.client)} — ${esc(p.title)} — ${esc(p.discipline.toLowerCase())} by Azzi Studios"${load}${prio} decoding="async">`;
   }
 
   const footer = `
@@ -1449,7 +1513,7 @@ const PROJECTS = {
     root.innerHTML = `
       <div class="proj-404">
         <p>Project not found.</p>
-        <a href="index.html">Back</a>
+        <a href="/">Back</a>
       </div>
       ${footer}`;
     return;
@@ -1495,7 +1559,7 @@ const PROJECTS = {
   const ld = document.createElement('script');
   ld.type = 'application/ld+json';
   ld.textContent = JSON.stringify(ldjson, null, 2);
-  document.head.appendChild(ld);
+  if (typeof window.__PROJECT_ID__ !== 'string') document.head.appendChild(ld);
 
   // ── Nav-center reads "CLIENT · TITLE" — replaces the
   //    "Creative Studio" label used on every other page. ──
@@ -1609,13 +1673,15 @@ const PROJECTS = {
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
       if (infoPanel.classList.contains('open')) return;
       if (document.body.classList.contains('ov-open')) return;
-      const ids = Object.keys(PROJECTS);
+      // Every published project, same order on every page (each page
+      // carries its own copy of PROJECTS, so its keys are not the list).
+      const ids = ['nara-in-your-skin', 'nara-social-media', 'yung-the-list', 'caravan-glass-over-clay', 'sayidaty-rich-wife', 'plastik-roadster', 'plastik-asteri', 'eloria-launch', 'peachpuff-summer', 'ambiance-xmas', 'ambiance-seasons', 'ambiance-emozee', 'pinch-moi-garden'];
       const cur = ids.indexOf(id);
       if (cur < 0) return;
       const next = e.key === 'ArrowLeft'
         ? (cur - 1 + ids.length) % ids.length
         : (cur + 1) % ids.length;
-      window.location.href = `project.html?id=${ids[next]}`;
+      window.location.href = `/project-${ids[next]}`;
     }
   });
 
@@ -1842,19 +1908,17 @@ const PROJECTS = {
 document.addEventListener('contextmenu', e => { if (e.target.tagName === 'IMG') e.preventDefault(); });
 document.addEventListener('dragstart',   e => { if (e.target.tagName === 'IMG') e.preventDefault(); });
 
-// ══ ANONYMIZE IMAGE ALT TEXT ════════════════════════════════════
-// Set every image's alt to "Image N" so the working filename never
-// appears in the saved-as dialog or accessibility tree. Runs once
-// after render — no MutationObserver, which was firing on every DOM
-// change (including scroll transitions) and causing jank.
+// ══ IMAGE ALT TEXT ══════════════════════════════════════════════
+// The renderer writes client, project and role into each alt; this
+// only numbers them so no two are the same. File names never show.
 (function () {
   let n = 0;
   document.querySelectorAll('main img').forEach(img => {
     n++;
-    img.alt = 'Image ' + n;
+    img.alt += ', picture ' + n;
   });
 })();
 </script>
-<script defer src="/enhance.js?v=5"></script>
+<script defer src="/enhance.js?v=6"></script>
 </body>
 </html>

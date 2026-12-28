@@ -36,9 +36,8 @@
 <meta name="twitter:description" content="A project by Azzi Studios — a Beirut-based creative studio producing campaigns, visual content, visual identity and social media for fashion, beauty, lifestyle and hospitality brands." id="twitter-description">
 <meta name="twitter:image" content="https://azzistudios.com/brand_assets/og-image.png" id="twitter-image">
 
-<!-- Resource hints — open TCP/TLS to ImgBB + Cloudinary before
+<!-- Resource hints — open TCP/TLS to the font hosts before
      the first image asks for them. Saves ~100-300ms on the LCP. -->
-<link rel="preconnect" href="https://i.ibb.co" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="dns-prefetch" href="https://player.cloudinary.com">
@@ -640,6 +639,16 @@ body[data-ov-panel="services"] .ov-close{top:calc(55vh + 0.5rem)}
 .ov-about .ova-meta > div + div{margin-top:2.5rem}
 [data-panel="services"] .ova-meta .ov-body{max-width:26rem}
 .ov-about .ova-col{margin-left:calc(20vw - 7.5rem - max(0px, (100vw - 1040px) / 2))}
+/* Laptops and landscape tablets: the two columns would run into each
+   other, so the long facts line wraps and, below 1200px, each column
+   keeps to its own half. */
+@media(min-width:769px) and (max-width:1365px){
+  .ov-about .ov-facts{white-space:normal;max-width:22rem}
+}
+@media(min-width:769px) and (max-width:1199px){
+  .ov-about .ova-col{margin-left:0;padding-right:2rem}
+  .ov-about .ova-meta{margin-left:0}
+}
 [data-panel="about"] .ova-studio{margin-top:2rem}
 .ova-lead{
   font-family:'Space Mono',monospace;
@@ -889,11 +898,11 @@ fbq('track', 'PageView');
    Info button lives INSIDE the nav so the scroll-aware fade
    catches title + button together. -->
 <nav class="nav" id="nav">
-  <a href="index.html" class="nav-logo" onclick="sessionStorage.removeItem('azzi_entered')">azzi studios</a>
+  <a href="/" class="nav-logo" onclick="sessionStorage.removeItem('azzi_entered')">azzi studios</a>
   <span class="nav-center" id="navTitle"></span>
   <button type="button" class="info-btn-float" id="infoBtn" aria-expanded="false">Info</button>
   <div class="nav-right">
-    <a href="index.html">Work</a>
+    <a href="/">Work</a>
     <button class="nav-link" type="button" data-panel="about">About</button>
     <button class="nav-link" type="button" data-panel="services">Services</button>
     <button class="nav-link" type="button" data-panel="contact">Contact</button>
@@ -903,8 +912,8 @@ fbq('track', 'PageView');
 
 <!-- ══ MOBILE MENU — opens via the nav hamburger on phones ══ -->
 <div class="mob-menu" id="mobMenu" aria-hidden="true">
-  <a href="index.html" class="mob-menu__top" onclick="sessionStorage.removeItem('azzi_entered')">azzi studios</a>
-  <a href="index.html">Work</a>
+  <a href="/" class="mob-menu__top" onclick="sessionStorage.removeItem('azzi_entered')">azzi studios</a>
+  <a href="/">Work</a>
   <button class="nav-link" type="button" data-panel="about">About</button>
   <button class="nav-link" type="button" data-panel="services">Services</button>
   <button class="nav-link" type="button" data-panel="contact">Contact</button>
@@ -1114,7 +1123,7 @@ const PROJECTS = {
   'peachpuff-summer': {
     title: 'Summer Shoot',
     client: 'Peachpuff Agency',
-    year: '2025',
+    year: '2024',
     discipline: 'Set design & props mastering',
     credits: [
       { role: 'Photographer & Editor', name: '@francescamatta_' },
@@ -1301,7 +1310,7 @@ const PROJECTS = {
     root.innerHTML = `
       <div class="proj-404">
         <p>Project not found.</p>
-        <a href="index.html">Back</a>
+        <a href="/">Back</a>
       </div>
       ${footer}`;
     return;
@@ -1708,6 +1717,6 @@ document.addEventListener('dragstart',   e => { if (e.target.tagName === 'IMG') 
   });
 })();
 </script>
-<script defer src="/enhance.js?v=5"></script>
+<script defer src="/enhance.js?v=6"></script>
 </body>
 </html>

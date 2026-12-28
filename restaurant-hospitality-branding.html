@@ -83,13 +83,13 @@
       "@type": "ListItem",
       "position": 2,
       "name": "Services",
-      "item": "https://azzistudios.com/services.html"
+      "item": "https://azzistudios.com/services"
     },
     {
       "@type": "ListItem",
       "position": 3,
       "name": "Restaurant & Hospitality Branding in Lebanon",
-      "item": "https://azzistudios.com/restaurant-hospitality-branding.html"
+      "item": "https://azzistudios.com/restaurant-hospitality-branding"
     }
   ]
 }
@@ -301,58 +301,59 @@ fbq('track', 'PageView');
 </head>
 <body>
 <nav class="nav">
-  <a href="index.html" class="nav-logo" onclick="sessionStorage.removeItem('azzi_entered')">azzi studios</a>
-  <a href="index.html" class="nav-center" onclick="sessionStorage.removeItem('azzi_entered')">Creative Studio</a>
+  <a href="/" class="nav-logo" onclick="sessionStorage.removeItem('azzi_entered')">azzi studios</a>
+  <a href="/" class="nav-center" onclick="sessionStorage.removeItem('azzi_entered')">Creative Studio</a>
   <div class="nav-right">
-    <a href="index.html">Work</a>
-    <a href="index.html?panel=about">About</a>
-    <a href="index.html?panel=services">Services</a>
-    <a href="index.html?panel=contact">Contact</a>
+    <a href="/">Work</a>
+    <a href="/?panel=about">About</a>
+    <a href="/?panel=services">Services</a>
+    <a href="/?panel=contact">Contact</a>
   </div>
   <button class="nav-ham" id="ham" aria-label="Menu"><span></span><span></span></button>
 </nav>
 <div class="mob-menu" id="mobMenu">
-  <a href="index.html" class="mob-menu__top" onclick="sessionStorage.removeItem('azzi_entered')">azzi studios</a>
-  <a href="index.html">Work</a>
-  <a href="index.html?panel=about">About</a>
-  <a href="index.html?panel=services">Services</a>
-  <a href="faq.html">FAQ</a>
-  <a href="index.html?panel=contact">Contact</a>
+  <a href="/" class="mob-menu__top" onclick="sessionStorage.removeItem('azzi_entered')">azzi studios</a>
+  <a href="/">Work</a>
+  <a href="/?panel=about">About</a>
+  <a href="/?panel=services">Services</a>
+  <a href="/faq">FAQ</a>
+  <a href="/?panel=contact">Contact</a>
 </div>
 <div class="c-layout svc-wrap">
   <div class="svc-hero">
     <p class="svc-eyebrow">F&amp;B / Hospitality</p>
     <h1 class="svc-h1">Restaurant &amp; Hospitality Branding in Lebanon</h1>
-    <p class="svc-lead">We build the look of restaurants, cafés and hospitality brands — identity, menus, spaces and content — so the brand feels as considered as the food, from the logo to the feed.</p>
+    <p class="svc-lead">We build the look of restaurants, cafés and hospitality brands — identity, menus, packaging and content — so the brand feels as considered as the food, from the logo to the feed.</p>
   </div>
   <div class="svc-block">
     <p class="svc-label">What's included</p>
-    <p class="svc-deliverables">Visual Identity &middot; Logo &amp; Typography &middot; Menu &amp; Packaging Design &middot; Window &amp; Space &middot; Launch Campaigns &middot; Social Content</p>
+    <p class="svc-deliverables">Visual Identity &middot; Logo &amp; Typography &middot; Menu &amp; Packaging Design &middot; Launch Campaigns &middot; Social Content</p>
   </div>
 
   <div class="svc-block">
     <p class="svc-label">Approach</p>
     <div>
-      <p class="svc-body">Hospitality lives or dies on atmosphere, and atmosphere is designed. We build the full identity — logo, type, colour and the system behind them — then carry it into menus, packaging, signage and the space itself.</p>
+      <p class="svc-body">A restaurant is judged before the first plate arrives. We build the full identity — logo, type, colour and the system behind them — then carry it into menus, packaging and every post.</p>
       <p class="svc-body">Because we also produce campaigns and content, an F&amp;B brand gets everything from one studio: the identity, the launch campaign and the monthly social content, all speaking the same language.</p>
     </div>
   </div>
 
   <div class="svc-block">
     <p class="svc-label">Who it's for</p>
-    <p class="svc-audience">For restaurants, cafés, bars and hospitality brands in Beirut and across Lebanon building a brand that looks the part — from identity to interior to the feed.</p>
+    <p class="svc-audience">For restaurants, cafés, bars and hospitality brands in Beirut and across Lebanon building a brand that looks the part — from the menu to the feed.</p>
   </div>
 
   <div class="svc-cta">
     <p class="svc-cta__text">Let&rsquo;s make something worth keeping.</p>
-    <a href="contact.html" class="svc-cta__btn">Start a project &rarr;</a>
+    <a href="/contact" class="svc-cta__btn">Start a project &rarr;</a>
   </div>
   <footer class="site-footer">
   <span class="site-footer__copy">&copy; 2026 Azzi Studios &mdash; All rights reserved</span>
   <span class="site-footer__center">Creative Studio</span>
   <div class="site-footer__right">
-    <a href="privacy.html">Privacy</a>
-    <a href="terms.html">Terms</a>
+    <a href="/about">About</a>
+    <a href="/privacy">Privacy</a>
+    <a href="/terms">Terms</a>
     <a href="https://www.linkedin.com/company/azzi-studios/" target="_blank" rel="noopener">LinkedIn</a>
     <a href="https://instagram.com/azzistudios" target="_blank" rel="noopener">Instagram</a>
     <a href="https://wa.me/96179041840" target="_blank" rel="noopener" onclick="window.fbq&&fbq('track','Contact');">WhatsApp</a>
@@ -362,7 +363,7 @@ fbq('track', 'PageView');
 </footer>
 </div>
 <script src="main.js"></script>
-<script defer src="/enhance.js?v=5"></script>
+<script defer src="/enhance.js?v=6"></script>
 <script>
 (function(){
   const ham  = document.getElementById('ham');

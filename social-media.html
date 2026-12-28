@@ -95,13 +95,13 @@
       "@type": "ListItem",
       "position": 2,
       "name": "Services",
-      "item": "https://azzistudios.com/services.html"
+      "item": "https://azzistudios.com/services"
     },
     {
       "@type": "ListItem",
       "position": 3,
       "name": "Social Media Management in Beirut",
-      "item": "https://azzistudios.com/social-media.html"
+      "item": "https://azzistudios.com/social-media"
     }
   ]
 }
@@ -316,29 +316,29 @@ fbq('track', 'PageView');
 <body>
 
 <nav class="nav">
-  <a href="index.html" class="nav-logo" onclick="sessionStorage.removeItem('azzi_entered')">azzi studios</a>
-  <a href="index.html" class="nav-center" onclick="sessionStorage.removeItem('azzi_entered')">Creative Studio</a>
+  <a href="/" class="nav-logo" onclick="sessionStorage.removeItem('azzi_entered')">azzi studios</a>
+  <a href="/" class="nav-center" onclick="sessionStorage.removeItem('azzi_entered')">Creative Studio</a>
   <div class="nav-right">
-    <a href="index.html">Work</a>
-    <a href="index.html?panel=about">About</a>
-    <a href="index.html?panel=services">Services</a>
-    <a href="index.html?panel=contact">Contact</a>
+    <a href="/">Work</a>
+    <a href="/?panel=about">About</a>
+    <a href="/?panel=services">Services</a>
+    <a href="/?panel=contact">Contact</a>
   </div>
   <button class="nav-ham" id="ham" aria-label="Menu"><span></span><span></span></button>
 </nav>
 <div class="mob-menu" id="mobMenu">
-  <a href="index.html" class="mob-menu__top" onclick="sessionStorage.removeItem('azzi_entered')">azzi studios</a>
-  <a href="index.html">Work</a>
-  <a href="index.html?panel=about">About</a>
-  <a href="index.html?panel=services">Services</a>
-  <a href="faq.html">FAQ</a>
-  <a href="index.html?panel=contact">Contact</a>
+  <a href="/" class="mob-menu__top" onclick="sessionStorage.removeItem('azzi_entered')">azzi studios</a>
+  <a href="/">Work</a>
+  <a href="/?panel=about">About</a>
+  <a href="/?panel=services">Services</a>
+  <a href="/faq">FAQ</a>
+  <a href="/?panel=contact">Contact</a>
 </div>
 
 <div class="c-layout svc-wrap">
 
   <div class="svc-hero">
-    <p class="svc-eyebrow"><a href="services.html">Services</a> &nbsp;&middot;&nbsp; Service 04</p>
+    <p class="svc-eyebrow"><a href="/services">Services</a> &nbsp;&middot;&nbsp; Service 04</p>
     <h1 class="svc-h1">Social Media Management in Beirut</h1>
     <p class="svc-lead">We run social media for brands that want their feed to look as considered as their campaigns — strategy, content calendars, community management and growth, handled end to end.</p>
   </div>
@@ -380,30 +380,31 @@ fbq('track', 'PageView');
   <div class="svc-related">
     <p class="svc-label">See it at work</p>
     <div class="svc-related__list">
-      <a class="svc-rel" href="/project-nara-social-media.html"><span class="svc-rel__num">Nara</span><span class="svc-rel__name">Social Media</span></a>
+      <a class="svc-rel" href="/project-nara-social-media"><span class="svc-rel__num">Nara</span><span class="svc-rel__name">Social Media</span></a>
     </div>
   </div>
 
   <div class="svc-related">
     <p class="svc-label">Other services</p>
     <div class="svc-related__list">
-      <a class="svc-rel" href="/campaign-production.html"><span class="svc-rel__num">Service 01</span><span class="svc-rel__name">Campaign Production</span></a>
-      <a class="svc-rel" href="/visual-content.html"><span class="svc-rel__num">Service 02</span><span class="svc-rel__name">Product Photography & Visual Content</span></a>
-      <a class="svc-rel" href="/visual-identity.html"><span class="svc-rel__num">Service 03</span><span class="svc-rel__name">Visual Identity & Branding</span></a>
+      <a class="svc-rel" href="/campaign-production"><span class="svc-rel__num">Service 01</span><span class="svc-rel__name">Campaign Production</span></a>
+      <a class="svc-rel" href="/visual-content"><span class="svc-rel__num">Service 02</span><span class="svc-rel__name">Product Photography & Visual Content</span></a>
+      <a class="svc-rel" href="/visual-identity"><span class="svc-rel__num">Service 03</span><span class="svc-rel__name">Visual Identity & Branding</span></a>
     </div>
   </div>
 
   <div class="svc-cta">
     <p class="svc-cta__text">Let&rsquo;s make something worth keeping.</p>
-    <a href="contact.html" class="svc-cta__btn">Start a project &rarr;</a>
+    <a href="/contact" class="svc-cta__btn">Start a project &rarr;</a>
   </div>
 
   <footer class="site-footer">
   <span class="site-footer__copy">&copy; 2026 Azzi Studios &mdash; All rights reserved</span>
   <span class="site-footer__center">Creative Studio</span>
   <div class="site-footer__right">
-    <a href="privacy.html">Privacy</a>
-    <a href="terms.html">Terms</a>
+    <a href="/about">About</a>
+    <a href="/privacy">Privacy</a>
+    <a href="/terms">Terms</a>
     <a href="https://www.linkedin.com/company/azzi-studios/" target="_blank" rel="noopener">LinkedIn</a>
     <a href="https://instagram.com/azzistudios" target="_blank" rel="noopener">Instagram</a>
     <a href="https://wa.me/96179041840" target="_blank" rel="noopener" onclick="window.fbq&&fbq('track','Contact');">WhatsApp</a>
@@ -415,7 +416,7 @@ fbq('track', 'PageView');
 </div>
 
 <script src="main.js"></script>
-<script defer src="/enhance.js?v=5"></script>
+<script defer src="/enhance.js?v=6"></script>
 <script>
 (function(){
   const ham  = document.getElementById('ham');

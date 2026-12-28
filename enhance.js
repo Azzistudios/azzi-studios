@@ -42,7 +42,7 @@
           href === '' || href === '#' ||
           href === window.location.pathname ||
           href === window.location.pathname + window.location.search ||
-          (href === 'index.html' && /\/(index\.html)?$/.test(window.location.pathname));
+          (href === '/' && /^\/(index\.html)?$/.test(window.location.pathname));
         if (targetIsCurrent && window.scrollY > 0) {
           e.preventDefault();
           window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -73,9 +73,9 @@
     if (!link) return;
     const href = link.getAttribute('href');
 
-    // Project clicks (any link to a project-*.html)
-    if (link.matches('a[href^="project-"], a[href*="project.html?id="]')) {
-      const m = href.match(/project-([a-z0-9-]+)\.html/) || href.match(/[?&]id=([a-z0-9-]+)/);
+    // Project clicks (any link to a /project-* page)
+    if (link.matches('a[href^="/project-"]')) {
+      const m = href.match(/project-([a-z0-9-]+)/);
       track('project_click', { project: m ? m[1] : 'unknown' });
     }
     // Social channel taps
@@ -100,8 +100,8 @@
 
   // ── WhatsApp source line ────────────────────────────────
   // Pre-filled, editable first line naming the page, so a chat can be
-  // traced to the site. Project names come from the page title, which
-  // project.html sets at runtime. Unlisted pages get the plain line.
+  // traced to the site. Project names come from the page's hidden H1.
+  // Unlisted pages get the plain line.
   const PAGE_NAMES = {
     'visual-identity': 'Visual identity',
     'visual-content': 'Visual content',
@@ -120,9 +120,10 @@
 
   function whatsappSourceLine() {
     const slug = window.location.pathname.split('/').pop().replace(/\.html$/, '');
-    const project = /^project(-|$)/.test(slug) &&
-      document.title.match(/^(.+) · Azzi Studios$/);
-    const page = project ? project[1].replace(' — ', ' ') : PAGE_NAMES[slug];
+    const h1 = /^project-/.test(slug) && document.querySelector('h1');
+    const page = h1
+      ? h1.textContent.replace(/ — Azzi Studios$/, '').replace(' — ', ' ').trim()
+      : PAGE_NAMES[slug];
     return page
       ? `Hello, I found you on your website, on the ${page} page.`
       : 'Hello, I found you on your website.';

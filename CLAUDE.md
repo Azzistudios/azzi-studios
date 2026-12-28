@@ -38,6 +38,9 @@ contradicted the identity. None of it applies.
 
 ## Adding or removing a project
 
+Internal links are clean and root-relative: `/about`, `/project-<id>`, `/` (never `.html`,
+which costs a redirect on every click and every crawl).
+
 Each project page ships its own title and description in the HTML (client first,
 only Azzi's real role, about 60 and 160 characters). The page script no longer
 overwrites the title. Old `/project?id=<id>` links redirect to `/project-<id>` in
@@ -47,10 +50,13 @@ overwrites the title. Old `/project?id=<id>` links redirect to `/project-<id>` i
 A project lives in several places. Miss one and a link breaks.
 
 1. `project-<id>.html` — copy a recent one. Change the title, descriptions,
-   canonical, Open Graph tags, JSON-LD, the hidden H1, `window.__PROJECT_ID__`
-   and the three case-study paragraphs.
+   canonical, Open Graph tags, both JSON-LD blocks (CreativeWork with its pictures,
+   BreadcrumbList), the hidden H1, `window.__PROJECT_ID__`, the three case-study
+   paragraphs, the Service link under them and the `<noscript>` pictures. Alt text is
+   written from the `PROJECTS` entry. The H1 also names the page in WhatsApp leads.
 2. The `PROJECTS` object inside every `project*.html` (each page carries its own
-   copy; newer entries exist only in newer pages).
+   copy; newer entries exist only in newer pages), and the `ids` list (arrow keys) in
+   all of them.
 3. `index.html`: a tile in `#gallery` and a row in `.gal-list-mode`, entries in
    `IMGS` (the mosaic and work-page pool) and the folder in `PROJECT_PAGE`.
    The tile's cover decides which folder of `IMGS` the work page draws from.
