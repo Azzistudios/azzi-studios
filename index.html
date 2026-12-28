@@ -1395,7 +1395,10 @@ body.entered .archive-cell{opacity:1;transform:none}
 }
 .gal-footer .nav-right{
   justify-self:end;
-  display:flex;align-items:center;gap:1.75rem;
+  display:flex;align-items:center;gap:0.9rem 1.75rem;
+  /* A link never breaks inside its own words ("Atelier Sans Titre"
+     used to stack on three lines); the row wraps between links. */
+  flex-wrap:wrap;justify-content:flex-end;
   font-family:'Space Mono',monospace;
   font-size:0.6rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;
   line-height:1;
@@ -1404,6 +1407,7 @@ body.entered .archive-cell{opacity:1;transform:none}
   color:#111;text-decoration:none;
   font:inherit;letter-spacing:inherit;text-transform:inherit;
   line-height:1;border-bottom:none;
+  white-space:nowrap;
   transition:opacity 0.2s;
 }
 .gal-footer .nav-right a:hover{opacity:0.4}
@@ -1601,6 +1605,16 @@ fbq('track', 'PageView');
 
   <div class="gal" id="gallery">
 
+    <!-- YUNG — shown WHOLE (4:5, contain). YUNG's usage rules bar any
+         crop, so this project stays out of IMGS, the mosaic and the
+         cropped grid cells; the gallery script re-inserts this row. -->
+    <div class="gal-row gal-row--whole">
+      <a href="project-yung-the-list.html" class="gal-cell gal-cell--whole">
+        <div class="whole-window"><img decoding="async" src="thumbs-xl/Project24_Yung_TheList/AZZISTUDIOS_Yung_TheList_2026_01.jpg" width="1500" height="1875" alt="YUNG — THE LIST 2026 — cover with actor Alexander Uloom, set design and art direction by Azzi Studios, Beirut-based creative studio" loading="lazy"></div>
+        <div class="gal-cell-cap">YUNG — THE LIST 2026</div>
+      </a>
+    </div>
+
     <div class="gal-row gal-row--hero">
       <a href="project-plastik-asteri.html" class="gal-cell gal-cell--hero">
         <div class="asteri-window" id="asteriHero">
@@ -1687,16 +1701,6 @@ fbq('track', 'PageView');
       <a href="project-nara-social-media.html" class="gal-cell">
         <div class="gal-cell-img"><img decoding="async" src="thumbs/Project22_Nara_SocialMedia/AZZISTUDIOS_Nara_SocialMedia_2026_01.jpg" alt="Nara — Social Media — Instagram carousels, reels and stories for the body care brand Nara, managed by Azzi Studios, Beirut-based creative studio" loading="lazy"></div>
         <div class="gal-cell-cap">Nara — Social Media</div>
-      </a>
-    </div>
-
-    <!-- YUNG — shown WHOLE (4:5, contain). YUNG's usage rules bar any
-         crop, so this project stays out of IMGS, the mosaic and the
-         cropped grid cells; the gallery script re-inserts this row. -->
-    <div class="gal-row gal-row--whole">
-      <a href="project-yung-the-list.html" class="gal-cell gal-cell--whole">
-        <div class="whole-window"><img decoding="async" src="thumbs-xl/Project24_Yung_TheList/AZZISTUDIOS_Yung_TheList_2026_01.jpg" width="1500" height="1875" alt="YUNG — THE LIST 2026 — cover with actor Alexander Uloom, set design and art direction by Azzi Studios, Beirut-based creative studio" loading="lazy"></div>
-        <div class="gal-cell-cap">YUNG — THE LIST 2026</div>
       </a>
     </div>
 
@@ -3574,6 +3578,14 @@ function whenEntered(fn){
     return el;
   };
   const add   = el => gallery.insertBefore(park(el), listMode);
+  // YUNG leads the work page; the Asteri carousel takes the place
+  // after block 1's grid (Marc, 28 Dec 2026: "switch yung and asteri").
+  const heroRow = gallery.querySelector('.gal-row--hero');
+  const swapLead = !!(heroRow && wholeRows.length);
+  if (swapLead) {
+    wholeRows.forEach(r => gallery.insertBefore(park(r), heroRow));
+    heroRow.remove();
+  }
   const thumb = u  =>
     /^https?:\/\//.test(u) ? u :
     u.endsWith('.webp')    ? u :
@@ -3759,7 +3771,7 @@ function whenEntered(fn){
     if (chunk.length) {
       const slots = block === 1 ? GRID1_SLOTS : GRID2_SLOTS;
       add(buildGrid(chunk, slots, block === 1, block !== 1));
-      if (block === 1) wholeRows.forEach(add);
+      if (block === 1) { if (swapLead) add(heroRow); else wholeRows.forEach(add); }
     } else break;
   }
 
