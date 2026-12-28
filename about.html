@@ -309,6 +309,9 @@ body.menu-open .nav-logo{visibility:hidden}
   font-weight:400;color:rgba(17,17,17,0.45);
   font-size:0.5rem;letter-spacing:0.16em;
 }
+/* Studio Facts: on phones the specialisms run as one continuous line */
+.sf-dot{display:none}
+@media(max-width:768px){.sf-br{display:none}.sf-dot{display:inline}}
 </style>
 <link rel="stylesheet" href="/enhance.css?v=75">
 <!-- Meta Pixel Code — gated by the same consent + self-exclusion
@@ -436,7 +439,7 @@ fbq('track', 'PageView');
     <div class="about-col-body">
       <span style="color:#111">Founded</span> &mdash; 2024<br>
       <span style="color:#111">Based</span> &mdash; Beirut, Lebanon<br>
-      <span style="color:#111">Specializing</span> &mdash; Fashion &middot; Luxury &middot; Beauty &middot; Jewellery<br>Lifestyle &middot; Gastronomy &middot; Spirits &middot; Automotive &middot; Culture &amp; Arts<br>
+      <span style="color:#111">Specializing</span> &mdash; Fashion &middot; Luxury &middot; Beauty &middot; Jewellery<span class="sf-dot"> &middot; </span><br class="sf-br">Lifestyle &middot; Gastronomy &middot; Spirits &middot; Automotive &middot; Culture &amp; Arts<br>
       <span style="color:#111">Working</span> &mdash; Beirut and the region
     </div>
   </div>
