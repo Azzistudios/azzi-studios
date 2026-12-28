@@ -112,10 +112,16 @@ its post.
   script under the section swaps the tiles in from that file.
 - **The nine tiles written in `index.html` are the fallback.** No file, a bad
   file or fewer than six posts leaves them as they are.
-- **The key** is the repository secret `IG_ACCESS_TOKEN` (Instagram API with
-  Instagram Login, long-lived, 60 days). It is never in the repo, a log or a
-  chat. A weekly job renews it; if Instagram hands back a different key the job
-  stores it only when `IG_SECRETS_PAT` exists, otherwise it fails with a notice.
+- **The key** is the repository secret `IG_ACCESS_TOKEN`. It is never in the
+  repo, a log or a chat. Since 28 Dec 2026 it comes from the Meta app "Azzi
+  Studios Website" (id 1510247034575237, Azzi Studios portfolio), Instagram API
+  with Unified login, configuration "Website read only": a system-user key with
+  `instagram_basic` only, never expiring. Never use Meta's template
+  configuration: it adds posting, messages and ads. The reader tries
+  `graph.facebook.com/<IG_USER_ID>/media` first, then `graph.instagram.com/me/media`;
+  a key starting with `IG` (Instagram Login, 60 days) goes straight to the
+  second and is the only kind the weekly job renews. A failed run prints Meta's
+  error code and message, never the URL or the key.
 - The bot commits to `main`: pull before every edit.
 
 ## The mosaic
