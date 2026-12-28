@@ -83,9 +83,11 @@ YUNG's usage rules bar any crop or edit and fix the order of the pictures.
 `Project24_Yung_TheList` therefore stays out of `IMGS`, `PROJECT_PAGE`, the
 mosaic and every cropped cell, and has no `mz/` files and no 1200x630 share
 image (the page uses the site default).
-- Home and About show it as one `.gal-row--whole` tile: the cover at 4:5 with
-  `object-fit:contain`. The gallery script lifts that row out before it rebuilds
-  the work page and puts it back after the first grid.
+- Home: YUNG is the leading carousel (`#asteriHero`, `asteri-window--whole`):
+  cover first, then YUNG's sequence, every slide 4:5 with `object-fit:contain`,
+  read from `images-hd/`. Asteri is the one `.gal-row--whole` picture, which the
+  gallery script lifts out and puts back after the first grid (Marc, 28 Dec 2026).
+- About still shows YUNG as one `.gal-row--whole` tile, the cover at 4:5.
 - `project-yung-the-list.html` carries an explicit `layout` in its `PROJECTS`
   entry: YUNG's order, and each quote spread (one picture cut in two) as a
   `joined` pair with no gap, side by side on phones too.

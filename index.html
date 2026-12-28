@@ -973,6 +973,8 @@ body.entered .gal-cell{opacity:1;transform:none}
   flex:0 0 auto;width:auto;height:100%;aspect-ratio:3/4;
   object-fit:cover;display:block;
 }
+/* YUNG: slides at their own 4:5, never cropped. */
+.asteri-window--whole .asteri-slide{aspect-ratio:4/5;object-fit:contain}
 /* don't apply the generic hover-zoom to carousel slides */
 .gal-cell--hero:hover .asteri-slide{transform:none}
 @media(prefers-reduced-motion:reduce){
@@ -984,7 +986,7 @@ body.entered .gal-cell{opacity:1;transform:none}
 .gal-row--6 .gal-cell-img{aspect-ratio:1/1}
 
 /* ── Varied project layouts — minimal editorial mix ── */
-/* WHOLE — one picture shown uncropped at its own 4:5 (YUNG). */
+/* WHOLE — one picture shown uncropped at its own 4:5 (Asteri). */
 .gal-row--whole{grid-template-columns:minmax(0,1fr);padding:2rem 0 1rem}
 .gal-row--whole .gal-cell{max-width:none;width:auto;justify-self:center}
 .whole-window{aspect-ratio:4/5;height:min(82vh,calc(92vw * 5 / 4));max-width:92vw}
@@ -1638,38 +1640,35 @@ fbq('track', 'PageView');
 
   <div class="gal" id="gallery">
 
-    <!-- YUNG — shown WHOLE (4:5, contain). YUNG's usage rules bar any
-         crop, so this project stays out of IMGS, the mosaic and the
-         cropped grid cells; the gallery script re-inserts this row. -->
-    <div class="gal-row gal-row--whole">
-      <a href="/project-yung-the-list" class="gal-cell gal-cell--whole">
-        <div class="whole-window"><img decoding="async" src="thumbs-xl/Project24_Yung_TheList/AZZISTUDIOS_Yung_TheList_2026_01.jpg" width="1500" height="1875" alt="YUNG — THE LIST 2026 — cover with actor Alexander Uloom, set design and art direction by Azzi Studios, Beirut-based creative studio" loading="lazy"></div>
+    <!-- YUNG leads as the carousel (Marc, 28 Dec 2026). YUNG's usage rules
+         bar any crop: every slide is 4:5 and shown whole (asteri-window--whole),
+         cover first, then YUNG's own sequence. The project stays out of IMGS,
+         the mosaic and every cropped grid cell. -->
+    <div class="gal-row gal-row--hero">
+      <a href="/project-yung-the-list" class="gal-cell gal-cell--hero">
+        <div class="asteri-window asteri-window--whole" id="asteriHero">
+          <div class="asteri-track">
+            <img class="asteri-slide is-on" data-src="images-hd/yung-the-list-01.webp" width="1400" height="1750" alt="YUNG — THE LIST 2026 — cover with actor Alexander Uloom, set design and art direction by Azzi Studios" loading="eager">
+            <img class="asteri-slide" data-src="images-hd/yung-the-list-02.webp" width="1400" height="1750" alt="YUNG — THE LIST 2026 — black coat at the dining table, set design and art direction by Azzi Studios" loading="eager">
+            <img class="asteri-slide" data-src="images-hd/yung-the-list-03.webp" width="1400" height="1750" alt="YUNG — THE LIST 2026 — stool and backpack, set design and art direction by Azzi Studios" loading="lazy">
+            <img class="asteri-slide" data-src="images-hd/yung-the-list-04.webp" width="1400" height="1750" alt="YUNG — THE LIST 2026 — cover story spread, left half, set design and art direction by Azzi Studios" loading="lazy">
+            <img class="asteri-slide" data-src="images-hd/yung-the-list-05.webp" width="1400" height="1750" alt="YUNG — THE LIST 2026 — cover story spread, right half, set design and art direction by Azzi Studios" loading="lazy">
+            <img class="asteri-slide" data-src="images-hd/yung-the-list-06.webp" width="1400" height="1750" alt="YUNG — THE LIST 2026 — the salon and its arches, set design and art direction by Azzi Studios" loading="lazy">
+            <img class="asteri-slide" data-src="images-hd/yung-the-list-07.webp" width="1400" height="1750" alt="YUNG — THE LIST 2026 — red knit and pen, set design and art direction by Azzi Studios" loading="lazy">
+            <img class="asteri-slide" data-src="images-hd/yung-the-list-08.webp" width="1400" height="1750" alt="YUNG — THE LIST 2026 — cover story spread, left half, set design and art direction by Azzi Studios" loading="lazy">
+            <img class="asteri-slide" data-src="images-hd/yung-the-list-09.webp" width="1400" height="1750" alt="YUNG — THE LIST 2026 — cover story spread, right half, set design and art direction by Azzi Studios" loading="lazy">
+            <img class="asteri-slide" data-src="images-hd/yung-the-list-10.webp" width="1400" height="1750" alt="YUNG — THE LIST 2026 — the pink room by the window, set design and art direction by Azzi Studios" loading="lazy">
+          </div>
+        </div>
         <div class="gal-cell-cap">YUNG — THE LIST 2026</div>
       </a>
     </div>
 
-    <div class="gal-row gal-row--hero">
-      <a href="/project-plastik-asteri" class="gal-cell gal-cell--hero">
-        <div class="asteri-window" id="asteriHero">
-          <div class="asteri-track">
-            <img class="asteri-slide is-on" data-src="images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_01.webp" alt="Asteri Beauty Summer 2025 campaign — beauty product still life with sun-bleached palette, by Azzi Studios" loading="eager">
-            <img class="asteri-slide" data-src="images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_02.webp" alt="Asteri Beauty Summer 2025 campaign — editorial composition with warm tones" loading="eager">
-            <img class="asteri-slide" data-src="images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_03.webp" alt="Asteri Beauty Summer 2025 campaign — product detail shot" loading="lazy">
-            <img class="asteri-slide" data-src="images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_04.webp" alt="Asteri Beauty Summer 2025 campaign — lifestyle composition" loading="lazy">
-            <img class="asteri-slide" data-src="images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_05.webp" alt="Asteri Beauty Summer 2025 campaign — close-up with summer styling" loading="lazy">
-            <img class="asteri-slide" data-src="images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_06.webp" alt="Asteri Beauty Summer 2025 campaign — set design with golden hour light" loading="lazy">
-            <img class="asteri-slide" data-src="images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_07.webp" alt="Asteri Beauty Summer 2025 campaign — minimal product still life" loading="lazy">
-            <img class="asteri-slide" data-src="images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_08.webp" alt="Asteri Beauty Summer 2025 campaign — editorial layout" loading="lazy">
-            <img class="asteri-slide" data-src="images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_09.webp" alt="Asteri Beauty Summer 2025 campaign — beauty styling with summer palette" loading="lazy">
-            <img class="asteri-slide" data-src="images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_10.webp" alt="Asteri Beauty Summer 2025 campaign — accent piece detail" loading="lazy">
-            <img class="asteri-slide" data-src="images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_11.webp" alt="Asteri Beauty Summer 2025 campaign — final shot in the series" loading="lazy">
-            <img class="asteri-slide" data-src="images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_13.webp" alt="Asteri Beauty Summer 2025 campaign — extended series shot" loading="lazy">
-            <img class="asteri-slide" data-src="images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_14.webp" alt="Asteri Beauty Summer 2025 campaign — extended series shot" loading="lazy">
-            <img class="asteri-slide" data-src="images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_15.webp" alt="Asteri Beauty Summer 2025 campaign — extended series shot" loading="lazy">
-            <img class="asteri-slide" data-src="images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_16.webp" alt="Asteri Beauty Summer 2025 campaign — extended series shot" loading="lazy">
-            <img class="asteri-slide" data-src="images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_17.webp" alt="Asteri Beauty Summer 2025 campaign — extended series shot" loading="lazy">
-          </div>
-        </div>
+    <!-- Asteri — one picture, shown whole, after block 1's grid (the
+         gallery script lifts this row out and puts it back there). -->
+    <div class="gal-row gal-row--whole">
+      <a href="/project-plastik-asteri" class="gal-cell gal-cell--whole">
+        <div class="whole-window"><img decoding="async" src="thumbs-xl/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_01.jpg" width="1600" height="2000" alt="Asteri Beauty Summer 2025 campaign — a model laughing on a blue telephone, lipstick in hand, by Azzi Studios" loading="lazy"></div>
         <div class="gal-cell-cap">Plastik — Asteri Beauty</div>
       </a>
     </div>
@@ -3633,14 +3632,6 @@ function whenEntered(fn){
     return el;
   };
   const add   = el => gallery.insertBefore(park(el), listMode);
-  // YUNG leads the work page; the Asteri carousel takes the place
-  // after block 1's grid (Marc, 28 Dec 2026: "switch yung and asteri").
-  const heroRow = gallery.querySelector('.gal-row--hero');
-  const swapLead = !!(heroRow && wholeRows.length);
-  if (swapLead) {
-    wholeRows.forEach(r => gallery.insertBefore(park(r), heroRow));
-    heroRow.remove();
-  }
   const thumb = u  =>
     /^https?:\/\//.test(u) ? u :
     u.endsWith('.webp')    ? u :
@@ -3826,7 +3817,7 @@ function whenEntered(fn){
     if (chunk.length) {
       const slots = block === 1 ? GRID1_SLOTS : GRID2_SLOTS;
       add(buildGrid(chunk, slots, block === 1, block !== 1));
-      if (block === 1) { if (swapLead) add(heroRow); else wholeRows.forEach(add); }
+      if (block === 1) wholeRows.forEach(add);
     } else break;
   }
 
