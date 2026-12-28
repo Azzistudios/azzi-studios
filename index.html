@@ -1291,8 +1291,12 @@ body.entered .archive-cell{opacity:1;transform:none}
 }
 .ig__head a{color:#111;border-bottom:1px solid rgba(17,17,17,0.3);padding-bottom:1px;transition:opacity 0.2s}
 .ig__head a:hover{opacity:0.45}
-.ig__row{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px}
-/* Narrower desktops keep six tiles so they do not get too small. */
+.ig__row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px}
+/* Fewer tiles on narrower screens so they do not get too small. */
+@media(max-width:1500px){
+  .ig__row{grid-template-columns:repeat(9,minmax(0,1fr))}
+  .ig__tile:nth-child(n+10){display:none}
+}
 @media(max-width:1200px){
   .ig__row{grid-template-columns:repeat(6,minmax(0,1fr))}
   .ig__tile:nth-child(n+7){display:none}
@@ -1861,7 +1865,7 @@ fbq('track', 'PageView');
     <p class="reviews__source"><a href="https://maps.google.com/?cid=13269089547204844255" target="_blank" rel="noopener">All reviews on Google</a></p>
   </section>
 
-  <!-- INSTAGRAM — nine posts from the top of @azzistudios, each opening
+  <!-- INSTAGRAM — twelve posts from the top of @azzistudios, each opening
        the post. Static files in brand_assets/instagram/, refreshed by
        hand. Every tile is 4:5 and so is every picture: nothing is cropped
        here (the YUNG cover must never be). -->
@@ -1871,9 +1875,12 @@ fbq('track', 'PageView');
       <a class="ig__tile ig__tile--whole" href="https://www.instagram.com/p/DhSsKE4jaiJ/" target="_blank" rel="noopener"><img src="brand_assets/instagram/yung-the-list.jpg" width="720" height="900" alt="YUNG THE LIST 2026 cover with Alexander Uloom, set design and art direction by Azzi Studios" loading="lazy" decoding="async"></a>
       <a class="ig__tile" href="https://www.instagram.com/p/DfW-HBNDvda/" target="_blank" rel="noopener"><img src="brand_assets/instagram/founder.jpg" width="720" height="900" alt="Portrait of Marc Azzi, founder of Azzi Studios" loading="lazy" decoding="async"></a>
       <a class="ig__tile" href="https://www.instagram.com/reel/DgdRS1UsiLq/" target="_blank" rel="noopener"><img src="brand_assets/instagram/now-booking.jpg" width="720" height="900" alt="Now booking reel: campaign stills by Azzi Studios" loading="lazy" decoding="async"></a>
+      <a class="ig__tile" href="https://www.instagram.com/p/Dhfg7MtDu9F/" target="_blank" rel="noopener"><img src="brand_assets/instagram/white-tee.jpg" width="512" height="640" alt="White T-shirt and studded belt, a post by Azzi Studios" loading="lazy" decoding="async"></a>
       <a class="ig__tile" href="https://www.instagram.com/reel/DhcyZszuF47/" target="_blank" rel="noopener"><img src="brand_assets/instagram/backstage-result.jpg" width="720" height="900" alt="Backstage and result reel from the Nara summer shoot by Azzi Studios" loading="lazy" decoding="async"></a>
       <a class="ig__tile" href="https://www.instagram.com/p/DhXdmNyTCH1/" target="_blank" rel="noopener"><img src="brand_assets/instagram/christmas.jpg" width="720" height="900" alt="Azzi Studios Christmas card" loading="lazy" decoding="async"></a>
       <a class="ig__tile" href="https://www.instagram.com/reel/DhU_cxOtcfQ/" target="_blank" rel="noopener"><img src="brand_assets/instagram/yung-set.jpg" width="720" height="900" alt="On set for YUNG THE LIST 2026 in a Beirut salon" loading="lazy" decoding="async"></a>
+      <a class="ig__tile" href="https://www.instagram.com/p/DgkNy75jhn8/" target="_blank" rel="noopener"><img src="brand_assets/instagram/winter.jpg" width="512" height="640" alt="Yes, we shoot in winter: backstage on an Azzi Studios set" loading="lazy" decoding="async"></a>
+      <a class="ig__tile" href="https://www.instagram.com/p/DhKqKfujvEc/" target="_blank" rel="noopener"><img src="brand_assets/instagram/red-wall.jpg" width="480" height="600" alt="A wall of prints on red, a post by Azzi Studios" loading="lazy" decoding="async"></a>
       <a class="ig__tile" href="https://www.instagram.com/p/Df2reX5ju6v/" target="_blank" rel="noopener"><img src="brand_assets/instagram/eloria-launch.jpg" width="720" height="900" alt="Eloria launch campaign, creative direction and set design by Azzi Studios" loading="lazy" decoding="async"></a>
       <a class="ig__tile" href="https://www.instagram.com/p/Dg7fFG1CPb6/" target="_blank" rel="noopener"><img src="brand_assets/instagram/said-on-set.jpg" width="720" height="900" alt="Things we said on set this year, a post by Azzi Studios" loading="lazy" decoding="async"></a>
       <a class="ig__tile" href="https://www.instagram.com/p/DgMqvqSjp30/" target="_blank" rel="noopener"><img src="brand_assets/instagram/crossword.jpg" width="720" height="900" alt="The Azzi crossword, a post by Azzi Studios" loading="lazy" decoding="async"></a>
