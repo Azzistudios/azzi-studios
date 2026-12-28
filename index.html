@@ -975,6 +975,14 @@ body.entered .gal-cell{opacity:1;transform:none}
 }
 /* YUNG: slides at their own 4:5, never cropped. */
 .asteri-window--whole .asteri-slide{aspect-ratio:4/5;object-fit:contain}
+/* A quote spread is one landscape picture delivered in two halves: the two
+   sit together with no gap and move as one slide. On a phone it shrinks to
+   fit the screen instead of being cut by it. */
+.asteri-window--whole .asteri-pair{
+  display:flex;aspect-ratio:8/5;align-self:center;
+  height:min(100%,calc(92vw * 5 / 8));
+}
+.asteri-pair img{flex:0 0 50%;width:50%;height:100%;object-fit:contain;display:block}
 /* don't apply the generic hover-zoom to carousel slides */
 .gal-cell--hero:hover .asteri-slide{transform:none}
 @media(prefers-reduced-motion:reduce){
@@ -1651,12 +1659,16 @@ fbq('track', 'PageView');
             <img class="asteri-slide is-on" data-src="images-hd/yung-the-list-01.webp" width="1400" height="1750" alt="YUNG — THE LIST 2026 — cover with actor Alexander Uloom, set design and art direction by Azzi Studios" loading="eager">
             <img class="asteri-slide" data-src="images-hd/yung-the-list-02.webp" width="1400" height="1750" alt="YUNG — THE LIST 2026 — black coat at the dining table, set design and art direction by Azzi Studios" loading="eager">
             <img class="asteri-slide" data-src="images-hd/yung-the-list-03.webp" width="1400" height="1750" alt="YUNG — THE LIST 2026 — stool and backpack, set design and art direction by Azzi Studios" loading="lazy">
-            <img class="asteri-slide" data-src="images-hd/yung-the-list-04.webp" width="1400" height="1750" alt="YUNG — THE LIST 2026 — cover story spread, left half, set design and art direction by Azzi Studios" loading="lazy">
-            <img class="asteri-slide" data-src="images-hd/yung-the-list-05.webp" width="1400" height="1750" alt="YUNG — THE LIST 2026 — cover story spread, right half, set design and art direction by Azzi Studios" loading="lazy">
+            <span class="asteri-slide asteri-pair">
+              <img data-src="images-hd/yung-the-list-04.webp" width="1400" height="1750" alt="YUNG — THE LIST 2026 — cover story spread, left half, set design and art direction by Azzi Studios" loading="lazy">
+              <img data-src="images-hd/yung-the-list-05.webp" width="1400" height="1750" alt="YUNG — THE LIST 2026 — cover story spread, right half, set design and art direction by Azzi Studios" loading="lazy">
+            </span>
             <img class="asteri-slide" data-src="images-hd/yung-the-list-06.webp" width="1400" height="1750" alt="YUNG — THE LIST 2026 — the salon and its arches, set design and art direction by Azzi Studios" loading="lazy">
             <img class="asteri-slide" data-src="images-hd/yung-the-list-07.webp" width="1400" height="1750" alt="YUNG — THE LIST 2026 — red knit and pen, set design and art direction by Azzi Studios" loading="lazy">
-            <img class="asteri-slide" data-src="images-hd/yung-the-list-08.webp" width="1400" height="1750" alt="YUNG — THE LIST 2026 — cover story spread, left half, set design and art direction by Azzi Studios" loading="lazy">
-            <img class="asteri-slide" data-src="images-hd/yung-the-list-09.webp" width="1400" height="1750" alt="YUNG — THE LIST 2026 — cover story spread, right half, set design and art direction by Azzi Studios" loading="lazy">
+            <span class="asteri-slide asteri-pair">
+              <img data-src="images-hd/yung-the-list-08.webp" width="1400" height="1750" alt="YUNG — THE LIST 2026 — cover story spread, left half, set design and art direction by Azzi Studios" loading="lazy">
+              <img data-src="images-hd/yung-the-list-09.webp" width="1400" height="1750" alt="YUNG — THE LIST 2026 — cover story spread, right half, set design and art direction by Azzi Studios" loading="lazy">
+            </span>
             <img class="asteri-slide" data-src="images-hd/yung-the-list-10.webp" width="1400" height="1750" alt="YUNG — THE LIST 2026 — the pink room by the window, set design and art direction by Azzi Studios" loading="lazy">
           </div>
         </div>
@@ -3495,7 +3507,7 @@ function whenEntered(fn){
   const win = document.getElementById('asteriHero');
   if (!win) return;
   const track = win.querySelector('.asteri-track');
-  const originals = track ? Array.from(track.querySelectorAll('.asteri-slide')) : [];
+  const originals = track ? Array.from(track.children) : [];
   const N = originals.length;
   if (!track || N < 2) return;
 
@@ -3506,18 +3518,16 @@ function whenEntered(fn){
     clone.classList.remove('is-on');
     track.appendChild(clone);
   });
-  const slides = track.querySelectorAll('.asteri-slide');
+  const slides = track.children;
+  const firstImg = track.querySelector('img');
 
-  const step = () => {
-    const cs = getComputedStyle(track);
-    const gap = parseFloat(cs.columnGap || cs.gap || 0) || 0;
-    return slides[0].offsetWidth + gap;
-  };
-  const offsetFor = i => -(slides[0].offsetWidth / 2 + step() * i);
+  // Slides can differ in width (a joined spread is twice as wide), so
+  // centre on each slide's own position instead of a fixed step.
+  const offsetFor = i => -(slides[i].offsetLeft + slides[i].offsetWidth / 2);
 
   let cur = 0;
   function place(animate){
-    slides.forEach((s, i) => s.classList.toggle('is-on', i === cur));
+    Array.from(slides).forEach((s, i) => s.classList.toggle('is-on', i === cur));
     if (!animate) {
       const prev = track.style.transition;
       track.style.transition = 'none';
@@ -3531,8 +3541,8 @@ function whenEntered(fn){
 
   // initial position once first image has measured itself
   const init = () => place(false);
-  if (originals[0].complete) init();
-  else originals[0].addEventListener('load', init, { once:true });
+  if (firstImg.complete) init();
+  else firstImg.addEventListener('load', init, { once:true });
   window.addEventListener('resize', () => place(false));
 
   const TICK = 3000, TRANSITION = 1700;

@@ -85,7 +85,8 @@ mosaic and every cropped cell, and has no `mz/` files and no 1200x630 share
 image (the page uses the site default).
 - Home: YUNG is the leading carousel (`#asteriHero`, `asteri-window--whole`):
   cover first, then YUNG's sequence, every slide 4:5 with `object-fit:contain`,
-  read from `images-hd/`. Asteri is the one `.gal-row--whole` picture, which the
+  read from `images-hd/`. Each quote spread is one `.asteri-pair` slide: its two
+  halves joined with no gap, shown as one landscape picture. Asteri is the one `.gal-row--whole` picture, which the
   gallery script lifts out and puts back after the first grid (Marc, 28 Dec 2026).
 - About still shows YUNG as one `.gal-row--whole` tile, the cover at 4:5.
 - `project-yung-the-list.html` carries an explicit `layout` in its `PROJECTS`
