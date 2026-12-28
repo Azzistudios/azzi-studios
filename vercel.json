@@ -291,7 +291,7 @@
           "value": "ambiance-beirut-living"
         }
       ],
-      "destination": "/project-ambiance-beirut-living",
+      "destination": "/",
       "permanent": true
     },
     {
@@ -303,7 +303,7 @@
           "value": "ambiance-beirut-living"
         }
       ],
-      "destination": "/project-ambiance-beirut-living",
+      "destination": "/",
       "permanent": true
     },
     {
@@ -645,6 +645,11 @@
         }
       ],
       "destination": "/project-yung-the-list",
+      "permanent": true
+    },
+    {
+      "source": "/project-ambiance-beirut-living",
+      "destination": "/",
       "permanent": true
     }
   ],
