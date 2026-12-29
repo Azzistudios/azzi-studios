@@ -126,13 +126,31 @@ its post.
 
 ## The mosaic
 
-- Hover swaps a cell's picture. A click on a picture opens its project
-  (`PROJECT_PAGE`); a click on white, the VIEW WORK button, a scroll, a swipe up
-  or Enter opens the work page.
-- One colour per visit, wider than 600px only (Marc, 29 Dec 2026): `ROOMS` holds red, white, blue and
-  green, each with its lead pictures and its pool. Visits take the rooms in
-  order, and each room its leads in turn (`azzi_room` in localStorage).
-  `?room=blue` opens one for checking.
+Marc, 29 Dec 2026, about cactusdigitale.com: "exactly the same room they have,
+with the flow, the speed, the hover, the white haze, the entrance and exit".
+The code is ours; the timings below were measured on their site. Keep them.
+
+- Layout: one strict grid on five walls, filled like a checkerboard, small
+  pictures and white squares with three big ones (two on phones) off centre.
+  "Messy but organized, and balanced." A module is 3:4, the shape of the photos,
+  so little is cropped. `--m` is the module's width and everything hangs on it.
+  Turned down the same day: whole uncropped pictures at mixed sizes, and a plain
+  central grid. No picture is ever twice on screen.
+- Back wall 14 x 5 (`WALL_LAYOUTS`); upright screens, phone or tablet, 5 x 8
+  (`PHONE_LAYOUTS`), chosen in `buildRoom()`, which sets `room-tall` on `<html>`.
+- Camera: it turns up to 6 degrees towards the mouse about the viewer's own
+  position (630 ms time constant) and is still when the mouse is still.
+- Entrance: words fade in and out, a fifth of the pictures appear, then the rest
+  while the camera draws back over 2.2 s. Exit (`leave()`): 0.65 s fade, to 96%.
+- Hover: the old picture fades to white, then the new one fades in, 0.65 s each.
+  Six cells (three on phones) also flick by themselves, a straight cut
+  (`cell._cut`). Phones change one more picture every 2.8 s (`slowChange`).
+- White haze on all four edges (`#room::after`). Marc wants it.
+- One colour per visit, phones too (Marc changed his mind on 29 Dec 2026):
+  `ROOMS` holds red, white, blue and green, each with its lead pictures and its
+  pool. Visits take the rooms in order, and each room its leads in turn
+  (`azzi_room` in localStorage). `?room=blue` opens one for checking. The colour
+  is on the back wall; the side walls take other pictures (`QUIET`, then `REST`).
 - The mosaic no longer reads `IMGS`. A new project's pictures reach it only when
   they are added to a room: truly that colour, no title, masthead or sign a cell
   would cut. A room needs at least 3 more pictures than it has small cells (19
@@ -142,16 +160,7 @@ its post.
   `PROJECT_PAGE`, and its pictures' shapes in `IMG_ORI_STATIC`.
 - `#room-persp` and `#room-scene` carry `pointer-events:none` on purpose: they
   sit at z=0 and otherwise swallow the pointer for every cell behind them.
-- No giant picture on phones (Marc, 29 Dec 2026): nothing there is wider than two
-  columns, and a lead must show its object whole.
-- Phones (600px and under) have their own four-column walls (`PHONE_LAYOUTS`),
-  use the `mz/m` size, load on-screen cells first and skip cells out of reach.
-  One picture dissolves into another every 2.8 s (`slowChange`), as phones have
-  no hover (Marc, 29 Dec 2026).
-- Phones mix all the colours: Marc does not want one colour per visit there. All
-  five sides of the room show, and the walls, ceiling and floor run past the
-  screen, never stopping short of it (`--box-d`). The white haze at the borders
-  stays (`#room::after`). All three are his words, 29 Dec 2026.
+- No giant picture on phones: nothing there is wider than two columns.
 - The work page's pictures are parked on `data-src` while the room is in front
   and hydrate on entry or 3.5 s after the reveal. This took the phone largest
   paint from 11.0 s to 4.2 s (PageSpeed, 10 Nov 2026). Do not preload them.
