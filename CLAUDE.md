@@ -145,6 +145,8 @@ The code is ours; the timings below were measured on their site. Keep them.
 - Hover: the old picture fades to white, then the new one fades in, 0.65 s each.
   Six cells (three on phones) also flick by themselves, a straight cut
   (`cell._cut`). Phones change one more picture every 2.8 s (`slowChange`).
+- A click on a picture opens its project (`PROJECT_PAGE`); a click on white, the
+  VIEW WORK button, a scroll, a swipe up or Enter opens the work page.
 - White haze on all four edges (`#room::after`). Marc wants it.
 - One colour per visit, phones too (Marc changed his mind on 29 Dec 2026):
   `ROOMS` holds red, white, blue and green, each with its lead pictures and its
@@ -153,14 +155,16 @@ The code is ours; the timings below were measured on their site. Keep them.
   is on the back wall; the side walls take other pictures (`QUIET`, then `REST`).
 - The mosaic no longer reads `IMGS`. A new project's pictures reach it only when
   they are added to a room: truly that colour, no title, masthead or sign a cell
-  would cut. A room needs at least 3 more pictures than it has small cells (19
-  on desktop) or hovers run out of changes.
+  would cut. The back wall has 25 cells on desktop, about as many as a colour
+  has pictures, so hovers there end up borrowing other colours.
 - `#room-label` names the project under the cursor, mouse only, and always the
   one a click would open. A new project needs a line in `PROJECT_NAME` beside
   `PROJECT_PAGE`, and its pictures' shapes in `IMG_ORI_STATIC`.
 - `#room-persp` and `#room-scene` carry `pointer-events:none` on purpose: they
   sit at z=0 and otherwise swallow the pointer for every cell behind them.
-- No giant picture on phones: nothing there is wider than two columns.
+- No giant picture on phones: nothing there is wider than two
+  columns, and a lead shows its object whole. Phones use the `mz/m` size, load
+  on-screen cells first and skip cells out of reach.
 - The work page's pictures are parked on `data-src` while the room is in front
   and hydrate on entry or 3.5 s after the reveal. This took the phone largest
   paint from 11.0 s to 4.2 s (PageSpeed, 10 Nov 2026). Do not preload them.
