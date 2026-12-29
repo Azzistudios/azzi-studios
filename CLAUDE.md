@@ -135,13 +135,15 @@ its post.
   `?room=blue` opens one for checking.
 - The mosaic no longer reads `IMGS`. A new project's pictures reach it only when
   they are added to a room: truly that colour, no title, masthead or sign a cell
-  would cut. A room needs at least 3 more pictures than it has small cells (16
+  would cut. A room needs at least 3 more pictures than it has small cells (19
   on desktop) or hovers run out of changes.
 - `#room-label` names the project under the cursor, mouse only, and always the
   one a click would open. A new project needs a line in `PROJECT_NAME` beside
   `PROJECT_PAGE`, and its pictures' shapes in `IMG_ORI_STATIC`.
 - `#room-persp` and `#room-scene` carry `pointer-events:none` on purpose: they
   sit at z=0 and otherwise swallow the pointer for every cell behind them.
+- No giant picture on phones (Marc, 29 Dec 2026): nothing there is wider than two
+  columns, and a lead must show its object whole.
 - Phones (600px and under) have their own four-column walls (`PHONE_LAYOUTS`),
   use the `mz/m` size, load on-screen cells first and skip cells out of reach.
   One picture dissolves into another every 2.8 s (`slowChange`), as phones have

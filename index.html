@@ -2138,6 +2138,9 @@ const ROOMS = {
       'images/Project03_Ambiance_ChristmasCampaign/8.jpg',
       'images/Project15_PinchMoi_TheGarden/DSC09900.JPG'],
     pics: [
+      'images/Project21_Nara_InYourSkin/AZZISTUDIOS_Nara_InYourSkin_2026_11c.jpg',
+      'images/Project09_Ambiance_WinterShoot/DSC03086.jpg',
+      'images/Project09_Ambiance_WinterShoot/DSC03099.jpg',
       'images/Project03_Ambiance_ChristmasCampaign/1.JPG',
       'images/Project03_Ambiance_ChristmasCampaign/19.jpg',
       'images/Project03_Ambiance_ChristmasCampaign/20.jpg',
@@ -2151,7 +2154,6 @@ const ROOMS = {
       'images/Project14_Eloria_Launch/image00032.jpeg',
       'images/Project15_PinchMoi_TheGarden/DSC09822.JPG',
       'images/Project15_PinchMoi_TheGarden/DSC09836.JPG',
-      'images/Project15_PinchMoi_TheGarden/DSC09875.JPG',
       'images/Project15_PinchMoi_TheGarden/DSC09882.JPG',
       'images/Project21_Nara_InYourSkin/AZZISTUDIOS_Nara_InYourSkin_2026_03c.jpg',
       'images/Project21_Nara_InYourSkin/AZZISTUDIOS_Nara_InYourSkin_2026_04c.jpg',
@@ -2162,14 +2164,17 @@ const ROOMS = {
     leads: [
       'images/Project23_VanessaDammous_GlassOverClay/AZZISTUDIOS_VanessaDammous_GlassOverClay_2026_01.jpg',
       'images/Project23_VanessaDammous_GlassOverClay/AZZISTUDIOS_VanessaDammous_GlassOverClay_2026_05.jpg',
-      'images/Project01_Ambiance_AutumnShoot/_37A7845%20copy%202.jpg'],
+      'images/Project01_Ambiance_AutumnShoot/_37A7767%20copy%202.jpg'],
     pics: [
+      'images/Project01_Ambiance_AutumnShoot/_37A7535%20copy%202.jpg',
+      'images/Project09_Ambiance_WinterShoot/DSC03053.jpg',
+      'images/Project09_Ambiance_WinterShoot/DSC03061.jpg',
+      'images/Project14_Eloria_Launch/image00057.png',
       'images/Project01_Ambiance_AutumnShoot/_37A7482%20copy%202.jpg',
       'images/Project01_Ambiance_AutumnShoot/_37A7521%20copy%202.jpg',
       'images/Project01_Ambiance_AutumnShoot/_37A7580%20copy%202.jpg',
       'images/Project01_Ambiance_AutumnShoot/_37A7729%20copy%202.jpg',
       'images/Project01_Ambiance_AutumnShoot/_37A7741%20copy%202.jpg',
-      'images/Project01_Ambiance_AutumnShoot/_37A7767%20copy%202.jpg',
       'images/Project01_Ambiance_AutumnShoot/_37A7776%20copy%202.jpg',
       'images/Project01_Ambiance_AutumnShoot/_37A7799%20copy%202.jpg',
       'images/Project01_Ambiance_AutumnShoot/_37A7888%20copy%202.jpg',
@@ -2190,6 +2195,7 @@ const ROOMS = {
       'images/Project21_Nara_InYourSkin/AZZISTUDIOS_Nara_InYourSkin_2026_07c.jpg',
       'images/Project15_PinchMoi_TheGarden/DSC09574.JPG'],
     pics: [
+      'images/Project07_Ambiance_SummerShoot/0110.jpg',
       'images/Project01_Ambiance_AutumnShoot/_37A7605%20copy%202.jpg',
       'images/Project01_Ambiance_AutumnShoot/_37A7624%20copy%202.jpg',
       'images/Project06_Ambiance_SpringShoot/IMG_2451.jpg',
@@ -2223,6 +2229,9 @@ const ROOMS = {
       'images/Project15_PinchMoi_TheGarden/DSC09711.JPG',
       'images/Project07_Ambiance_SummerShoot/0116.jpg'],
     pics: [
+      'images/Project20_Sayidaty_RichWife/AZZISTUDIOS_Sayidaty_RichWife_2026_07.jpg',
+      'images/Project09_Ambiance_WinterShoot/DSC03076.jpg',
+      'images/Project21_Nara_InYourSkin/AZZISTUDIOS_Nara_InYourSkin_2026_04c.jpg',
       'images/Project01_Ambiance_AutumnShoot/_37A7684%20copy%202.jpg',
       'images/Project06_Ambiance_SpringShoot/IMG_2615.jpg',
       'images/Project07_Ambiance_SummerShoot/016.jpg',
@@ -2264,41 +2273,47 @@ const ROOM = (() => {
 const WALL_LAYOUTS = {
   back: { cols:10, rows:6, cells: [
     {c:4, r:2, w:3, h:4, lead:true},
-    {c:2, r:1, w:1, h:2},
-    {c:8, r:1, w:1, h:2},
-    ROOM.wide ? {c:7, r:3, w:2, h:1} : {c:7, r:3, w:1, h:2},
-    {c:10, r:3, w:1, h:2},
-    {c:3, r:4, w:1, h:2},
-    {c:1, r:4, w:1, h:2},
-    {c:8, r:5, w:1, h:2},
+    {c:2, r:3, w:2, h:3},
+    {c:7, r:1, w:2, h:3},
+    {c:3, r:1, w:1, h:2},
+    {c:1, r:1, w:1, h:2},
+    {c:1, r:5, w:1, h:2},
+    ROOM.wide ? {c:7, r:4, w:2, h:1} : {c:7, r:4, w:1, h:2},
+    {c:10, r:2, w:1, h:2},
+    {c:9, r:5, w:1, h:2},
   ]},
   left: { cols:6, rows:6, cells: [
     {c:2, r:1, w:1, h:2},
     {c:4, r:3, w:1, h:2},
+    {c:3, r:5, w:1, h:2},
   ]},
   right: { cols:6, rows:6, cells: [
-    {c:2, r:2, w:1, h:2},
-    {c:4, r:4, w:1, h:2},
+    {c:2, r:4, w:1, h:2},
+    {c:4, r:2, w:1, h:2},
+    {c:5, r:5, w:1, h:2},
   ]},
   top: { cols:10, rows:6, cells: [
     {c:2, r:3, w:1, h:2},
     {c:9, r:3, w:1, h:2},
   ]},
   bottom: { cols:10, rows:6, cells: [
-    {c:2, r:2, w:1, h:2},
+    {c:3, r:1, w:1, h:2},
     {c:7, r:2, w:1, h:2},
     {c:10, r:1, w:1, h:2},
   ]},
 };
 
-// Phones: four columns, the lead three of them wide.
+// Phones: four columns. The lead is two of them wide, not three (Marc,
+// 29 Dec 2026: no giant picture on phones), with one more picture its size.
 const PHONE_LAYOUTS = {
   back: { cols:4, rows:9, cells: [
-    {c:2, r:3, w:3, h:4, lead:true},
+    {c:2, r:3, w:2, h:3, lead:true},
+    {c:3, r:6, w:2, h:3},
     {c:1, r:2, w:1, h:2},
-    {c:4, r:1, w:1, h:2},
-    {c:1, r:7, w:1, h:2},
-    {c:3, r:7, w:1, h:2},
+    {c:3, r:1, w:1, h:2},
+    {c:4, r:3, w:1, h:2},
+    {c:1, r:5, w:1, h:2},
+    {c:2, r:7, w:1, h:2},
   ]},
   left: { cols:6, rows:6, cells: [
     {c:2, r:3, w:1, h:2},
@@ -2454,12 +2469,13 @@ function buildRoom() {
     const pics = byClient[names[i]];
     return pics[Math.floor(Math.random() * pics.length)];
   }
-  function pickImage(currentUrl, wantOri, lead){
+  function pickImage(currentUrl, wantOri, lead, mid){
     if (lead && !currentUrl) return ROOM.lead;
     const open = list => list.filter(url => url !== currentUrl && !liveUrls.has(url));
     // The big cell changes among the room's own leads.
     if (lead && open(ROOM.leads).length) return draw(open(ROOM.leads));
-    const free = open(ROOM.pics);
+    // The mid-size cells, like the lead, never show Plastik's productions.
+    const free = open(ROOM.pics).filter(url => !mid || clientOf(url) !== 'Plastik');
     const client = currentUrl ? clientOf(currentUrl) : null;
     // Unknown orientations are admitted (checked after they load).
     const fits  = url => !IMG_ORI[url] || IMG_ORI[url] === wantOri;
@@ -2506,8 +2522,8 @@ function buildRoom() {
     // A cell spanning 2+ tracks in either axis renders large enough
     // to warrant the 880px tier; 1×1 cells keep the light 440px one.
     // Phones stay on the 440px one (a cell there is about 90 CSS px wide),
-    // except for the lead.
-    const isLarge = pos.lead || (!isMobileMQ.matches && (pos.w > 1 || pos.h > 1));
+    // except for the lead and the other mid-size one.
+    const isLarge = (pos.w > 1 && pos.h > 1) || (!isMobileMQ.matches && (pos.w > 1 || pos.h > 1));
     cell._lead = !!pos.lead;
     cell.dataset.orientation = cellOri;
     cell.className = 'wcell ' + ratioCls + (pos.empty ? ' wcell--empty' : '');
@@ -2568,7 +2584,7 @@ function buildRoom() {
       cell.appendChild(vid);
     } else {
       // ── Image cell ──
-      const initUrl = pickImage(null, cellOri, pos.lead);
+      const initUrl = pickImage(null, cellOri, pos.lead, pos.w > 1 && pos.h > 1);
       // Safety: pickImage returns null when every picture is
       // already on screen (can happen on mobile where we generate
       // many extra cells). thumb(null) would throw, killing the
@@ -2620,7 +2636,7 @@ function buildRoom() {
     cell._swap = function(){
       if (swapping) return;
       const oldUrl = cellUrl.get(cell) || null;   // null for a video cell
-      const newUrl = pickImage(oldUrl, cellOri, pos.lead);
+      const newUrl = pickImage(oldUrl, cellOri, pos.lead, pos.w > 1 && pos.h > 1);
       if (!newUrl || newUrl === oldUrl) return;
       swapping = true;
       liveUrls.add(newUrl);   // reserved now, so no other cell picks it meanwhile
