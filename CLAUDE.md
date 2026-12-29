@@ -152,7 +152,11 @@ The code is ours; the timings below were measured on their site. Keep them.
   Nothing changes by itself, on desktop or phones: "should only when hovering"
   (Marc, 29 Dec 2026). Do not bring back automatic changes.
 - A click on a picture opens its project (`PROJECT_PAGE`); a click on white, the
-  VIEW WORK button, a scroll, a swipe up or Enter opens the work page.
+  VIEW WORK button, a scroll or Enter opens the work page.
+- On touch the finger turns the room: 23 degrees per screen, 8.6 at most, held
+  while the finger is down, home in one second. So a swipe up no longer enters.
+  Cells marked `far` fill the ends of the side walls seen only when it turns;
+  they are built last so the quiet pictures go where they show at rest.
 - White haze on all four edges (`#room::after`). Marc wants it.
 - One colour per visit, phones too (Marc changed his mind on 29 Dec 2026):
   `ROOMS` holds red, white, blue and green, each with its lead pictures and its
