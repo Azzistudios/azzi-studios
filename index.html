@@ -821,6 +821,21 @@ body[data-ov-panel="services"] .ov-close{top:calc(55vh + 0.5rem)}
   opacity:0;transition:opacity 0.9s ease, bottom 0.5s ease;
 }
 #room-enter.in{opacity:1}
+/* The project under the cursor, bottom left. Same type and ground as the
+   entry cue. Mouse only: a tap opens the project at once. */
+#room-label{
+  position:absolute;left:0;
+  bottom:calc(2rem + env(safe-area-inset-bottom, 0px));
+  z-index:8;margin:0;padding:0.75em 1.2em 0.75em var(--room-label-x, 2rem);
+  font-family:'Space Mono',monospace;
+  font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;
+  color:#111;background:#fff;white-space:nowrap;
+  pointer-events:none;
+  opacity:0;transition:opacity 0.25s ease, bottom 0.5s ease;
+}
+#room-label.in{opacity:1}
+body:has(.cookie-bar.show) #room-label{bottom:calc(10.5rem + env(safe-area-inset-bottom, 0px))}
+@media(hover:none){#room-label{display:none}}
 /* The cookie bar (enhance.js) sits bottom-left, 400px wide — full
    width on phones. Below ~980px it would cover the cue, so the cue
    rides above it until the visitor has answered. */
@@ -834,7 +849,7 @@ body[data-ov-panel="services"] .ov-close{top:calc(55vh + 0.5rem)}
 @media(prefers-reduced-motion:reduce){
   .wcell{opacity:1;transform:none;transition:none}
   .wcell img{transition:none}
-  #room-enter{transition:none}
+  #room-enter,#room-label{transition:none}
 }
 
 /* ══════════════════════════════════════════
@@ -1639,6 +1654,7 @@ fbq('track', 'PageView');
     <div id="room-scene"></div>
   </div>
   <button type="button" id="room-enter">View work</button>
+  <p id="room-label" aria-hidden="true"></p>
 </div>
 
 <!-- ══ LANDING PAGE ══════════════════════ -->
@@ -2106,7 +2122,7 @@ const IMGS = [
 // True orientation of every pool image (EXIF-aware, baked at
 // build time) — lets every cell pick a matching-orientation photo
 // from the FIRST paint instead of learning after load.
-const IMG_ORI_STATIC = {"images/Project05_Ambiance_HUE/AZZISTUDIOS_Ambiance_Hue_2024_01.jpg":"portrait","images/Project05_Ambiance_HUE/AZZISTUDIOS_Ambiance_Hue_2024_02.jpg":"portrait","images/Project05_Ambiance_HUE/AZZISTUDIOS_Ambiance_Hue_2024_03.jpg":"portrait","images/Project05_Ambiance_HUE/AZZISTUDIOS_Ambiance_Hue_2024_04.jpg":"portrait","images/Project01_Ambiance_AutumnShoot/_37A7482%20copy%202.jpg":"portrait","images/Project01_Ambiance_AutumnShoot/_37A7521%20copy%202.jpg":"portrait","images/Project01_Ambiance_AutumnShoot/_37A7535%20copy%202.jpg":"portrait","images/Project01_Ambiance_AutumnShoot/_37A7580%20copy%202.jpg":"portrait","images/Project01_Ambiance_AutumnShoot/_37A7605%20copy%202.jpg":"portrait","images/Project01_Ambiance_AutumnShoot/_37A7624%20copy%202.jpg":"portrait","images/Project01_Ambiance_AutumnShoot/_37A7684%20copy%202.jpg":"portrait","images/Project01_Ambiance_AutumnShoot/_37A7729%20copy%202.jpg":"portrait","images/Project01_Ambiance_AutumnShoot/_37A7741%20copy%202.jpg":"portrait","images/Project01_Ambiance_AutumnShoot/_37A7767%20copy%202.jpg":"portrait","images/Project01_Ambiance_AutumnShoot/_37A7776%20copy%202.jpg":"portrait","images/Project01_Ambiance_AutumnShoot/_37A7799%20copy%202.jpg":"portrait","images/Project01_Ambiance_AutumnShoot/_37A7845%20copy%202.jpg":"portrait","images/Project01_Ambiance_AutumnShoot/_37A7888%20copy%202.jpg":"portrait","images/Project02_Ambiance_ChristmasBoutique/IMG_3803.jpeg":"portrait","images/Project02_Ambiance_ChristmasBoutique/IMG_3804.jpeg":"portrait","images/Project02_Ambiance_ChristmasBoutique/IMG_3813.jpeg":"portrait","images/Project02_Ambiance_ChristmasBoutique/IMG_3822.jpeg":"portrait","images/Project02_Ambiance_ChristmasBoutique/IMG_3828.jpeg":"portrait","images/Project02_Ambiance_ChristmasBoutique/IMG_3834.jpeg":"portrait","images/Project02_Ambiance_ChristmasBoutique/IMG_3835.jpeg":"portrait","images/Project02_Ambiance_ChristmasBoutique/IMG_3836.jpeg":"portrait","images/Project02_Ambiance_ChristmasBoutique/IMG_3837.jpeg":"portrait","images/Project02_Ambiance_ChristmasBoutique/IMG_3839.jpeg":"portrait","images/Project02_Ambiance_ChristmasBoutique/IMG_3840.jpeg":"portrait","images/Project03_Ambiance_ChristmasCampaign/1.JPG":"portrait","images/Project03_Ambiance_ChristmasCampaign/19.jpg":"portrait","images/Project03_Ambiance_ChristmasCampaign/20.jpg":"landscape","images/Project03_Ambiance_ChristmasCampaign/21.jpg":"portrait","images/Project03_Ambiance_ChristmasCampaign/22.jpg":"portrait","images/Project03_Ambiance_ChristmasCampaign/23.jpg":"portrait","images/Project03_Ambiance_ChristmasCampaign/5.jpg":"portrait","images/Project03_Ambiance_ChristmasCampaign/8.jpg":"portrait","images/Project04_Ambiance_Emozee/emozee1.jpg":"square","images/Project04_Ambiance_Emozee/emozee2.png":"square","images/Project06_Ambiance_SpringShoot/IMG_2340.jpg":"portrait","images/Project06_Ambiance_SpringShoot/IMG_2432.jpg":"portrait","images/Project06_Ambiance_SpringShoot/IMG_2451.jpg":"portrait","images/Project06_Ambiance_SpringShoot/IMG_2469%202.jpg":"portrait","images/Project06_Ambiance_SpringShoot/IMG_2477.jpg":"portrait","images/Project06_Ambiance_SpringShoot/IMG_2585.jpg":"portrait","images/Project06_Ambiance_SpringShoot/IMG_2600.jpg":"portrait","images/Project06_Ambiance_SpringShoot/IMG_2615.jpg":"portrait","images/Project06_Ambiance_SpringShoot/IMG_2634.jpg":"portrait","images/Project06_Ambiance_SpringShoot/IMG_2687.jpg":"portrait","images/Project06_Ambiance_SpringShoot/IMG_2701.jpg":"portrait","images/Project06_Ambiance_SpringShoot/IMG_2703.jpg":"portrait","images/Project07_Ambiance_SummerShoot/010.jpg":"portrait","images/Project07_Ambiance_SummerShoot/011.jpg":"portrait","images/Project07_Ambiance_SummerShoot/0110.jpg":"portrait","images/Project07_Ambiance_SummerShoot/0111.jpg":"portrait","images/Project07_Ambiance_SummerShoot/0112.jpg":"portrait","images/Project07_Ambiance_SummerShoot/0113.jpg":"portrait","images/Project07_Ambiance_SummerShoot/0114.jpg":"portrait","images/Project07_Ambiance_SummerShoot/0115.jpg":"portrait","images/Project07_Ambiance_SummerShoot/0116.jpg":"portrait","images/Project07_Ambiance_SummerShoot/0117.jpg":"portrait","images/Project07_Ambiance_SummerShoot/012.jpg":"portrait","images/Project07_Ambiance_SummerShoot/013.jpg":"portrait","images/Project07_Ambiance_SummerShoot/014.jpg":"portrait","images/Project07_Ambiance_SummerShoot/015.jpg":"portrait","images/Project07_Ambiance_SummerShoot/016.jpg":"portrait","images/Project07_Ambiance_SummerShoot/017.jpg":"portrait","images/Project07_Ambiance_SummerShoot/018.jpg":"portrait","images/Project07_Ambiance_SummerShoot/019.jpg":"portrait","images/Project08_Ambiance_Valentine/010.jpg":"portrait","images/Project08_Ambiance_Valentine/011.JPG":"portrait","images/Project08_Ambiance_Valentine/0111.jpeg":"portrait","images/Project08_Ambiance_Valentine/0112.jpeg":"portrait","images/Project08_Ambiance_Valentine/0113.jpeg":"portrait","images/Project08_Ambiance_Valentine/012.jpg":"portrait","images/Project08_Ambiance_Valentine/013.JPG":"square","images/Project08_Ambiance_Valentine/015.jpeg":"portrait","images/Project08_Ambiance_Valentine/016.jpeg":"portrait","images/Project08_Ambiance_Valentine/017.jpeg":"portrait","images/Project08_Ambiance_Valentine/018.jpeg":"portrait","images/Project08_Ambiance_Valentine/019.jpeg":"portrait","images/Project09_Ambiance_WinterShoot/DSC03053.jpg":"portrait","images/Project09_Ambiance_WinterShoot/DSC03056.jpg":"portrait","images/Project09_Ambiance_WinterShoot/DSC03061.jpg":"portrait","images/Project09_Ambiance_WinterShoot/DSC03070.jpg":"portrait","images/Project09_Ambiance_WinterShoot/DSC03076.jpg":"portrait","images/Project09_Ambiance_WinterShoot/DSC03086.jpg":"portrait","images/Project09_Ambiance_WinterShoot/DSC03099.jpg":"portrait","images/Project09_Ambiance_WinterShoot/DSC03133.jpg":"portrait","images/Project11_Blubay_Shoot/IMG_7880.JPG":"portrait","images/Project11_Blubay_Shoot/IMG_7881.JPG":"landscape","images/Project11_Blubay_Shoot/IMG_7882.JPG":"landscape","images/Project11_Blubay_Shoot/IMG_7883.JPG":"landscape","images/Project11_Blubay_Shoot/IMG_7884.JPG":"portrait","images/Project11_Blubay_Shoot/IMG_7893.JPG":"landscape","images/Project11_Blubay_Shoot/IMG_7895.JPG":"landscape","images/Project11_Blubay_Shoot/IMG_7901.JPG":"landscape","images/Project11_Blubay_Shoot/IMG_7902.JPG":"landscape","images/Project11_Blubay_Shoot/IMG_7903.JPG":"landscape","images/Project11_Blubay_Shoot/IMG_7904.JPG":"portrait","images/Project11_Blubay_Shoot/IMG_7905.JPG":"landscape","images/Project11_Blubay_Shoot/IMG_7906.JPG":"landscape","images/Project11_Blubay_Shoot/IMG_7907.JPG":"portrait","images/Project11_Blubay_Shoot/IMG_7908.JPG":"portrait","images/Project11_Blubay_Shoot/IMG_7935.JPG":"landscape","images/Project14_Eloria_Launch/image00023.png":"portrait","images/Project14_Eloria_Launch/image00024.png":"portrait","images/Project14_Eloria_Launch/image00028.png":"portrait","images/Project14_Eloria_Launch/image00030.png":"portrait","images/Project14_Eloria_Launch/image00032.jpeg":"portrait","images/Project14_Eloria_Launch/image00038.png":"portrait","images/Project14_Eloria_Launch/image00040.png":"portrait","images/Project14_Eloria_Launch/image00043.jpeg":"portrait","images/Project14_Eloria_Launch/image00045.png":"portrait","images/Project14_Eloria_Launch/image00050.png":"portrait","images/Project14_Eloria_Launch/image00052.png":"portrait","images/Project14_Eloria_Launch/image00057.png":"portrait","images/Project15_PinchMoi_TheGarden/DSC09569.JPG":"portrait","images/Project15_PinchMoi_TheGarden/DSC09574.JPG":"portrait","images/Project15_PinchMoi_TheGarden/DSC09593.JPG":"portrait","images/Project15_PinchMoi_TheGarden/DSC09617.JPG":"portrait","images/Project15_PinchMoi_TheGarden/DSC09648.JPG":"portrait","images/Project15_PinchMoi_TheGarden/DSC09711.JPG":"portrait","images/Project15_PinchMoi_TheGarden/DSC09747.JPG":"portrait","images/Project15_PinchMoi_TheGarden/DSC09822.JPG":"portrait","images/Project15_PinchMoi_TheGarden/DSC09836.JPG":"portrait","images/Project15_PinchMoi_TheGarden/DSC09875.JPG":"portrait","images/Project15_PinchMoi_TheGarden/DSC09882.JPG":"portrait","images/Project15_PinchMoi_TheGarden/DSC09900.JPG":"portrait","images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_01.webp":"portrait","images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_02.webp":"portrait","images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_03.webp":"portrait","images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_04.webp":"portrait","images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_05.webp":"landscape","images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_06.webp":"portrait","images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_07.webp":"portrait","images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_08.webp":"portrait","images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_09.webp":"portrait","images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_10.webp":"portrait","images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_11.webp":"portrait","images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_13.webp":"portrait","images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_14.webp":"landscape","images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_15.webp":"portrait","images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_16.webp":"portrait","images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_17.webp":"portrait","images/Project18_Plastik_Roadster/515285069_18511440391057114_5258077007708806205_n.jpg":"portrait","images/Project18_Plastik_Roadster/516740497_18512180509057114_3339638040969611148_n.jpg":"portrait","images/Project18_Plastik_Roadster/517855742_18512547376057114_6651450596493651219_n.jpg":"portrait","images/Project18_Plastik_Roadster/527953147_18517432660057114_9115896980160238796_n.jpg":"portrait","images/Project18_Plastik_Roadster/528296516_18517432687057114_5396667161801077676_n.jpg":"portrait","images/Project18_Plastik_Roadster/528330731_18517432678057114_4771236940823808404_n.jpg":"portrait","images/Project18_Plastik_Roadster/529160533_18517432447057114_3963628044403323556_n.jpg":"portrait","images/Project18_Plastik_Roadster/529514908_18517432669057114_3525830708845009008_n.jpg":"portrait","images/Project18_Plastik_Roadster/529839148_18517432648057114_1648346591603768476_n.jpg":"portrait","images/Project19_Ambiance_BeirutLiving/AZZISTUDIOS_Ambiance_BeirutLiving_2024_01b.jpg":"portrait","images/Project19_Ambiance_BeirutLiving/AZZISTUDIOS_Ambiance_BeirutLiving_2024_02b.jpg":"portrait","images/Project19_Ambiance_BeirutLiving/AZZISTUDIOS_Ambiance_BeirutLiving_2024_03b.jpg":"landscape","images/Project19_Ambiance_BeirutLiving/AZZISTUDIOS_Ambiance_BeirutLiving_2024_04b.jpg":"landscape","images/Project19_Ambiance_BeirutLiving/AZZISTUDIOS_Ambiance_BeirutLiving_2024_05b.jpg":"landscape","images/Project20_Sayidaty_RichWife/AZZISTUDIOS_Sayidaty_RichWife_2026_01.jpg":"portrait","images/Project20_Sayidaty_RichWife/AZZISTUDIOS_Sayidaty_RichWife_2026_02.jpg":"portrait","images/Project20_Sayidaty_RichWife/AZZISTUDIOS_Sayidaty_RichWife_2026_03.jpg":"portrait","images/Project20_Sayidaty_RichWife/AZZISTUDIOS_Sayidaty_RichWife_2026_04.jpg":"portrait","images/Project20_Sayidaty_RichWife/AZZISTUDIOS_Sayidaty_RichWife_2026_05.jpg":"portrait","images/Project20_Sayidaty_RichWife/AZZISTUDIOS_Sayidaty_RichWife_2026_06.jpg":"portrait","images/Project20_Sayidaty_RichWife/AZZISTUDIOS_Sayidaty_RichWife_2026_07.jpg":"portrait","images/Project20_Sayidaty_RichWife/AZZISTUDIOS_Sayidaty_RichWife_2026_08.jpg":"portrait","images/Project20_Sayidaty_RichWife/AZZISTUDIOS_Sayidaty_RichWife_2026_09.jpg":"portrait","images/Project20_Sayidaty_RichWife/AZZISTUDIOS_Sayidaty_RichWife_2026_10.jpg":"portrait","images/Project21_Nara_InYourSkin/AZZISTUDIOS_Nara_InYourSkin_2026_01c.jpg":"portrait","images/Project21_Nara_InYourSkin/AZZISTUDIOS_Nara_InYourSkin_2026_02c.jpg":"landscape","images/Project21_Nara_InYourSkin/AZZISTUDIOS_Nara_InYourSkin_2026_03c.jpg":"portrait","images/Project21_Nara_InYourSkin/AZZISTUDIOS_Nara_InYourSkin_2026_04c.jpg":"portrait","images/Project21_Nara_InYourSkin/AZZISTUDIOS_Nara_InYourSkin_2026_05c.jpg":"portrait","images/Project21_Nara_InYourSkin/AZZISTUDIOS_Nara_InYourSkin_2026_06c.jpg":"portrait","images/Project21_Nara_InYourSkin/AZZISTUDIOS_Nara_InYourSkin_2026_07c.jpg":"portrait","images/Project21_Nara_InYourSkin/AZZISTUDIOS_Nara_InYourSkin_2026_08c.jpg":"landscape","images/Project21_Nara_InYourSkin/AZZISTUDIOS_Nara_InYourSkin_2026_09c.jpg":"portrait","images/Project21_Nara_InYourSkin/AZZISTUDIOS_Nara_InYourSkin_2026_10c.jpg":"portrait","images/Project21_Nara_InYourSkin/AZZISTUDIOS_Nara_InYourSkin_2026_11c.jpg":"portrait","images/Project21_Nara_InYourSkin/AZZISTUDIOS_Nara_InYourSkin_2026_12c.jpg":"portrait"};
+const IMG_ORI_STATIC = {"images/Project05_Ambiance_HUE/AZZISTUDIOS_Ambiance_Hue_2024_01.jpg":"portrait","images/Project05_Ambiance_HUE/AZZISTUDIOS_Ambiance_Hue_2024_02.jpg":"portrait","images/Project05_Ambiance_HUE/AZZISTUDIOS_Ambiance_Hue_2024_03.jpg":"portrait","images/Project05_Ambiance_HUE/AZZISTUDIOS_Ambiance_Hue_2024_04.jpg":"portrait","images/Project01_Ambiance_AutumnShoot/_37A7482%20copy%202.jpg":"portrait","images/Project01_Ambiance_AutumnShoot/_37A7521%20copy%202.jpg":"portrait","images/Project01_Ambiance_AutumnShoot/_37A7535%20copy%202.jpg":"portrait","images/Project01_Ambiance_AutumnShoot/_37A7580%20copy%202.jpg":"portrait","images/Project01_Ambiance_AutumnShoot/_37A7605%20copy%202.jpg":"portrait","images/Project01_Ambiance_AutumnShoot/_37A7624%20copy%202.jpg":"portrait","images/Project01_Ambiance_AutumnShoot/_37A7684%20copy%202.jpg":"portrait","images/Project01_Ambiance_AutumnShoot/_37A7729%20copy%202.jpg":"portrait","images/Project01_Ambiance_AutumnShoot/_37A7741%20copy%202.jpg":"portrait","images/Project01_Ambiance_AutumnShoot/_37A7767%20copy%202.jpg":"portrait","images/Project01_Ambiance_AutumnShoot/_37A7776%20copy%202.jpg":"portrait","images/Project01_Ambiance_AutumnShoot/_37A7799%20copy%202.jpg":"portrait","images/Project01_Ambiance_AutumnShoot/_37A7845%20copy%202.jpg":"portrait","images/Project01_Ambiance_AutumnShoot/_37A7888%20copy%202.jpg":"portrait","images/Project02_Ambiance_ChristmasBoutique/IMG_3803.jpeg":"portrait","images/Project02_Ambiance_ChristmasBoutique/IMG_3804.jpeg":"portrait","images/Project02_Ambiance_ChristmasBoutique/IMG_3813.jpeg":"portrait","images/Project02_Ambiance_ChristmasBoutique/IMG_3822.jpeg":"portrait","images/Project02_Ambiance_ChristmasBoutique/IMG_3828.jpeg":"portrait","images/Project02_Ambiance_ChristmasBoutique/IMG_3834.jpeg":"portrait","images/Project02_Ambiance_ChristmasBoutique/IMG_3835.jpeg":"portrait","images/Project02_Ambiance_ChristmasBoutique/IMG_3836.jpeg":"portrait","images/Project02_Ambiance_ChristmasBoutique/IMG_3837.jpeg":"portrait","images/Project02_Ambiance_ChristmasBoutique/IMG_3839.jpeg":"portrait","images/Project02_Ambiance_ChristmasBoutique/IMG_3840.jpeg":"portrait","images/Project03_Ambiance_ChristmasCampaign/1.JPG":"portrait","images/Project03_Ambiance_ChristmasCampaign/19.jpg":"portrait","images/Project03_Ambiance_ChristmasCampaign/20.jpg":"landscape","images/Project03_Ambiance_ChristmasCampaign/21.jpg":"portrait","images/Project03_Ambiance_ChristmasCampaign/22.jpg":"portrait","images/Project03_Ambiance_ChristmasCampaign/23.jpg":"portrait","images/Project03_Ambiance_ChristmasCampaign/5.jpg":"portrait","images/Project03_Ambiance_ChristmasCampaign/8.jpg":"portrait","images/Project04_Ambiance_Emozee/emozee1.jpg":"square","images/Project04_Ambiance_Emozee/emozee2.png":"square","images/Project06_Ambiance_SpringShoot/IMG_2340.jpg":"portrait","images/Project06_Ambiance_SpringShoot/IMG_2432.jpg":"portrait","images/Project06_Ambiance_SpringShoot/IMG_2451.jpg":"portrait","images/Project06_Ambiance_SpringShoot/IMG_2469%202.jpg":"portrait","images/Project06_Ambiance_SpringShoot/IMG_2477.jpg":"portrait","images/Project06_Ambiance_SpringShoot/IMG_2585.jpg":"portrait","images/Project06_Ambiance_SpringShoot/IMG_2600.jpg":"portrait","images/Project06_Ambiance_SpringShoot/IMG_2615.jpg":"portrait","images/Project06_Ambiance_SpringShoot/IMG_2634.jpg":"portrait","images/Project06_Ambiance_SpringShoot/IMG_2687.jpg":"portrait","images/Project06_Ambiance_SpringShoot/IMG_2701.jpg":"portrait","images/Project06_Ambiance_SpringShoot/IMG_2703.jpg":"portrait","images/Project07_Ambiance_SummerShoot/010.jpg":"portrait","images/Project07_Ambiance_SummerShoot/011.jpg":"portrait","images/Project07_Ambiance_SummerShoot/0110.jpg":"portrait","images/Project07_Ambiance_SummerShoot/0111.jpg":"portrait","images/Project07_Ambiance_SummerShoot/0112.jpg":"portrait","images/Project07_Ambiance_SummerShoot/0113.jpg":"portrait","images/Project07_Ambiance_SummerShoot/0114.jpg":"portrait","images/Project07_Ambiance_SummerShoot/0115.jpg":"portrait","images/Project07_Ambiance_SummerShoot/0116.jpg":"portrait","images/Project07_Ambiance_SummerShoot/0117.jpg":"portrait","images/Project07_Ambiance_SummerShoot/012.jpg":"portrait","images/Project07_Ambiance_SummerShoot/013.jpg":"portrait","images/Project07_Ambiance_SummerShoot/014.jpg":"portrait","images/Project07_Ambiance_SummerShoot/015.jpg":"portrait","images/Project07_Ambiance_SummerShoot/016.jpg":"portrait","images/Project07_Ambiance_SummerShoot/017.jpg":"portrait","images/Project07_Ambiance_SummerShoot/018.jpg":"portrait","images/Project07_Ambiance_SummerShoot/019.jpg":"portrait","images/Project08_Ambiance_Valentine/010.jpg":"portrait","images/Project08_Ambiance_Valentine/011.JPG":"portrait","images/Project08_Ambiance_Valentine/0111.jpeg":"portrait","images/Project08_Ambiance_Valentine/0112.jpeg":"portrait","images/Project08_Ambiance_Valentine/0113.jpeg":"portrait","images/Project08_Ambiance_Valentine/012.jpg":"portrait","images/Project08_Ambiance_Valentine/013.JPG":"square","images/Project08_Ambiance_Valentine/015.jpeg":"portrait","images/Project08_Ambiance_Valentine/016.jpeg":"portrait","images/Project08_Ambiance_Valentine/017.jpeg":"portrait","images/Project08_Ambiance_Valentine/018.jpeg":"portrait","images/Project08_Ambiance_Valentine/019.jpeg":"portrait","images/Project09_Ambiance_WinterShoot/DSC03053.jpg":"portrait","images/Project09_Ambiance_WinterShoot/DSC03056.jpg":"portrait","images/Project09_Ambiance_WinterShoot/DSC03061.jpg":"portrait","images/Project09_Ambiance_WinterShoot/DSC03070.jpg":"portrait","images/Project09_Ambiance_WinterShoot/DSC03076.jpg":"portrait","images/Project09_Ambiance_WinterShoot/DSC03086.jpg":"portrait","images/Project09_Ambiance_WinterShoot/DSC03099.jpg":"portrait","images/Project09_Ambiance_WinterShoot/DSC03133.jpg":"portrait","images/Project11_Blubay_Shoot/IMG_7880.JPG":"portrait","images/Project11_Blubay_Shoot/IMG_7881.JPG":"landscape","images/Project11_Blubay_Shoot/IMG_7882.JPG":"landscape","images/Project11_Blubay_Shoot/IMG_7883.JPG":"landscape","images/Project11_Blubay_Shoot/IMG_7884.JPG":"portrait","images/Project11_Blubay_Shoot/IMG_7893.JPG":"landscape","images/Project11_Blubay_Shoot/IMG_7895.JPG":"landscape","images/Project11_Blubay_Shoot/IMG_7901.JPG":"landscape","images/Project11_Blubay_Shoot/IMG_7902.JPG":"landscape","images/Project11_Blubay_Shoot/IMG_7903.JPG":"landscape","images/Project11_Blubay_Shoot/IMG_7904.JPG":"portrait","images/Project11_Blubay_Shoot/IMG_7905.JPG":"landscape","images/Project11_Blubay_Shoot/IMG_7906.JPG":"landscape","images/Project11_Blubay_Shoot/IMG_7907.JPG":"portrait","images/Project11_Blubay_Shoot/IMG_7908.JPG":"portrait","images/Project11_Blubay_Shoot/IMG_7935.JPG":"landscape","images/Project14_Eloria_Launch/image00023.png":"portrait","images/Project14_Eloria_Launch/image00024.png":"portrait","images/Project14_Eloria_Launch/image00028.png":"portrait","images/Project14_Eloria_Launch/image00030.png":"portrait","images/Project14_Eloria_Launch/image00032.jpeg":"portrait","images/Project14_Eloria_Launch/image00038.png":"portrait","images/Project14_Eloria_Launch/image00040.png":"portrait","images/Project14_Eloria_Launch/image00043.jpeg":"portrait","images/Project14_Eloria_Launch/image00045.png":"portrait","images/Project14_Eloria_Launch/image00050.png":"portrait","images/Project14_Eloria_Launch/image00052.png":"portrait","images/Project14_Eloria_Launch/image00057.png":"portrait","images/Project15_PinchMoi_TheGarden/DSC09569.JPG":"portrait","images/Project15_PinchMoi_TheGarden/DSC09574.JPG":"portrait","images/Project15_PinchMoi_TheGarden/DSC09593.JPG":"portrait","images/Project15_PinchMoi_TheGarden/DSC09617.JPG":"portrait","images/Project15_PinchMoi_TheGarden/DSC09648.JPG":"portrait","images/Project15_PinchMoi_TheGarden/DSC09711.JPG":"portrait","images/Project15_PinchMoi_TheGarden/DSC09747.JPG":"portrait","images/Project15_PinchMoi_TheGarden/DSC09822.JPG":"portrait","images/Project15_PinchMoi_TheGarden/DSC09836.JPG":"portrait","images/Project15_PinchMoi_TheGarden/DSC09875.JPG":"portrait","images/Project15_PinchMoi_TheGarden/DSC09882.JPG":"portrait","images/Project15_PinchMoi_TheGarden/DSC09900.JPG":"portrait","images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_01.webp":"portrait","images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_02.webp":"portrait","images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_03.webp":"portrait","images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_04.webp":"portrait","images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_05.webp":"landscape","images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_06.webp":"portrait","images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_07.webp":"portrait","images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_08.webp":"portrait","images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_09.webp":"portrait","images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_10.webp":"portrait","images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_11.webp":"portrait","images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_13.webp":"portrait","images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_14.webp":"landscape","images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_15.webp":"portrait","images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_16.webp":"portrait","images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_17.webp":"portrait","images/Project18_Plastik_Roadster/515285069_18511440391057114_5258077007708806205_n.jpg":"portrait","images/Project18_Plastik_Roadster/516740497_18512180509057114_3339638040969611148_n.jpg":"portrait","images/Project18_Plastik_Roadster/517855742_18512547376057114_6651450596493651219_n.jpg":"portrait","images/Project18_Plastik_Roadster/527953147_18517432660057114_9115896980160238796_n.jpg":"portrait","images/Project18_Plastik_Roadster/528296516_18517432687057114_5396667161801077676_n.jpg":"portrait","images/Project18_Plastik_Roadster/528330731_18517432678057114_4771236940823808404_n.jpg":"portrait","images/Project18_Plastik_Roadster/529160533_18517432447057114_3963628044403323556_n.jpg":"portrait","images/Project18_Plastik_Roadster/529514908_18517432669057114_3525830708845009008_n.jpg":"portrait","images/Project18_Plastik_Roadster/529839148_18517432648057114_1648346591603768476_n.jpg":"portrait","images/Project19_Ambiance_BeirutLiving/AZZISTUDIOS_Ambiance_BeirutLiving_2024_01b.jpg":"portrait","images/Project19_Ambiance_BeirutLiving/AZZISTUDIOS_Ambiance_BeirutLiving_2024_02b.jpg":"portrait","images/Project19_Ambiance_BeirutLiving/AZZISTUDIOS_Ambiance_BeirutLiving_2024_03b.jpg":"landscape","images/Project19_Ambiance_BeirutLiving/AZZISTUDIOS_Ambiance_BeirutLiving_2024_04b.jpg":"landscape","images/Project19_Ambiance_BeirutLiving/AZZISTUDIOS_Ambiance_BeirutLiving_2024_05b.jpg":"landscape","images/Project20_Sayidaty_RichWife/AZZISTUDIOS_Sayidaty_RichWife_2026_01.jpg":"portrait","images/Project20_Sayidaty_RichWife/AZZISTUDIOS_Sayidaty_RichWife_2026_02.jpg":"portrait","images/Project20_Sayidaty_RichWife/AZZISTUDIOS_Sayidaty_RichWife_2026_03.jpg":"portrait","images/Project20_Sayidaty_RichWife/AZZISTUDIOS_Sayidaty_RichWife_2026_04.jpg":"portrait","images/Project20_Sayidaty_RichWife/AZZISTUDIOS_Sayidaty_RichWife_2026_05.jpg":"portrait","images/Project20_Sayidaty_RichWife/AZZISTUDIOS_Sayidaty_RichWife_2026_06.jpg":"portrait","images/Project20_Sayidaty_RichWife/AZZISTUDIOS_Sayidaty_RichWife_2026_07.jpg":"portrait","images/Project20_Sayidaty_RichWife/AZZISTUDIOS_Sayidaty_RichWife_2026_08.jpg":"portrait","images/Project20_Sayidaty_RichWife/AZZISTUDIOS_Sayidaty_RichWife_2026_09.jpg":"portrait","images/Project20_Sayidaty_RichWife/AZZISTUDIOS_Sayidaty_RichWife_2026_10.jpg":"portrait","images/Project21_Nara_InYourSkin/AZZISTUDIOS_Nara_InYourSkin_2026_01c.jpg":"portrait","images/Project21_Nara_InYourSkin/AZZISTUDIOS_Nara_InYourSkin_2026_02c.jpg":"landscape","images/Project21_Nara_InYourSkin/AZZISTUDIOS_Nara_InYourSkin_2026_03c.jpg":"portrait","images/Project21_Nara_InYourSkin/AZZISTUDIOS_Nara_InYourSkin_2026_04c.jpg":"portrait","images/Project21_Nara_InYourSkin/AZZISTUDIOS_Nara_InYourSkin_2026_05c.jpg":"portrait","images/Project21_Nara_InYourSkin/AZZISTUDIOS_Nara_InYourSkin_2026_06c.jpg":"portrait","images/Project21_Nara_InYourSkin/AZZISTUDIOS_Nara_InYourSkin_2026_07c.jpg":"portrait","images/Project21_Nara_InYourSkin/AZZISTUDIOS_Nara_InYourSkin_2026_08c.jpg":"landscape","images/Project21_Nara_InYourSkin/AZZISTUDIOS_Nara_InYourSkin_2026_09c.jpg":"portrait","images/Project21_Nara_InYourSkin/AZZISTUDIOS_Nara_InYourSkin_2026_10c.jpg":"portrait","images/Project21_Nara_InYourSkin/AZZISTUDIOS_Nara_InYourSkin_2026_11c.jpg":"portrait","images/Project21_Nara_InYourSkin/AZZISTUDIOS_Nara_InYourSkin_2026_12c.jpg":"portrait","images/Project22_Nara_SocialMedia/AZZISTUDIOS_Nara_SocialMedia_2026_06.jpg":"portrait","images/Project22_Nara_SocialMedia/AZZISTUDIOS_Nara_SocialMedia_2026_09.jpg":"portrait","images/Project22_Nara_SocialMedia/AZZISTUDIOS_Nara_SocialMedia_2026_12.jpg":"portrait","images/Project23_VanessaDammous_GlassOverClay/AZZISTUDIOS_VanessaDammous_GlassOverClay_2026_01.jpg":"portrait","images/Project23_VanessaDammous_GlassOverClay/AZZISTUDIOS_VanessaDammous_GlassOverClay_2026_02.jpg":"portrait","images/Project23_VanessaDammous_GlassOverClay/AZZISTUDIOS_VanessaDammous_GlassOverClay_2026_03.jpg":"portrait","images/Project23_VanessaDammous_GlassOverClay/AZZISTUDIOS_VanessaDammous_GlassOverClay_2026_04.jpg":"portrait","images/Project23_VanessaDammous_GlassOverClay/AZZISTUDIOS_VanessaDammous_GlassOverClay_2026_05.jpg":"portrait","images/Project23_VanessaDammous_GlassOverClay/AZZISTUDIOS_VanessaDammous_GlassOverClay_2026_07.jpg":"portrait","images/Project23_VanessaDammous_GlassOverClay/AZZISTUDIOS_VanessaDammous_GlassOverClay_2026_09.jpg":"portrait","images/Project23_VanessaDammous_GlassOverClay/AZZISTUDIOS_VanessaDammous_GlassOverClay_2026_14.jpg":"portrait"};
 
 // ══ WALL LAYOUTS ══════════════════════════════════════════
 // Each wall has a regular cols × rows grid; cells span various
@@ -2117,18 +2133,18 @@ const IMG_ORI_STATIC = {"images/Project05_Ambiance_HUE/AZZISTUDIOS_Ambiance_Hue_
 const WALL_LAYOUTS = {
   back: { cols:10, rows:6, cells: [
     {c:2, r:4, w:3, h:2, video:'images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_Video_loop.mp4'},
-    {c:3, r:1, w:1, h:2},   // portrait
-    {c:5, r:1, w:1, h:2},   // portrait
-    {c:8, r:1, w:1, h:2},   // portrait
+    {c:3, r:1, w:1, h:2, lead:true},   // portrait
+    {c:5, r:1, w:1, h:2, lead:true},   // portrait
+    {c:8, r:1, w:1, h:2, lead:true},   // portrait
     {c:10, r:1, w:1, h:2},   // portrait
     {c:2, r:2, w:1, h:1},   // square
     {c:7, r:2, w:1, h:1},   // square
-    {c:9, r:2, w:1, h:2},   // portrait
+    {c:9, r:2, w:1, h:2, lead:true},   // portrait
     {c:1, r:3, w:1, h:2},   // portrait
     {c:3, r:3, w:2, h:1},   // landscape
     {c:10, r:3, w:1, h:2},   // portrait
-    {c:5, r:4, w:1, h:2},   // portrait
-    {c:8, r:4, w:1, h:2},   // portrait
+    {c:5, r:4, w:1, h:2, lead:true},   // portrait
+    {c:8, r:4, w:1, h:2, lead:true},   // portrait
     {c:7, r:5, w:1, h:2},   // portrait
   ]},
   left: { cols:6, rows:6, cells: [
@@ -2276,7 +2292,7 @@ function buildRoom() {
       url.slice('images/'.length).replace(/\.(jpe?g|png|webp)$/i, '.webp');
 
   // ── Bookkeeping ──
-  // projectCount: project name → how many cells currently show it
+  // projectCount: client name → how many cells currently show it
   // liveUrls:     URLs currently visible (no duplicates on screen)
   // cellUrl:      WeakMap cell-element → URL currently showing
   const projectCount = {};
@@ -2286,28 +2302,72 @@ function buildRoom() {
   // flushed by revealRoom once the mosaic is on screen.
   const videoStarters = [];
 
-  // Per-project on-screen cap. Desktop was 2 "for variety" — but
-  // 15 projects × 2 = 30 pictures against ~63 image cells across
-  // the five walls, so HALF the desktop grid could never receive a
-  // photo and sat as an empty box. 6 per project (~90 capacity)
-  // fills every cell. liveUrls still guarantees no single PHOTO
-  // appears more than once on screen — the "don't repeat images"
-  // rule — so the higher cap only admits more DISTINCT photos from
-  // each project. 150 unique images in the pool.
-  const MAX_PER_PROJECT = window.matchMedia('(max-width: 600px)').matches ? 12 : 6;
+  // The mosaic's own pool: IMGS minus the pictures whose lettering a cell
+  // would cut (posters, mastheads, signs) and one double. They stay on the
+  // work page and on their project pages. Marc, 29 Dec 2026.
+  const MOSAIC_SKIP = new Set([
+    'images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_13.webp',
+    'images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_14.webp',
+    'images/Project18_Plastik_Roadster/515285069_18511440391057114_5258077007708806205_n.jpg',
+    'images/Project18_Plastik_Roadster/516740497_18512180509057114_3339638040969611148_n.jpg',
+    'images/Project18_Plastik_Roadster/517855742_18512547376057114_6651450596493651219_n.jpg',
+    'images/Project18_Plastik_Roadster/527953147_18517432660057114_9115896980160238796_n.jpg',
+    'images/Project18_Plastik_Roadster/529514908_18517432669057114_3525830708845009008_n.jpg',
+    'images/Project18_Plastik_Roadster/529839148_18517432648057114_1648346591603768476_n.jpg',
+    'images/Project20_Sayidaty_RichWife/AZZISTUDIOS_Sayidaty_RichWife_2026_01.jpg',
+    'images/Project20_Sayidaty_RichWife/AZZISTUDIOS_Sayidaty_RichWife_2026_03.jpg',
+    'images/Project20_Sayidaty_RichWife/AZZISTUDIOS_Sayidaty_RichWife_2026_04.jpg',
+    'images/Project20_Sayidaty_RichWife/AZZISTUDIOS_Sayidaty_RichWife_2026_09.jpg',
+    'images/Project20_Sayidaty_RichWife/AZZISTUDIOS_Sayidaty_RichWife_2026_10.jpg',
+    'images/Project22_Nara_SocialMedia/AZZISTUDIOS_Nara_SocialMedia_2026_12.jpg'
+  ]);
+  const POOL = IMGS.filter(url => !MOSAIC_SKIP.has(url));
+  // Two clean Roadster pictures with a neon sign at the top: zoomed from the
+  // bottom edge so the sign falls outside the cell. [origin/position x, zoom]
+  const MOSAIC_FRAME = {
+    'images/Project18_Plastik_Roadster/528296516_18517432687057114_5396667161801077676_n.jpg': ['88%', 1.34],
+    'images/Project18_Plastik_Roadster/528330731_18517432678057114_4771236940823808404_n.jpg': ['50%', 1.16],
+  };
+  function frame(img, url){
+    const f = MOSAIC_FRAME[url];
+    if (!f) return;
+    img.style.objectPosition = img.style.transformOrigin = f[0] + ' 100%';
+    img.style.transform = 'scale(' + f[1] + ')';
+  }
+  // The first view of the main back-wall cells is led by these. Everything
+  // else, and every hover, draws from the whole pool.
+  const LEADS = [
+    'images/Project21_Nara_InYourSkin/AZZISTUDIOS_Nara_InYourSkin_2026_01c.jpg',
+    'images/Project21_Nara_InYourSkin/AZZISTUDIOS_Nara_InYourSkin_2026_04c.jpg',
+    'images/Project21_Nara_InYourSkin/AZZISTUDIOS_Nara_InYourSkin_2026_06c.jpg',
+    'images/Project21_Nara_InYourSkin/AZZISTUDIOS_Nara_InYourSkin_2026_07c.jpg',
+    'images/Project21_Nara_InYourSkin/AZZISTUDIOS_Nara_InYourSkin_2026_11c.jpg',
+    'images/Project20_Sayidaty_RichWife/AZZISTUDIOS_Sayidaty_RichWife_2026_02.jpg',
+    'images/Project20_Sayidaty_RichWife/AZZISTUDIOS_Sayidaty_RichWife_2026_05.jpg',
+    'images/Project20_Sayidaty_RichWife/AZZISTUDIOS_Sayidaty_RichWife_2026_07.jpg',
+    'images/Project14_Eloria_Launch/image00032.jpeg',
+    'images/Project14_Eloria_Launch/image00045.png',
+    'images/Project11_Blubay_Shoot/IMG_7880.JPG',
+    'images/Project11_Blubay_Shoot/IMG_7884.JPG',
+    'images/Project23_VanessaDammous_GlassOverClay/AZZISTUDIOS_VanessaDammous_GlassOverClay_2026_01.jpg',
+    'images/Project23_VanessaDammous_GlassOverClay/AZZISTUDIOS_VanessaDammous_GlassOverClay_2026_07.jpg'
+  ];
+
+  // Balance is per CLIENT, not per shoot: Ambiance's five shoots count as one,
+  // or it takes over the room.
+  const clientOf = url => projectOf(url).split('_')[1];
+  const MAX_PER_CLIENT = window.matchMedia('(max-width: 600px)').matches ? 12 : 8;
 
   function bump(p, delta){
     projectCount[p] = (projectCount[p] || 0) + delta;
     if (projectCount[p] <= 0) delete projectCount[p];
   }
 
-  // Pick an image for a cell.
-  //   • Initial fill (currentUrl == null): respect "≤ 2 per project on
-  //     screen" and don't duplicate something already visible.
-  //   • Hover swap (currentUrl != null): same as above PLUS the new
-  //     image MUST be from a different project than the one being
-  //     replaced, so hovering never shows the same project twice in
-  //     a row for that cell.
+  // Pick an image for a cell. A client is drawn first, the ones least on
+  // screen being the most likely, then one of its pictures.
+  //   • never a picture already on screen
+  //   • under the per-client cap, in the cell's own orientation if possible
+  //   • on a hover swap, never the same client twice in a row in that cell
   // Lazily-populated orientation map for every image. Filled as
   // images load into cells (see the `load` listener below).
   const IMG_ORI = (window.__azziImgOri = window.__azziImgOri || {});
@@ -2320,62 +2380,45 @@ function buildRoom() {
     if (r < 1.1)  return 'square';
     return 'landscape';
   }
-  function pickImage(currentUrl, wantOri){
-    const currentProject = currentUrl ? projectOf(currentUrl) : null;
-    const candidates = [];
-    for (const url of IMGS){
-      if (url === currentUrl) continue;
-      if (liveUrls.has(url)) continue;
-      const p = projectOf(url);
-      if (currentProject && p === currentProject) continue;  // no same-project swap
-      if ((projectCount[p] || 0) >= MAX_PER_PROJECT) continue;
-      // Orientation match — known orientations must match the cell's
-      // shape. Unknown orientations are admitted (they get checked
-      // post-load and swapped if mismatched).
-      if (wantOri) {
-        const o = IMG_ORI[url];
-        if (o && o !== wantOri) continue;
-      }
-      candidates.push(url);
+  function draw(list){
+    const byClient = {};
+    list.forEach(url => { (byClient[clientOf(url)] = byClient[clientOf(url)] || []).push(url); });
+    const names = Object.keys(byClient);
+    const weight = names.map(n => 1 / Math.pow(1 + (projectCount[n] || 0), 2));
+    let roll = Math.random() * weight.reduce((a, b) => a + b, 0), i = 0;
+    while (i < names.length - 1 && (roll -= weight[i]) > 0) i++;
+    const pics = byClient[names[i]];
+    return pics[Math.floor(Math.random() * pics.length)];
+  }
+  function pickImage(currentUrl, wantOri, lead){
+    const currentClient = currentUrl ? clientOf(currentUrl) : null;
+    const free = POOL.filter(url => url !== currentUrl && !liveUrls.has(url) &&
+                                    clientOf(url) !== currentClient);
+    if (lead) {
+      // One client per lead cell until every client has had one.
+      const l = LEADS.filter(url => free.includes(url));
+      const n = url => projectCount[clientOf(url)] || 0;
+      const least = Math.min(...l.map(n));
+      if (l.length) return draw(l.filter(url => n(url) === least));
     }
-    if (!candidates.length) {
-      // Fallback 1: relax ORIENTATION matching only — the project
-      // cap still holds.
-      for (const url of IMGS){
-        if (url === currentUrl) continue;
-        if (liveUrls.has(url)) continue;
-        const p = projectOf(url);
-        if (currentProject && p === currentProject) continue;
-        if ((projectCount[p] || 0) >= MAX_PER_PROJECT) continue;
-        candidates.push(url);
-      }
-    }
-    if (!candidates.length) {
-      // Fallback 2: relax the PROJECT CAP too. A cell must end up
-      // with a photo — the only rule that never bends is liveUrls:
-      // no single picture twice on screen.
-      for (const url of IMGS){
-        if (url === currentUrl) continue;
-        if (liveUrls.has(url)) continue;
-        const p = projectOf(url);
-        if (currentProject && p === currentProject) continue;
-        candidates.push(url);
-      }
-    }
-    return candidates.length
-      ? candidates[Math.floor(Math.random() * candidates.length)]
-      : currentUrl;
+    const capped = free.filter(url => (projectCount[clientOf(url)] || 0) < MAX_PER_CLIENT);
+    // Unknown orientations are admitted (checked after they load).
+    const fitting = capped.filter(url => !wantOri || !IMG_ORI[url] || IMG_ORI[url] === wantOri);
+    // Relax the orientation first, then the cap. The one rule that never
+    // bends is liveUrls: no picture twice on screen.
+    const list = fitting.length ? fitting : capped.length ? capped : free;
+    return list.length ? draw(list) : currentUrl;
   }
 
   function commit(cell, newUrl){
     const oldUrl = cellUrl.get(cell);
     if (oldUrl){
       liveUrls.delete(oldUrl);
-      bump(projectOf(oldUrl), -1);
+      bump(clientOf(oldUrl), -1);
     }
     cellUrl.set(cell, newUrl);
     liveUrls.add(newUrl);
-    bump(projectOf(newUrl), 1);
+    bump(clientOf(newUrl), 1);
   }
 
   // ── Cell construction ──
@@ -2450,6 +2493,12 @@ function buildRoom() {
       vid.addEventListener('timeupdate', () => {
         if (vid.currentTime >= 3) vid.currentTime = 0;   // loop first 3s
       });
+      // The Asteri film types a caption ("SOUTH OF FRANCE / RIYADH") along its
+      // bottom edge; the cell shows the picture above it.
+      if (pos.video.includes('Project17_')) {
+        vid.style.transformOrigin = '50% 0';
+        vid.style.transform = 'scale(1.24)';
+      }
       cell._videoUrl = pos.video;   // which project a click on this cell opens
       cell._startVideo = () => {
         vid.src = pos.video;
@@ -2461,8 +2510,8 @@ function buildRoom() {
       cell.appendChild(vid);
     } else {
       // ── Image cell ──
-      const initUrl = pickImage(null, cellOri);
-      // Safety: pickImage returns null when every IMGS entry is
+      const initUrl = pickImage(null, cellOri, pos.lead);
+      // Safety: pickImage returns null when every POOL entry is
       // already on screen (can happen on mobile where we generate
       // many extra cells). thumb(null) would throw, killing the
       // entire buildRoom and leaving the loader stuck. Render the
@@ -2475,6 +2524,7 @@ function buildRoom() {
       commit(cell, initUrl);
       const imgA = document.createElement('img');
       imgA.className = 'img-a';
+      frame(imgA, initUrl);
       // Phones: the src is held back until cullOffscreen() has
       // measured which cells can actually be seen (see below).
       if (isMobileMQ.matches) imgA.dataset.src = thumb(initUrl, isLarge);
@@ -2491,9 +2541,10 @@ function buildRoom() {
       // Record orientation on load. If it doesn't match this
       // cell's shape, swap to a better match.
       imgA.addEventListener('load', () => {
+        const known = IMG_ORI[initUrl];   // already placed on purpose
         const ori = classifyOri(imgA.naturalWidth, imgA.naturalHeight);
         IMG_ORI[initUrl] = ori;
-        if (ori !== cellOri && cell._swap) cell._swap();
+        if (!known && ori !== cellOri && cell._swap) cell._swap();
       }, { once: true });
       // A thumb that fails outright must not leave a grey box: turn
       // the cell into white space and let it join the reveal.
@@ -2515,9 +2566,11 @@ function buildRoom() {
       const newUrl = pickImage(oldUrl, cellOri);
       if (!newUrl || newUrl === oldUrl) return;
       swapping = true;
+      liveUrls.add(newUrl);   // reserved now, so no other cell picks it meanwhile
 
       const newImg = document.createElement('img');
       newImg.className = 'img-b';
+      frame(newImg, newUrl);
       newImg.src = thumb(newUrl, isLarge);
       newImg.alt = '';
       newImg.decoding = 'async';
@@ -2563,6 +2616,7 @@ function buildRoom() {
         newImg.addEventListener('load', begin, { once: true });
         newImg.addEventListener('error', () => {
           newImg.remove();
+          liveUrls.delete(newUrl);
           cell._pendingUrl = null;
           swapping = false;
         }, { once: true });
@@ -2694,7 +2748,7 @@ function buildRoom() {
         return;
       }
       const url = cellUrl.get(cell);
-      if (url) { liveUrls.delete(url); bump(projectOf(url), -1); cellUrl.delete(cell); }
+      if (url) { liveUrls.delete(url); bump(clientOf(url), -1); cellUrl.delete(cell); }
       if (cell._startVideo) {
         const i = videoStarters.indexOf(cell._startVideo);
         if (i >= 0) videoStarters.splice(i, 1);
@@ -2845,6 +2899,7 @@ function buildRoom() {
     curX += (tx - curX) * 0.065;
     curY += (ty - curY) * 0.065;
     applyTransform('0px');
+    syncLabel(now);
     rafId = requestAnimationFrame(lerpRoom);
   }
   rafId = requestAnimationFrame(lerpRoom);
@@ -2893,6 +2948,42 @@ function buildRoom() {
     Project22_Nara_SocialMedia:           '/project-nara-social-media',
     Project23_VanessaDammous_GlassOverClay: '/project-caravan-glass-over-clay',
   };
+  // The same folders, as the hover line names them.
+  const PROJECT_NAME = {
+    Project01_Ambiance_AutumnShoot:       'Ambiance — Four Seasons',
+    Project03_Ambiance_ChristmasCampaign: 'Ambiance — Christmas',
+    Project04_Ambiance_Emozee:            'Ambiance — Emozee',
+    Project06_Ambiance_SpringShoot:       'Ambiance — Four Seasons',
+    Project07_Ambiance_SummerShoot:       'Ambiance — Four Seasons',
+    Project09_Ambiance_WinterShoot:       'Ambiance — Four Seasons',
+    Project11_Blubay_Shoot:               'Peachpuff — Summer',
+    Project14_Eloria_Launch:              'Eloria — Launch',
+    Project15_PinchMoi_TheGarden:         'Pinch Moi — The Garden',
+    Project17_Plastik_Asteri:             'Plastik — Asteri',
+    Project18_Plastik_Roadster:           'Plastik — Roadster',
+    Project20_Sayidaty_RichWife:          'Sayidaty — The Rich Wife',
+    Project21_Nara_InYourSkin:            'Nara — In Your Skin',
+    Project22_Nara_SocialMedia:           'Nara — Social Media',
+    Project23_VanessaDammous_GlassOverClay: 'Caravan — Glass over Clay',
+  };
+  // The line always names the picture a click would open: it waits for the
+  // hover's crossfade to pass its midpoint, then follows the arriving picture.
+  const label = document.getElementById('room-label');
+  let hoverCell = null, hoverAt = 0;
+  document.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    const on = e.target.closest && e.target.closest('#room') && !e.target.closest('#room-enter');
+    const c = on ? cellAt(e) : null;
+    if (c !== hoverCell) { hoverCell = c; hoverAt = performance.now(); }
+  });
+  document.documentElement.addEventListener('mouseleave', () => { hoverCell = null; });
+  function syncLabel(now){
+    if (!label) return;
+    const url = hoverCell && now - hoverAt > 320 ? shownUrl(hoverCell, true) : null;
+    const name = url && PROJECT_NAME[projectOf(url)];
+    if (name && label.textContent !== name) label.textContent = name;
+    label.classList.toggle('in', !!name);
+  }
   // The picture cell under a pointer. Native hit-testing first, then
   // the same geometric back-wall test the hover uses (see above).
   function cellAt(e){

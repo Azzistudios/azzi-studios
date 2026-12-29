@@ -129,6 +129,14 @@ its post.
 - Hover swaps a cell's picture. A click on a picture opens its project
   (`PROJECT_PAGE`); a click on white, the VIEW WORK button, a scroll, a swipe up
   or Enter opens the work page.
+- The mosaic draws from `POOL`: `IMGS` minus `MOSAIC_SKIP`, the pictures whose
+  lettering a cell would cut. They stay on the work page. A new picture with a
+  title, masthead or sign goes in that list (Marc, 29 Dec 2026).
+- Balance is per client (`clientOf`, `MAX_PER_CLIENT`), not per shoot. `LEADS`
+  are the pictures that open the six main back-wall cells (`lead:true`).
+- `#room-label` names the project under the cursor, mouse only, and always the
+  one a click would open. A new project needs a line in `PROJECT_NAME` beside
+  `PROJECT_PAGE`, and its pictures' shapes in `IMG_ORI_STATIC`.
 - `#room-persp` and `#room-scene` carry `pointer-events:none` on purpose: they
   sit at z=0 and otherwise swallow the pointer for every cell behind them.
 - Phones (600px and under) use the `mz/s` size, load on-screen cells first and
