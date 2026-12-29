@@ -58,7 +58,7 @@ A project lives in several places. Miss one and a link breaks.
    copy; newer entries exist only in newer pages), and the `ids` list (arrow keys) in
    all of them.
 3. `index.html`: a tile in `#gallery` and a row in `.gal-list-mode`, entries in
-   `IMGS` (the mosaic and work-page pool) and the folder in `PROJECT_PAGE`.
+   `IMGS` (the work-page pool; the mosaic has its own `ROOMS`) and the folder in `PROJECT_PAGE`.
    The tile's cover decides which folder of `IMGS` the work page draws from.
 4. `about.html`: the same tile and list row.
 5. `sitemap.xml`, `llms.txt`, and for a removal a redirect in `vercel.json`.
@@ -129,18 +129,23 @@ its post.
 - Hover swaps a cell's picture. A click on a picture opens its project
   (`PROJECT_PAGE`); a click on white, the VIEW WORK button, a scroll, a swipe up
   or Enter opens the work page.
-- The mosaic draws from `POOL`: `IMGS` minus `MOSAIC_SKIP`, the pictures whose
-  lettering a cell would cut. They stay on the work page. A new picture with a
-  title, masthead or sign goes in that list (Marc, 29 Dec 2026).
-- Balance is per client (`clientOf`, `MAX_PER_CLIENT`), not per shoot. `LEADS`
-  are the pictures that open the six main back-wall cells (`lead:true`).
+- One colour per visit (Marc, 29 Dec 2026): `ROOMS` holds red, white, blue and
+  green, each with its lead pictures and its pool. Visits take the rooms in
+  order, and each room its leads in turn (`azzi_room` in localStorage).
+  `?room=blue` opens one for checking.
+- The mosaic no longer reads `IMGS`. A new project's pictures reach it only when
+  they are added to a room: truly that colour, no title, masthead or sign a cell
+  would cut. A room needs at least 3 more pictures than it has small cells (16
+  on desktop) or hovers run out of changes.
 - `#room-label` names the project under the cursor, mouse only, and always the
   one a click would open. A new project needs a line in `PROJECT_NAME` beside
   `PROJECT_PAGE`, and its pictures' shapes in `IMG_ORI_STATIC`.
 - `#room-persp` and `#room-scene` carry `pointer-events:none` on purpose: they
   sit at z=0 and otherwise swallow the pointer for every cell behind them.
-- Phones (600px and under) use the `mz/s` size, load on-screen cells first and
-  skip cells out of reach.
+- Phones (600px and under) have their own four-column walls (`PHONE_LAYOUTS`),
+  use the `mz/m` size, load on-screen cells first and skip cells out of reach.
+  One picture dissolves into another every 2.8 s (`slowChange`), as phones have
+  no hover (Marc, 29 Dec 2026).
 - The work page's pictures are parked on `data-src` while the room is in front
   and hydrate on entry or 3.5 s after the reveal. This took the phone largest
   paint from 11.0 s to 4.2 s (PageSpeed, 10 Nov 2026). Do not preload them.

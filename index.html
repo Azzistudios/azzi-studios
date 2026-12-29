@@ -625,12 +625,9 @@ body[data-ov-panel="services"] .ov-close{top:calc(55vh + 0.5rem)}
    box dimensions changes. */
 @media(max-width:600px){
   :root{
-    /* Box overflows ~30% wider than the viewport (#room has
-       overflow:hidden so the sides clip cleanly). Each of the
-       back wall's 10 columns is 13vw — 30% larger than the
-       previous 10vw — so cells read bigger on a phone instead
-       of tiling into many tiny squares. */
-    --box-w: 130vw;
+    /* The phone back wall has 4 columns of 26vw (PHONE_LAYOUTS): few,
+       big pictures, whole, with a sliver of both side walls. */
+    --box-w: 104vw;
     /* vh fallback for browsers without dvh support — without it
        the cascade falls back to the desktop --box-h (~335px on
        a 390×844 phone), which left half the screen empty. */
@@ -644,8 +641,12 @@ body[data-ov-panel="services"] .ov-close{top:calc(55vh + 0.5rem)}
      count exceeds the inline grid-template-rows setting. */
   .wall-back .wall-grid{
     grid-template-rows: none !important;
-    grid-auto-rows: calc(var(--box-w) / 10) !important;
+    grid-auto-rows: calc(var(--box-w) / 4) !important;
   }
+  /* Wider than the screen: without this it shrinks and sits off centre. */
+  #room-scene{flex:none}
+  /* The slow change: the arriving picture dissolves in over the old one. */
+  .wcell img{transition-duration:1.4s}
 }
 
 #room{
@@ -2124,79 +2125,197 @@ const IMGS = [
 // from the FIRST paint instead of learning after load.
 const IMG_ORI_STATIC = {"images/Project05_Ambiance_HUE/AZZISTUDIOS_Ambiance_Hue_2024_01.jpg":"portrait","images/Project05_Ambiance_HUE/AZZISTUDIOS_Ambiance_Hue_2024_02.jpg":"portrait","images/Project05_Ambiance_HUE/AZZISTUDIOS_Ambiance_Hue_2024_03.jpg":"portrait","images/Project05_Ambiance_HUE/AZZISTUDIOS_Ambiance_Hue_2024_04.jpg":"portrait","images/Project01_Ambiance_AutumnShoot/_37A7482%20copy%202.jpg":"portrait","images/Project01_Ambiance_AutumnShoot/_37A7521%20copy%202.jpg":"portrait","images/Project01_Ambiance_AutumnShoot/_37A7535%20copy%202.jpg":"portrait","images/Project01_Ambiance_AutumnShoot/_37A7580%20copy%202.jpg":"portrait","images/Project01_Ambiance_AutumnShoot/_37A7605%20copy%202.jpg":"portrait","images/Project01_Ambiance_AutumnShoot/_37A7624%20copy%202.jpg":"portrait","images/Project01_Ambiance_AutumnShoot/_37A7684%20copy%202.jpg":"portrait","images/Project01_Ambiance_AutumnShoot/_37A7729%20copy%202.jpg":"portrait","images/Project01_Ambiance_AutumnShoot/_37A7741%20copy%202.jpg":"portrait","images/Project01_Ambiance_AutumnShoot/_37A7767%20copy%202.jpg":"portrait","images/Project01_Ambiance_AutumnShoot/_37A7776%20copy%202.jpg":"portrait","images/Project01_Ambiance_AutumnShoot/_37A7799%20copy%202.jpg":"portrait","images/Project01_Ambiance_AutumnShoot/_37A7845%20copy%202.jpg":"portrait","images/Project01_Ambiance_AutumnShoot/_37A7888%20copy%202.jpg":"portrait","images/Project02_Ambiance_ChristmasBoutique/IMG_3803.jpeg":"portrait","images/Project02_Ambiance_ChristmasBoutique/IMG_3804.jpeg":"portrait","images/Project02_Ambiance_ChristmasBoutique/IMG_3813.jpeg":"portrait","images/Project02_Ambiance_ChristmasBoutique/IMG_3822.jpeg":"portrait","images/Project02_Ambiance_ChristmasBoutique/IMG_3828.jpeg":"portrait","images/Project02_Ambiance_ChristmasBoutique/IMG_3834.jpeg":"portrait","images/Project02_Ambiance_ChristmasBoutique/IMG_3835.jpeg":"portrait","images/Project02_Ambiance_ChristmasBoutique/IMG_3836.jpeg":"portrait","images/Project02_Ambiance_ChristmasBoutique/IMG_3837.jpeg":"portrait","images/Project02_Ambiance_ChristmasBoutique/IMG_3839.jpeg":"portrait","images/Project02_Ambiance_ChristmasBoutique/IMG_3840.jpeg":"portrait","images/Project03_Ambiance_ChristmasCampaign/1.JPG":"portrait","images/Project03_Ambiance_ChristmasCampaign/19.jpg":"portrait","images/Project03_Ambiance_ChristmasCampaign/20.jpg":"landscape","images/Project03_Ambiance_ChristmasCampaign/21.jpg":"portrait","images/Project03_Ambiance_ChristmasCampaign/22.jpg":"portrait","images/Project03_Ambiance_ChristmasCampaign/23.jpg":"portrait","images/Project03_Ambiance_ChristmasCampaign/5.jpg":"portrait","images/Project03_Ambiance_ChristmasCampaign/8.jpg":"portrait","images/Project04_Ambiance_Emozee/emozee1.jpg":"square","images/Project04_Ambiance_Emozee/emozee2.png":"square","images/Project06_Ambiance_SpringShoot/IMG_2340.jpg":"portrait","images/Project06_Ambiance_SpringShoot/IMG_2432.jpg":"portrait","images/Project06_Ambiance_SpringShoot/IMG_2451.jpg":"portrait","images/Project06_Ambiance_SpringShoot/IMG_2469%202.jpg":"portrait","images/Project06_Ambiance_SpringShoot/IMG_2477.jpg":"portrait","images/Project06_Ambiance_SpringShoot/IMG_2585.jpg":"portrait","images/Project06_Ambiance_SpringShoot/IMG_2600.jpg":"portrait","images/Project06_Ambiance_SpringShoot/IMG_2615.jpg":"portrait","images/Project06_Ambiance_SpringShoot/IMG_2634.jpg":"portrait","images/Project06_Ambiance_SpringShoot/IMG_2687.jpg":"portrait","images/Project06_Ambiance_SpringShoot/IMG_2701.jpg":"portrait","images/Project06_Ambiance_SpringShoot/IMG_2703.jpg":"portrait","images/Project07_Ambiance_SummerShoot/010.jpg":"portrait","images/Project07_Ambiance_SummerShoot/011.jpg":"portrait","images/Project07_Ambiance_SummerShoot/0110.jpg":"portrait","images/Project07_Ambiance_SummerShoot/0111.jpg":"portrait","images/Project07_Ambiance_SummerShoot/0112.jpg":"portrait","images/Project07_Ambiance_SummerShoot/0113.jpg":"portrait","images/Project07_Ambiance_SummerShoot/0114.jpg":"portrait","images/Project07_Ambiance_SummerShoot/0115.jpg":"portrait","images/Project07_Ambiance_SummerShoot/0116.jpg":"portrait","images/Project07_Ambiance_SummerShoot/0117.jpg":"portrait","images/Project07_Ambiance_SummerShoot/012.jpg":"portrait","images/Project07_Ambiance_SummerShoot/013.jpg":"portrait","images/Project07_Ambiance_SummerShoot/014.jpg":"portrait","images/Project07_Ambiance_SummerShoot/015.jpg":"portrait","images/Project07_Ambiance_SummerShoot/016.jpg":"portrait","images/Project07_Ambiance_SummerShoot/017.jpg":"portrait","images/Project07_Ambiance_SummerShoot/018.jpg":"portrait","images/Project07_Ambiance_SummerShoot/019.jpg":"portrait","images/Project08_Ambiance_Valentine/010.jpg":"portrait","images/Project08_Ambiance_Valentine/011.JPG":"portrait","images/Project08_Ambiance_Valentine/0111.jpeg":"portrait","images/Project08_Ambiance_Valentine/0112.jpeg":"portrait","images/Project08_Ambiance_Valentine/0113.jpeg":"portrait","images/Project08_Ambiance_Valentine/012.jpg":"portrait","images/Project08_Ambiance_Valentine/013.JPG":"square","images/Project08_Ambiance_Valentine/015.jpeg":"portrait","images/Project08_Ambiance_Valentine/016.jpeg":"portrait","images/Project08_Ambiance_Valentine/017.jpeg":"portrait","images/Project08_Ambiance_Valentine/018.jpeg":"portrait","images/Project08_Ambiance_Valentine/019.jpeg":"portrait","images/Project09_Ambiance_WinterShoot/DSC03053.jpg":"portrait","images/Project09_Ambiance_WinterShoot/DSC03056.jpg":"portrait","images/Project09_Ambiance_WinterShoot/DSC03061.jpg":"portrait","images/Project09_Ambiance_WinterShoot/DSC03070.jpg":"portrait","images/Project09_Ambiance_WinterShoot/DSC03076.jpg":"portrait","images/Project09_Ambiance_WinterShoot/DSC03086.jpg":"portrait","images/Project09_Ambiance_WinterShoot/DSC03099.jpg":"portrait","images/Project09_Ambiance_WinterShoot/DSC03133.jpg":"portrait","images/Project11_Blubay_Shoot/IMG_7880.JPG":"portrait","images/Project11_Blubay_Shoot/IMG_7881.JPG":"landscape","images/Project11_Blubay_Shoot/IMG_7882.JPG":"landscape","images/Project11_Blubay_Shoot/IMG_7883.JPG":"landscape","images/Project11_Blubay_Shoot/IMG_7884.JPG":"portrait","images/Project11_Blubay_Shoot/IMG_7893.JPG":"landscape","images/Project11_Blubay_Shoot/IMG_7895.JPG":"landscape","images/Project11_Blubay_Shoot/IMG_7901.JPG":"landscape","images/Project11_Blubay_Shoot/IMG_7902.JPG":"landscape","images/Project11_Blubay_Shoot/IMG_7903.JPG":"landscape","images/Project11_Blubay_Shoot/IMG_7904.JPG":"portrait","images/Project11_Blubay_Shoot/IMG_7905.JPG":"landscape","images/Project11_Blubay_Shoot/IMG_7906.JPG":"landscape","images/Project11_Blubay_Shoot/IMG_7907.JPG":"portrait","images/Project11_Blubay_Shoot/IMG_7908.JPG":"portrait","images/Project11_Blubay_Shoot/IMG_7935.JPG":"landscape","images/Project14_Eloria_Launch/image00023.png":"portrait","images/Project14_Eloria_Launch/image00024.png":"portrait","images/Project14_Eloria_Launch/image00028.png":"portrait","images/Project14_Eloria_Launch/image00030.png":"portrait","images/Project14_Eloria_Launch/image00032.jpeg":"portrait","images/Project14_Eloria_Launch/image00038.png":"portrait","images/Project14_Eloria_Launch/image00040.png":"portrait","images/Project14_Eloria_Launch/image00043.jpeg":"portrait","images/Project14_Eloria_Launch/image00045.png":"portrait","images/Project14_Eloria_Launch/image00050.png":"portrait","images/Project14_Eloria_Launch/image00052.png":"portrait","images/Project14_Eloria_Launch/image00057.png":"portrait","images/Project15_PinchMoi_TheGarden/DSC09569.JPG":"portrait","images/Project15_PinchMoi_TheGarden/DSC09574.JPG":"portrait","images/Project15_PinchMoi_TheGarden/DSC09593.JPG":"portrait","images/Project15_PinchMoi_TheGarden/DSC09617.JPG":"portrait","images/Project15_PinchMoi_TheGarden/DSC09648.JPG":"portrait","images/Project15_PinchMoi_TheGarden/DSC09711.JPG":"portrait","images/Project15_PinchMoi_TheGarden/DSC09747.JPG":"portrait","images/Project15_PinchMoi_TheGarden/DSC09822.JPG":"portrait","images/Project15_PinchMoi_TheGarden/DSC09836.JPG":"portrait","images/Project15_PinchMoi_TheGarden/DSC09875.JPG":"portrait","images/Project15_PinchMoi_TheGarden/DSC09882.JPG":"portrait","images/Project15_PinchMoi_TheGarden/DSC09900.JPG":"portrait","images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_01.webp":"portrait","images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_02.webp":"portrait","images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_03.webp":"portrait","images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_04.webp":"portrait","images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_05.webp":"landscape","images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_06.webp":"portrait","images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_07.webp":"portrait","images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_08.webp":"portrait","images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_09.webp":"portrait","images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_10.webp":"portrait","images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_11.webp":"portrait","images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_13.webp":"portrait","images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_14.webp":"landscape","images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_15.webp":"portrait","images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_16.webp":"portrait","images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_17.webp":"portrait","images/Project18_Plastik_Roadster/515285069_18511440391057114_5258077007708806205_n.jpg":"portrait","images/Project18_Plastik_Roadster/516740497_18512180509057114_3339638040969611148_n.jpg":"portrait","images/Project18_Plastik_Roadster/517855742_18512547376057114_6651450596493651219_n.jpg":"portrait","images/Project18_Plastik_Roadster/527953147_18517432660057114_9115896980160238796_n.jpg":"portrait","images/Project18_Plastik_Roadster/528296516_18517432687057114_5396667161801077676_n.jpg":"portrait","images/Project18_Plastik_Roadster/528330731_18517432678057114_4771236940823808404_n.jpg":"portrait","images/Project18_Plastik_Roadster/529160533_18517432447057114_3963628044403323556_n.jpg":"portrait","images/Project18_Plastik_Roadster/529514908_18517432669057114_3525830708845009008_n.jpg":"portrait","images/Project18_Plastik_Roadster/529839148_18517432648057114_1648346591603768476_n.jpg":"portrait","images/Project19_Ambiance_BeirutLiving/AZZISTUDIOS_Ambiance_BeirutLiving_2024_01b.jpg":"portrait","images/Project19_Ambiance_BeirutLiving/AZZISTUDIOS_Ambiance_BeirutLiving_2024_02b.jpg":"portrait","images/Project19_Ambiance_BeirutLiving/AZZISTUDIOS_Ambiance_BeirutLiving_2024_03b.jpg":"landscape","images/Project19_Ambiance_BeirutLiving/AZZISTUDIOS_Ambiance_BeirutLiving_2024_04b.jpg":"landscape","images/Project19_Ambiance_BeirutLiving/AZZISTUDIOS_Ambiance_BeirutLiving_2024_05b.jpg":"landscape","images/Project20_Sayidaty_RichWife/AZZISTUDIOS_Sayidaty_RichWife_2026_01.jpg":"portrait","images/Project20_Sayidaty_RichWife/AZZISTUDIOS_Sayidaty_RichWife_2026_02.jpg":"portrait","images/Project20_Sayidaty_RichWife/AZZISTUDIOS_Sayidaty_RichWife_2026_03.jpg":"portrait","images/Project20_Sayidaty_RichWife/AZZISTUDIOS_Sayidaty_RichWife_2026_04.jpg":"portrait","images/Project20_Sayidaty_RichWife/AZZISTUDIOS_Sayidaty_RichWife_2026_05.jpg":"portrait","images/Project20_Sayidaty_RichWife/AZZISTUDIOS_Sayidaty_RichWife_2026_06.jpg":"portrait","images/Project20_Sayidaty_RichWife/AZZISTUDIOS_Sayidaty_RichWife_2026_07.jpg":"portrait","images/Project20_Sayidaty_RichWife/AZZISTUDIOS_Sayidaty_RichWife_2026_08.jpg":"portrait","images/Project20_Sayidaty_RichWife/AZZISTUDIOS_Sayidaty_RichWife_2026_09.jpg":"portrait","images/Project20_Sayidaty_RichWife/AZZISTUDIOS_Sayidaty_RichWife_2026_10.jpg":"portrait","images/Project21_Nara_InYourSkin/AZZISTUDIOS_Nara_InYourSkin_2026_01c.jpg":"portrait","images/Project21_Nara_InYourSkin/AZZISTUDIOS_Nara_InYourSkin_2026_02c.jpg":"landscape","images/Project21_Nara_InYourSkin/AZZISTUDIOS_Nara_InYourSkin_2026_03c.jpg":"portrait","images/Project21_Nara_InYourSkin/AZZISTUDIOS_Nara_InYourSkin_2026_04c.jpg":"portrait","images/Project21_Nara_InYourSkin/AZZISTUDIOS_Nara_InYourSkin_2026_05c.jpg":"portrait","images/Project21_Nara_InYourSkin/AZZISTUDIOS_Nara_InYourSkin_2026_06c.jpg":"portrait","images/Project21_Nara_InYourSkin/AZZISTUDIOS_Nara_InYourSkin_2026_07c.jpg":"portrait","images/Project21_Nara_InYourSkin/AZZISTUDIOS_Nara_InYourSkin_2026_08c.jpg":"landscape","images/Project21_Nara_InYourSkin/AZZISTUDIOS_Nara_InYourSkin_2026_09c.jpg":"portrait","images/Project21_Nara_InYourSkin/AZZISTUDIOS_Nara_InYourSkin_2026_10c.jpg":"portrait","images/Project21_Nara_InYourSkin/AZZISTUDIOS_Nara_InYourSkin_2026_11c.jpg":"portrait","images/Project21_Nara_InYourSkin/AZZISTUDIOS_Nara_InYourSkin_2026_12c.jpg":"portrait","images/Project22_Nara_SocialMedia/AZZISTUDIOS_Nara_SocialMedia_2026_06.jpg":"portrait","images/Project22_Nara_SocialMedia/AZZISTUDIOS_Nara_SocialMedia_2026_09.jpg":"portrait","images/Project22_Nara_SocialMedia/AZZISTUDIOS_Nara_SocialMedia_2026_12.jpg":"portrait","images/Project23_VanessaDammous_GlassOverClay/AZZISTUDIOS_VanessaDammous_GlassOverClay_2026_01.jpg":"portrait","images/Project23_VanessaDammous_GlassOverClay/AZZISTUDIOS_VanessaDammous_GlassOverClay_2026_02.jpg":"portrait","images/Project23_VanessaDammous_GlassOverClay/AZZISTUDIOS_VanessaDammous_GlassOverClay_2026_03.jpg":"portrait","images/Project23_VanessaDammous_GlassOverClay/AZZISTUDIOS_VanessaDammous_GlassOverClay_2026_04.jpg":"portrait","images/Project23_VanessaDammous_GlassOverClay/AZZISTUDIOS_VanessaDammous_GlassOverClay_2026_05.jpg":"portrait","images/Project23_VanessaDammous_GlassOverClay/AZZISTUDIOS_VanessaDammous_GlassOverClay_2026_07.jpg":"portrait","images/Project23_VanessaDammous_GlassOverClay/AZZISTUDIOS_VanessaDammous_GlassOverClay_2026_09.jpg":"portrait","images/Project23_VanessaDammous_GlassOverClay/AZZISTUDIOS_VanessaDammous_GlassOverClay_2026_14.jpg":"portrait"};
 
+// ══ COLOUR ROOMS ══════════════════════════════════════════
+// One colour owns the mosaic per visit, with one big lead picture
+// (Marc, 29 Dec 2026). Each visit opens the next room, and each room takes
+// its leads in turn. Only pictures that are truly the colour, and none with
+// lettering a cell would cut. `wide`: the room has enough landscape
+// pictures for one landscape cell. ?room=blue opens a given room.
+const ROOMS = {
+  red: {
+    leads: [
+      'images/Project22_Nara_SocialMedia/AZZISTUDIOS_Nara_SocialMedia_2026_06.jpg',
+      'images/Project03_Ambiance_ChristmasCampaign/8.jpg',
+      'images/Project15_PinchMoi_TheGarden/DSC09900.JPG'],
+    pics: [
+      'images/Project03_Ambiance_ChristmasCampaign/1.JPG',
+      'images/Project03_Ambiance_ChristmasCampaign/19.jpg',
+      'images/Project03_Ambiance_ChristmasCampaign/20.jpg',
+      'images/Project03_Ambiance_ChristmasCampaign/21.jpg',
+      'images/Project03_Ambiance_ChristmasCampaign/22.jpg',
+      'images/Project03_Ambiance_ChristmasCampaign/23.jpg',
+      'images/Project03_Ambiance_ChristmasCampaign/5.jpg',
+      'images/Project06_Ambiance_SpringShoot/IMG_2340.jpg',
+      'images/Project06_Ambiance_SpringShoot/IMG_2469%202.jpg',
+      'images/Project06_Ambiance_SpringShoot/IMG_2701.jpg',
+      'images/Project14_Eloria_Launch/image00032.jpeg',
+      'images/Project15_PinchMoi_TheGarden/DSC09822.JPG',
+      'images/Project15_PinchMoi_TheGarden/DSC09836.JPG',
+      'images/Project15_PinchMoi_TheGarden/DSC09875.JPG',
+      'images/Project15_PinchMoi_TheGarden/DSC09882.JPG',
+      'images/Project21_Nara_InYourSkin/AZZISTUDIOS_Nara_InYourSkin_2026_03c.jpg',
+      'images/Project21_Nara_InYourSkin/AZZISTUDIOS_Nara_InYourSkin_2026_04c.jpg',
+      'images/Project21_Nara_InYourSkin/AZZISTUDIOS_Nara_InYourSkin_2026_05c.jpg',
+      'images/Project21_Nara_InYourSkin/AZZISTUDIOS_Nara_InYourSkin_2026_06c.jpg',
+      'images/Project21_Nara_InYourSkin/AZZISTUDIOS_Nara_InYourSkin_2026_12c.jpg'] },
+  white: {
+    leads: [
+      'images/Project23_VanessaDammous_GlassOverClay/AZZISTUDIOS_VanessaDammous_GlassOverClay_2026_01.jpg',
+      'images/Project23_VanessaDammous_GlassOverClay/AZZISTUDIOS_VanessaDammous_GlassOverClay_2026_05.jpg',
+      'images/Project01_Ambiance_AutumnShoot/_37A7845%20copy%202.jpg'],
+    pics: [
+      'images/Project01_Ambiance_AutumnShoot/_37A7482%20copy%202.jpg',
+      'images/Project01_Ambiance_AutumnShoot/_37A7521%20copy%202.jpg',
+      'images/Project01_Ambiance_AutumnShoot/_37A7580%20copy%202.jpg',
+      'images/Project01_Ambiance_AutumnShoot/_37A7729%20copy%202.jpg',
+      'images/Project01_Ambiance_AutumnShoot/_37A7741%20copy%202.jpg',
+      'images/Project01_Ambiance_AutumnShoot/_37A7767%20copy%202.jpg',
+      'images/Project01_Ambiance_AutumnShoot/_37A7776%20copy%202.jpg',
+      'images/Project01_Ambiance_AutumnShoot/_37A7799%20copy%202.jpg',
+      'images/Project01_Ambiance_AutumnShoot/_37A7888%20copy%202.jpg',
+      'images/Project06_Ambiance_SpringShoot/IMG_2703.jpg',
+      'images/Project14_Eloria_Launch/image00023.png',
+      'images/Project14_Eloria_Launch/image00028.png',
+      'images/Project14_Eloria_Launch/image00030.png',
+      'images/Project14_Eloria_Launch/image00038.png',
+      'images/Project14_Eloria_Launch/image00040.png',
+      'images/Project14_Eloria_Launch/image00052.png',
+      'images/Project23_VanessaDammous_GlassOverClay/AZZISTUDIOS_VanessaDammous_GlassOverClay_2026_02.jpg',
+      'images/Project23_VanessaDammous_GlassOverClay/AZZISTUDIOS_VanessaDammous_GlassOverClay_2026_03.jpg',
+      'images/Project23_VanessaDammous_GlassOverClay/AZZISTUDIOS_VanessaDammous_GlassOverClay_2026_07.jpg',
+      'images/Project23_VanessaDammous_GlassOverClay/AZZISTUDIOS_VanessaDammous_GlassOverClay_2026_09.jpg'] },
+  blue: { wide: true,
+    leads: [
+      'images/Project15_PinchMoi_TheGarden/DSC09593.JPG',
+      'images/Project21_Nara_InYourSkin/AZZISTUDIOS_Nara_InYourSkin_2026_07c.jpg',
+      'images/Project15_PinchMoi_TheGarden/DSC09574.JPG'],
+    pics: [
+      'images/Project01_Ambiance_AutumnShoot/_37A7605%20copy%202.jpg',
+      'images/Project01_Ambiance_AutumnShoot/_37A7624%20copy%202.jpg',
+      'images/Project06_Ambiance_SpringShoot/IMG_2451.jpg',
+      'images/Project04_Ambiance_Emozee/emozee1.jpg',
+      'images/Project07_Ambiance_SummerShoot/011.jpg',
+      'images/Project07_Ambiance_SummerShoot/012.jpg',
+      'images/Project14_Eloria_Launch/image00043.jpeg',
+      'images/Project15_PinchMoi_TheGarden/DSC09569.JPG',
+      'images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_10.webp',
+      'images/Project15_PinchMoi_TheGarden/DSC09617.JPG',
+      'images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_01.webp',
+      'images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_02.webp',
+      'images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_04.webp',
+      'images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_05.webp',
+      'images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_06.webp',
+      'images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_07.webp',
+      'images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_08.webp',
+      'images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_11.webp',
+      'images/Project11_Blubay_Shoot/IMG_7893.JPG',
+      'images/Project11_Blubay_Shoot/IMG_7895.JPG',
+      'images/Project11_Blubay_Shoot/IMG_7901.JPG',
+      'images/Project11_Blubay_Shoot/IMG_7905.JPG',
+      'images/Project11_Blubay_Shoot/IMG_7906.JPG',
+      'images/Project11_Blubay_Shoot/IMG_7908.JPG',
+      'images/Project21_Nara_InYourSkin/AZZISTUDIOS_Nara_InYourSkin_2026_09c.jpg',
+      'images/Project21_Nara_InYourSkin/AZZISTUDIOS_Nara_InYourSkin_2026_01c.jpg',
+      'images/Project07_Ambiance_SummerShoot/0113.jpg'] },
+  green: {
+    leads: [
+      'images/Project20_Sayidaty_RichWife/AZZISTUDIOS_Sayidaty_RichWife_2026_06.jpg',
+      'images/Project15_PinchMoi_TheGarden/DSC09711.JPG',
+      'images/Project07_Ambiance_SummerShoot/0116.jpg'],
+    pics: [
+      'images/Project01_Ambiance_AutumnShoot/_37A7684%20copy%202.jpg',
+      'images/Project06_Ambiance_SpringShoot/IMG_2615.jpg',
+      'images/Project07_Ambiance_SummerShoot/016.jpg',
+      'images/Project07_Ambiance_SummerShoot/017.jpg',
+      'images/Project07_Ambiance_SummerShoot/018.jpg',
+      'images/Project15_PinchMoi_TheGarden/DSC09648.JPG',
+      'images/Project15_PinchMoi_TheGarden/DSC09747.JPG',
+      'images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_06.webp',
+      'images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_07.webp',
+      'images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_09.webp',
+      'images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_15.webp',
+      'images/Project18_Plastik_Roadster/529160533_18517432447057114_3963628044403323556_n.jpg',
+      'images/Project20_Sayidaty_RichWife/AZZISTUDIOS_Sayidaty_RichWife_2026_02.jpg',
+      'images/Project20_Sayidaty_RichWife/AZZISTUDIOS_Sayidaty_RichWife_2026_05.jpg',
+      'images/Project20_Sayidaty_RichWife/AZZISTUDIOS_Sayidaty_RichWife_2026_08.jpg',
+      'images/Project21_Nara_InYourSkin/AZZISTUDIOS_Nara_InYourSkin_2026_10c.jpg',
+      'images/Project23_VanessaDammous_GlassOverClay/AZZISTUDIOS_VanessaDammous_GlassOverClay_2026_14.jpg',
+      'images/Project06_Ambiance_SpringShoot/IMG_2600.jpg',
+      'images/Project09_Ambiance_WinterShoot/DSC03070.jpg'] },
+};
+const ROOM = (() => {
+  const names = Object.keys(ROOMS);
+  let visit = Math.floor(Math.random() * 12);
+  try {
+    const last = parseInt(localStorage.getItem('azzi_room'), 10);
+    if (last >= 0) visit = last + 1;
+  } catch (e) {}
+  const asked = new URLSearchParams(location.search).get('room');
+  const name = ROOMS[asked] ? asked : names[visit % names.length];
+  const room = ROOMS[name];
+  return { name, visit, ...room,
+           lead: room.leads[Math.floor(visit / names.length) % room.leads.length] };
+})();
+
 // ══ WALL LAYOUTS ══════════════════════════════════════════
-// Each wall has a regular cols × rows grid; cells span various
-// (w, h) combinations so the look is irregular — squares, portraits,
-// landscapes mixed together. Cells with `empty: true` render as
-// white space (no image, no hover) — that's the "white space"
-// the user asked for, NOT gutters between pictures.
+// Each wall is a cols × rows grid; a cell sits at c,r and spans w × h.
+// Whatever is left is white space, on purpose. `lead` is the big picture.
+// Every other cell is a portrait: nearly the whole pool is.
 const WALL_LAYOUTS = {
   back: { cols:10, rows:6, cells: [
-    {c:2, r:4, w:3, h:2, video:'images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_Video_loop.mp4'},
-    {c:3, r:1, w:1, h:2, lead:true},   // portrait
-    {c:5, r:1, w:1, h:2, lead:true},   // portrait
-    {c:8, r:1, w:1, h:2, lead:true},   // portrait
-    {c:10, r:1, w:1, h:2},   // portrait
-    {c:2, r:2, w:1, h:1},   // square
-    {c:7, r:2, w:1, h:1},   // square
-    {c:9, r:2, w:1, h:2, lead:true},   // portrait
-    {c:1, r:3, w:1, h:2},   // portrait
-    {c:3, r:3, w:2, h:1},   // landscape
-    {c:10, r:3, w:1, h:2},   // portrait
-    {c:5, r:4, w:1, h:2, lead:true},   // portrait
-    {c:8, r:4, w:1, h:2, lead:true},   // portrait
-    {c:7, r:5, w:1, h:2},   // portrait
+    {c:4, r:2, w:3, h:4, lead:true},
+    {c:2, r:1, w:1, h:2},
+    {c:8, r:1, w:1, h:2},
+    ROOM.wide ? {c:7, r:3, w:2, h:1} : {c:7, r:3, w:1, h:2},
+    {c:10, r:3, w:1, h:2},
+    {c:3, r:4, w:1, h:2},
+    {c:1, r:4, w:1, h:2},
+    {c:8, r:5, w:1, h:2},
   ]},
   left: { cols:6, rows:6, cells: [
-    {c:2, r:3, w:2, h:2, video:'images/Project14_Eloria_Launch/Eloria_LaunchingShoot_2025_Video_Gym_loop.mp4'},
-    {c:2, r:1, w:1, h:2},   // portrait
-    {c:4, r:1, w:1, h:2},   // portrait
-    {c:1, r:2, w:1, h:2},   // portrait
-    {c:3, r:2, w:1, h:1},   // square
-    {c:5, r:2, w:1, h:2},   // portrait
-    {c:6, r:3, w:1, h:2},   // portrait
-    {c:2, r:5, w:1, h:2},   // portrait
+    {c:2, r:1, w:1, h:2},
+    {c:4, r:3, w:1, h:2},
   ]},
   right: { cols:6, rows:6, cells: [
-    {c:3, r:3, w:2, h:2, video:'images/Project14_Eloria_Launch/Eloria_LaunchingShoot_2025_Video_Office_loop.mp4'},
-    {c:1, r:1, w:1, h:2},   // portrait
-    {c:4, r:1, w:1, h:2},   // portrait
-    {c:6, r:1, w:1, h:1},   // square
-    {c:3, r:2, w:1, h:1},   // square
-    {c:1, r:3, w:1, h:2},   // portrait
-    {c:5, r:3, w:1, h:2},   // portrait
-    {c:1, r:5, w:1, h:1},   // square
-    {c:3, r:5, w:2, h:1},   // landscape
+    {c:2, r:2, w:1, h:2},
+    {c:4, r:4, w:1, h:2},
   ]},
   top: { cols:10, rows:6, cells: [
-    {c:3, r:3, w:3, h:2, video:'images/Project14_Eloria_Launch/Eloria_WinterShoot_2026_Videos_01_loop.mp4'},
-    {c:1, r:1, w:1, h:2},   // portrait
-    {c:3, r:1, w:1, h:2},   // portrait
-    {c:5, r:1, w:2, h:1},   // landscape
-    {c:8, r:1, w:1, h:2},   // portrait
-    {c:10, r:1, w:1, h:2},   // portrait
-    {c:4, r:2, w:1, h:1},   // square
-    {c:7, r:2, w:1, h:2},   // portrait
-    {c:2, r:3, w:1, h:2},   // portrait
-    {c:6, r:3, w:1, h:2},   // portrait
-    {c:9, r:3, w:1, h:1},   // square
-    {c:1, r:4, w:1, h:2},   // portrait
-    {c:10, r:4, w:1, h:2},   // portrait
+    {c:2, r:3, w:1, h:2},
+    {c:9, r:3, w:1, h:2},
   ]},
   bottom: { cols:10, rows:6, cells: [
-    {c:6, r:3, w:2, h:2, video:'images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_Video_loop.mp4'},
-    {c:1, r:1, w:1, h:2},   // portrait
-    {c:3, r:1, w:1, h:2},   // portrait
-    {c:5, r:1, w:1, h:2},   // portrait
-    {c:8, r:1, w:1, h:2},   // portrait
-    {c:10, r:1, w:1, h:2},   // portrait
-    {c:6, r:2, w:2, h:1},   // landscape
-    {c:1, r:3, w:1, h:1},   // square
-    {c:3, r:3, w:1, h:2},   // portrait
-    {c:9, r:3, w:1, h:2},   // portrait
-    {c:5, r:4, w:1, h:2},   // portrait
-    {c:8, r:4, w:1, h:2},   // portrait
-    {c:10, r:4, w:1, h:2},   // portrait
+    {c:2, r:2, w:1, h:2},
+    {c:7, r:2, w:1, h:2},
+    {c:10, r:1, w:1, h:2},
+  ]},
+};
+
+// Phones: four columns, the lead three of them wide.
+const PHONE_LAYOUTS = {
+  back: { cols:4, rows:9, cells: [
+    {c:2, r:3, w:3, h:4, lead:true},
+    {c:1, r:2, w:1, h:2},
+    {c:4, r:1, w:1, h:2},
+    {c:1, r:7, w:1, h:2},
+    {c:3, r:7, w:1, h:2},
+  ]},
+  left: { cols:6, rows:6, cells: [
+    {c:2, r:3, w:1, h:2},
+    {c:4, r:4, w:1, h:2},
+  ]},
+  right: { cols:6, rows:6, cells: [
+    {c:2, r:2, w:1, h:2},
+    {c:3, r:4, w:1, h:2},
+  ]},
+  top: { cols:4, rows:5, cells: [
+    {c:1, r:1, w:1, h:2},
+    {c:3, r:2, w:1, h:2},
+  ]},
+  bottom: { cols:4, rows:5, cells: [
+    {c:1, r:1, w:1, h:2},
+    {c:4, r:1, w:1, h:2},
+    {c:2, r:3, w:1, h:2},
   ]},
 };
 
@@ -2268,6 +2387,7 @@ let revealRoom = null;   // set by buildRoom(); fired at loader teardown
 function buildRoom() {
   const scene = document.getElementById('room-scene');
   scene.innerHTML = '';
+  try { localStorage.setItem('azzi_room', ROOM.visit); } catch (e) {}
 
   const projectOf = url => decodeURIComponent(url).split('/')[1];
 
@@ -2282,13 +2402,13 @@ function buildRoom() {
   // (thumbs-lg/) for any cell that spans 2+ tracks — those render
   // large enough that a 440px source visibly upscales. `large` is
   // passed by makeCell from the cell's grid span.
-  // Since Nov 2026 the room has its own WebP set in mz/ — s (300px,
-  // phones: a track there is ~13vw, about 55 CSS px), m (440px) and
+  // Since Nov 2026 the room has its own WebP set in mz/ — m (440px, and
+  // every phone cell since the four-column wall; s, 300px, is unused) and
   // l (880px) — roughly half the weight of the JPG tiers above, which
   // the work page still uses.
   const thumb = (url, large) =>
     /^https?:\/\//.test(url) ? url :
-    'mz/' + (isMobileMQ.matches ? 's' : large ? 'l' : 'm') + '/' +
+    'mz/' + (large ? 'l' : 'm') + '/' +
       url.slice('images/'.length).replace(/\.(jpe?g|png|webp)$/i, '.webp');
 
   // ── Bookkeeping ──
@@ -2302,72 +2422,16 @@ function buildRoom() {
   // flushed by revealRoom once the mosaic is on screen.
   const videoStarters = [];
 
-  // The mosaic's own pool: IMGS minus the pictures whose lettering a cell
-  // would cut (posters, mastheads, signs) and one double. They stay on the
-  // work page and on their project pages. Marc, 29 Dec 2026.
-  const MOSAIC_SKIP = new Set([
-    'images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_13.webp',
-    'images/Project17_Plastik_Asteri/AZZISTUDIOS_PlastikStudios_AsteriBeautySummer_2025_14.webp',
-    'images/Project18_Plastik_Roadster/515285069_18511440391057114_5258077007708806205_n.jpg',
-    'images/Project18_Plastik_Roadster/516740497_18512180509057114_3339638040969611148_n.jpg',
-    'images/Project18_Plastik_Roadster/517855742_18512547376057114_6651450596493651219_n.jpg',
-    'images/Project18_Plastik_Roadster/527953147_18517432660057114_9115896980160238796_n.jpg',
-    'images/Project18_Plastik_Roadster/529514908_18517432669057114_3525830708845009008_n.jpg',
-    'images/Project18_Plastik_Roadster/529839148_18517432648057114_1648346591603768476_n.jpg',
-    'images/Project20_Sayidaty_RichWife/AZZISTUDIOS_Sayidaty_RichWife_2026_01.jpg',
-    'images/Project20_Sayidaty_RichWife/AZZISTUDIOS_Sayidaty_RichWife_2026_03.jpg',
-    'images/Project20_Sayidaty_RichWife/AZZISTUDIOS_Sayidaty_RichWife_2026_04.jpg',
-    'images/Project20_Sayidaty_RichWife/AZZISTUDIOS_Sayidaty_RichWife_2026_09.jpg',
-    'images/Project20_Sayidaty_RichWife/AZZISTUDIOS_Sayidaty_RichWife_2026_10.jpg',
-    'images/Project22_Nara_SocialMedia/AZZISTUDIOS_Nara_SocialMedia_2026_12.jpg'
-  ]);
-  const POOL = IMGS.filter(url => !MOSAIC_SKIP.has(url));
-  // Two clean Roadster pictures with a neon sign at the top: zoomed from the
-  // bottom edge so the sign falls outside the cell. [origin/position x, zoom]
-  const MOSAIC_FRAME = {
-    'images/Project18_Plastik_Roadster/528296516_18517432687057114_5396667161801077676_n.jpg': ['88%', 1.34],
-    'images/Project18_Plastik_Roadster/528330731_18517432678057114_4771236940823808404_n.jpg': ['50%', 1.16],
-  };
-  function frame(img, url){
-    const f = MOSAIC_FRAME[url];
-    if (!f) return;
-    img.style.objectPosition = img.style.transformOrigin = f[0] + ' 100%';
-    img.style.transform = 'scale(' + f[1] + ')';
-  }
-  // The first view of the main back-wall cells is led by these. Everything
-  // else, and every hover, draws from the whole pool.
-  const LEADS = [
-    'images/Project21_Nara_InYourSkin/AZZISTUDIOS_Nara_InYourSkin_2026_01c.jpg',
-    'images/Project21_Nara_InYourSkin/AZZISTUDIOS_Nara_InYourSkin_2026_04c.jpg',
-    'images/Project21_Nara_InYourSkin/AZZISTUDIOS_Nara_InYourSkin_2026_06c.jpg',
-    'images/Project21_Nara_InYourSkin/AZZISTUDIOS_Nara_InYourSkin_2026_07c.jpg',
-    'images/Project21_Nara_InYourSkin/AZZISTUDIOS_Nara_InYourSkin_2026_11c.jpg',
-    'images/Project20_Sayidaty_RichWife/AZZISTUDIOS_Sayidaty_RichWife_2026_02.jpg',
-    'images/Project20_Sayidaty_RichWife/AZZISTUDIOS_Sayidaty_RichWife_2026_05.jpg',
-    'images/Project20_Sayidaty_RichWife/AZZISTUDIOS_Sayidaty_RichWife_2026_07.jpg',
-    'images/Project14_Eloria_Launch/image00032.jpeg',
-    'images/Project14_Eloria_Launch/image00045.png',
-    'images/Project11_Blubay_Shoot/IMG_7880.JPG',
-    'images/Project11_Blubay_Shoot/IMG_7884.JPG',
-    'images/Project23_VanessaDammous_GlassOverClay/AZZISTUDIOS_VanessaDammous_GlassOverClay_2026_01.jpg',
-    'images/Project23_VanessaDammous_GlassOverClay/AZZISTUDIOS_VanessaDammous_GlassOverClay_2026_07.jpg'
-  ];
-
-  // Balance is per CLIENT, not per shoot: Ambiance's five shoots count as one,
-  // or it takes over the room.
   const clientOf = url => projectOf(url).split('_')[1];
-  const MAX_PER_CLIENT = window.matchMedia('(max-width: 600px)').matches ? 12 : 8;
 
   function bump(p, delta){
     projectCount[p] = (projectCount[p] || 0) + delta;
     if (projectCount[p] <= 0) delete projectCount[p];
   }
 
-  // Pick an image for a cell. A client is drawn first, the ones least on
-  // screen being the most likely, then one of its pictures.
-  //   • never a picture already on screen
-  //   • under the per-client cap, in the cell's own orientation if possible
-  //   • on a hover swap, never the same client twice in a row in that cell
+  // Pick an image for a cell, from the visit's colour room only. A client is
+  // drawn first, the ones least on screen being the most likely, then one of
+  // its pictures. Never a picture already on screen.
   // Lazily-populated orientation map for every image. Filled as
   // images load into cells (see the `load` listener below).
   const IMG_ORI = (window.__azziImgOri = window.__azziImgOri || {});
@@ -2391,23 +2455,22 @@ function buildRoom() {
     return pics[Math.floor(Math.random() * pics.length)];
   }
   function pickImage(currentUrl, wantOri, lead){
-    const currentClient = currentUrl ? clientOf(currentUrl) : null;
-    const free = POOL.filter(url => url !== currentUrl && !liveUrls.has(url) &&
-                                    clientOf(url) !== currentClient);
-    if (lead) {
-      // One client per lead cell until every client has had one.
-      const l = LEADS.filter(url => free.includes(url));
-      const n = url => projectCount[clientOf(url)] || 0;
-      const least = Math.min(...l.map(n));
-      if (l.length) return draw(l.filter(url => n(url) === least));
-    }
-    const capped = free.filter(url => (projectCount[clientOf(url)] || 0) < MAX_PER_CLIENT);
+    if (lead && !currentUrl) return ROOM.lead;
+    const open = list => list.filter(url => url !== currentUrl && !liveUrls.has(url));
+    // The big cell changes among the room's own leads.
+    if (lead && open(ROOM.leads).length) return draw(open(ROOM.leads));
+    const free = open(ROOM.pics);
+    const client = currentUrl ? clientOf(currentUrl) : null;
     // Unknown orientations are admitted (checked after they load).
-    const fitting = capped.filter(url => !wantOri || !IMG_ORI[url] || IMG_ORI[url] === wantOri);
-    // Relax the orientation first, then the cap. The one rule that never
-    // bends is liveUrls: no picture twice on screen.
-    const list = fitting.length ? fitting : capped.length ? capped : free;
-    return list.length ? draw(list) : currentUrl;
+    const fits  = url => !IMG_ORI[url] || IMG_ORI[url] === wantOri;
+    const other = url => clientOf(url) !== client;
+    // Another client in the cell's own shape; then any client in that shape;
+    // then anything free, so a hover always changes the picture.
+    for (const ok of [url => fits(url) && other(url), fits, () => true]) {
+      const list = free.filter(ok);
+      if (list.length) return draw(list);
+    }
+    return currentUrl;
   }
 
   function commit(cell, newUrl){
@@ -2423,7 +2486,7 @@ function buildRoom() {
 
   // ── Cell construction ──
   let cellSeq = 0;
-  const SWAP_MS = 600;
+  const SWAP_MS = window.matchMedia('(max-width: 600px)').matches ? 1450 : 600;
 
   function makeCell(pos){
     const cell = document.createElement('div');
@@ -2442,9 +2505,10 @@ function buildRoom() {
     else                   { ratioCls = 'wcell--43'; cellOri = 'landscape'; }
     // A cell spanning 2+ tracks in either axis renders large enough
     // to warrant the 880px tier; 1×1 cells keep the light 440px one.
-    // Phones never need it: a track there is ~13vw, so even a 2×2
-    // cell is about 100 CSS px — the 440px tier covers it at 3x.
-    const isLarge = !isMobileMQ.matches && (pos.w > 1 || pos.h > 1);
+    // Phones stay on the 440px one (a cell there is about 90 CSS px wide),
+    // except for the lead.
+    const isLarge = pos.lead || (!isMobileMQ.matches && (pos.w > 1 || pos.h > 1));
+    cell._lead = !!pos.lead;
     cell.dataset.orientation = cellOri;
     cell.className = 'wcell ' + ratioCls + (pos.empty ? ' wcell--empty' : '');
     cell.style.gridColumn = pos.c + ' / span ' + pos.w;
@@ -2493,12 +2557,6 @@ function buildRoom() {
       vid.addEventListener('timeupdate', () => {
         if (vid.currentTime >= 3) vid.currentTime = 0;   // loop first 3s
       });
-      // The Asteri film types a caption ("SOUTH OF FRANCE / RIYADH") along its
-      // bottom edge; the cell shows the picture above it.
-      if (pos.video.includes('Project17_')) {
-        vid.style.transformOrigin = '50% 0';
-        vid.style.transform = 'scale(1.24)';
-      }
       cell._videoUrl = pos.video;   // which project a click on this cell opens
       cell._startVideo = () => {
         vid.src = pos.video;
@@ -2511,7 +2569,7 @@ function buildRoom() {
     } else {
       // ── Image cell ──
       const initUrl = pickImage(null, cellOri, pos.lead);
-      // Safety: pickImage returns null when every POOL entry is
+      // Safety: pickImage returns null when every picture is
       // already on screen (can happen on mobile where we generate
       // many extra cells). thumb(null) would throw, killing the
       // entire buildRoom and leaving the loader stuck. Render the
@@ -2524,7 +2582,6 @@ function buildRoom() {
       commit(cell, initUrl);
       const imgA = document.createElement('img');
       imgA.className = 'img-a';
-      frame(imgA, initUrl);
       // Phones: the src is held back until cullOffscreen() has
       // measured which cells can actually be seen (see below).
       if (isMobileMQ.matches) imgA.dataset.src = thumb(initUrl, isLarge);
@@ -2563,14 +2620,13 @@ function buildRoom() {
     cell._swap = function(){
       if (swapping) return;
       const oldUrl = cellUrl.get(cell) || null;   // null for a video cell
-      const newUrl = pickImage(oldUrl, cellOri);
+      const newUrl = pickImage(oldUrl, cellOri, pos.lead);
       if (!newUrl || newUrl === oldUrl) return;
       swapping = true;
       liveUrls.add(newUrl);   // reserved now, so no other cell picks it meanwhile
 
       const newImg = document.createElement('img');
       newImg.className = 'img-b';
-      frame(newImg, newUrl);
       newImg.src = thumb(newUrl, isLarge);
       newImg.alt = '';
       newImg.decoding = 'async';
@@ -2597,7 +2653,9 @@ function buildRoom() {
         const oldVid = cell.querySelector('video');
         requestAnimationFrame(() => {
           newImg.style.opacity = '1';
-          if (oldImg) oldImg.style.opacity = '0';
+          // Phones: the old picture stays whole underneath, so a slow
+          // dissolve never dips through the cell's own colour.
+          if (oldImg && !isMobileMQ.matches) oldImg.style.opacity = '0';
           if (oldVid) oldVid.style.opacity = '0';
         });
         setTimeout(() => {
@@ -2627,68 +2685,12 @@ function buildRoom() {
     return cell;
   }
 
-  // On phones, the back wall is much taller than the desktop
-  // 10×6 grid would fill, so we generate additional rows of
-  // cells (same span pattern: 1×1 / 1×2 / 2×1 / 2×2 with ~40%
-  // white space) so the same cell SIZE tiles down the screen
-  // instead of cells stretching to fit.
   const isMobileMQ = window.matchMedia('(max-width: 600px)');
-  function extendBackForMobile() {
-    if (!isMobileMQ.matches) return;
-    const back = WALL_LAYOUTS.back;
-    // Thin the hand-tuned base wall on phones: every 3rd picture
-    // cell becomes white space (videos kept) — the desktop-dense
-    // top rows read as packed on a narrow screen.
-    let k = 0;
-    back.cells = back.cells.filter(p => p.video || (++k % 3 !== 0));
-    const startRow = back.rows + 1;
-    /* 18 rows × 13vw ≈ 234vw of vertical content — covers even the
-       tallest phone viewports (≈2.3 aspect) so the sparse mosaic
-       reaches the bottom of the screen instead of stopping short
-       and leaving the lower half empty. */
-    const endRow   = 18;
-    const occupied = new Set();
-    // Mark existing cells' positions as occupied so we don't collide
-    back.cells.forEach(p => {
-      for (let dr = 0; dr < p.h; dr++)
-        for (let dc = 0; dc < p.w; dc++)
-          occupied.add((p.r + dr) + ',' + (p.c + dc));
-    });
-    for (let r = startRow; r <= endRow; r++) {
-      let c = 1;
-      while (c <= back.cols) {
-        const roll = Math.random();
-        if (roll < 0.68) { c++; continue; }     // ~68% white space — the 55% fill read as packed on phones
-        let w = 1, h = 1;
-        const fits = (W, H) => {
-          if (c + W - 1 > back.cols) return false;
-          for (let dr = 0; dr < H; dr++)
-            for (let dc = 0; dc < W; dc++)
-              if (occupied.has((r + dr) + ',' + (c + dc))) return false;
-          return true;
-        };
-        /* Favour portraits and landscapes over 1×1 squares — the
-           grid was reading as too many small squares. Of the
-           filled cells: ~44% portrait (1×2), ~33% landscape (2×1),
-           ~11% big square (2×2), only ~12% small square. fits()
-           falls back to 1×1 near edges/occupied slots. */
-        if      (roll < 0.75 && fits(1, 2)) h = 2;          // portrait 3:4
-        else if (roll < 0.90 && fits(2, 1)) w = 2;          // landscape 4:3
-        else if (roll < 0.95 && fits(2, 2)) { w = 2; h = 2; } // large square
-        for (let dr = 0; dr < h; dr++)
-          for (let dc = 0; dc < w; dc++)
-            occupied.add((r + dr) + ',' + (c + dc));
-        back.cells.push({ c, r, w, h });
-        c += w;
-      }
-    }
-    back.rows = endRow;
-  }
-  extendBackForMobile();
+  const LAYOUTS = isMobileMQ.matches ? { ...WALL_LAYOUTS, ...PHONE_LAYOUTS } : WALL_LAYOUTS;
 
   // ── Build all 5 walls ──
   const backCells = [];   // back-wall cells — for the geometric hover detector
-  Object.entries(WALL_LAYOUTS).forEach(([id, layout]) => {
+  Object.entries(LAYOUTS).forEach(([id, layout]) => {
     const wallEl = document.createElement('div');
     wallEl.className = 'wall wall-' + id;
     const grid = document.createElement('div');
@@ -2837,6 +2839,36 @@ function buildRoom() {
       }, 1300);
     }));
   };
+
+  // ── Phones: the room changes by itself ──
+  // There is no hover on a phone, so every few seconds one picture on
+  // screen dissolves into another. Never the lead, never the same cell
+  // twice running, and not while a finger is down, a panel is open or the
+  // tab is hidden. Off for reduced motion and data saver.
+  (function slowChange(){
+    if (!isMobileMQ.matches ||
+        window.matchMedia('(prefers-reduced-motion:reduce)').matches ||
+        (navigator.connection && navigator.connection.saveData)) return;
+    const EVERY = 2800;
+    let last = null, finger = false;
+    document.addEventListener('touchstart', () => { finger = true; },  { passive: true });
+    ['touchend', 'touchcancel'].forEach(t =>
+      document.addEventListener(t, () => { finger = false; }, { passive: true }));
+    const timer = setInterval(() => {
+      if (!alive) { clearInterval(timer); return; }
+      if (finger || document.hidden || revealRoom ||
+          document.body.classList.contains('ov-open')) return;
+      const vw = window.innerWidth, vh = window.innerHeight;
+      const seen = Array.from(scene.querySelectorAll('.wcell.in:not(.wcell--empty)')).filter(c => {
+        if (c === last || !c._swap || c._lead || c.querySelector('video')) return false;
+        const r = c.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+        return r.width > 40 && x > 0 && x < vw && y > 60 && y < vh;
+      });
+      if (!seen.length) return;
+      last = seen[Math.floor(Math.random() * seen.length)];
+      last._swap();
+    }, EVERY);
+  })();
 
   // ── Mouse parallax + ambient idle ──
   let curX = -2.2, curY = -3.6;   // settle in from a slight offset
@@ -3002,7 +3034,7 @@ function buildRoom() {
   // one fading out. Before that, a quick click still means the old one.
   function shownUrl(cell, incoming){
     const arriving = incoming && cell._pendingUrl &&
-      performance.now() - cell._pendingAt > 280 ? cell._pendingUrl : null;
+      performance.now() - cell._pendingAt > SWAP_MS * 0.47 ? cell._pendingUrl : null;
     return arriving || cellUrl.get(cell) ||
            (cell.classList.contains('wcell--video') ? cell._videoUrl : null);
   }
@@ -3013,7 +3045,7 @@ function buildRoom() {
   room.addEventListener('pointerdown', e => {
     downType = e.pointerType || 'mouse';
     const c = cellAt(e);
-    downUrl = c ? shownUrl(c, false) : null;
+    downUrl = c ? shownUrl(c, true) : null;   // a slow change may be under way
   }, true);
 
   room.addEventListener('click', e => {
