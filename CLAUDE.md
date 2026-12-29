@@ -94,6 +94,19 @@ image (the page uses the site default).
   `joined` pair with no gap, side by side on phones too.
 - Web copies are proportional downscales only.
 
+## The visit's colour on the work page
+
+The work page opens in the colour of the room the visitor came through (Marc,
+29 Dec 2026). Same layout, other pictures. The room writes its name to
+`sessionStorage.azzi_colour`; the gallery script in `index.html` reads it, so
+Back from a project keeps the colour. No room seen: the page as authored.
+- `FIRST` names the big picture per colour (red Christmas, blue Nara, green
+  Sayidaty; white keeps Eloria). It must be at least 1500 px wide and survive a
+  16:9 crop; `at` sets the crop. Eloria moves to the place that project leaves.
+- The first grid draws from `ROOMS[colour]`, never Plastik or YUNG; its four
+  videos stay. The list view puts the colour's projects first.
+- YUNG stays first and uncropped, and all projects show in every colour.
+
 ## The Instagram row
 
 Home page, above the footer (`.ig`), full width: twelve posts on wide screens

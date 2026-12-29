@@ -2515,7 +2515,7 @@ let revealRoom = null;   // set by buildRoom(); fired at loader teardown
 function buildRoom() {
   const scene = document.getElementById('room-scene');
   scene.innerHTML = '';
-  try { localStorage.setItem('azzi_room', ROOM.visit); } catch (e) {}
+  try { localStorage.setItem('azzi_room', ROOM.visit); sessionStorage.setItem('azzi_colour', ROOM.name); } catch (e) {}
 
   const projectOf = url => decodeURIComponent(url).split('/')[1];
 
@@ -3929,6 +3929,50 @@ function whenEntered(fn){
     u.endsWith('.webp')    ? u :
     'thumbs/' + u.slice('images/'.length).replace(/\.(jpe?g|png)$/i, '.jpg');
 
+  // ── The visit's colour follows into the work page ──
+  // Same layout, other pictures: the first full picture and the first grid
+  // come from the colour of the room the visitor walked through, and Back
+  // from a project keeps it. YUNG stays on top. No room seen (a direct link):
+  // the page as authored. Plastik's productions never lead a colour.
+  const COLOUR = (() => {
+    try {
+      const c = sessionStorage.getItem('azzi_colour');
+      return ROOMS[c] ? c : null;
+    } catch (e) { return null; }
+  })();
+  const folderOf = u => u.split('/')[1];
+  const SEASONS  = '/project-ambiance-seasons';
+  const byHref   = {};
+  projects.forEach(p => { byHref[p.href] = p; });
+  const ownerOf  = u => projects.find(p => p.imgs.some(i => folderOf(i) === folderOf(u))) || byHref[SEASONS];
+  const colourPics = COLOUR ? ROOMS[COLOUR].leads.concat(ROOMS[COLOUR].pics)
+                                .filter(u => !/Plastik|Yung/i.test(folderOf(u))) : [];
+  // The first full picture. White keeps Eloria, which is white already.
+  const FIRST = {
+    red:   { href:'/project-ambiance-xmas',       img:'images/Project03_Ambiance_ChristmasCampaign/20.jpg' },
+    blue:  { href:'/project-nara-in-your-skin',  img:'images/Project21_Nara_InYourSkin/AZZISTUDIOS_Nara_InYourSkin_2026_07c.jpg', at:'50% 10%' },
+    green: { href:'/project-sayidaty-rich-wife',  img:'images/Project20_Sayidaty_RichWife/AZZISTUDIOS_Sayidaty_RichWife_2026_06.jpg', at:'50% 20%' },
+  }[COLOUR];
+  const colourList = [];
+  {
+    const byFold = {};
+    colourPics.forEach(u => {
+      if (FIRST && u === FIRST.img) return;
+      const f = folderOf(u);
+      if (!byFold[f]) { const o = ownerOf(u); colourList.push(byFold[f] = { href:o.href, title:o.title, imgs:[] }); }
+      byFold[f].imgs.push(u);
+    });
+  }
+  // The list view: the colour's projects first, the rest in their own order.
+  if (COLOUR && listMode) {
+    const n = {};
+    colourPics.forEach(u => { const h = ownerOf(u).href; n[h] = (n[h] || 0) + 1; });
+    Array.from(listMode.querySelectorAll('a[href^="/project-"]'))
+      .map((a, i) => ({ a, i, n: n[a.getAttribute('href')] || 0 }))
+      .sort((x, y) => y.n - x.n || x.i - y.i)
+      .forEach(o => o.a.parentNode.appendChild(o.a));
+  }
+
   // Eloria leads — it's block 1's full picture.
   const eIdx = projects.findIndex(p =>
     /eloria/i.test(p.href) || /eloria/i.test(p.title));
@@ -3956,6 +4000,17 @@ function whenEntered(fn){
     title: finalProj.title,
     imgs:  ['images/Project03_Ambiance_ChristmasCampaign/5.jpg'],
   } : null;
+
+  // The colour's own picture takes Eloria's place, and Eloria takes the place
+  // that project leaves, so nothing is lost and nothing shows twice.
+  let blubayP = blubay, finalP = finalShot;
+  if (FIRST && byHref[FIRST.href]) {
+    const own = byHref[FIRST.href], eloria = projects[0];
+    projects[0] = { href:own.href, title:own.title, imgs:[FIRST.img], at:FIRST.at };
+    if (own === blubay) blubayP = eloria;
+    else if (own === finalProj) finalP = { href:eloria.href, title:eloria.title, imgs:eloria.imgs };
+    else projects.splice(projects.indexOf(own), 1, eloria);
+  }
 
   // ── Irregular 7-column grid for a slice of projects ──
   // First block's grid carries the muted autoplay videos; later
@@ -4095,15 +4150,20 @@ function whenEntered(fn){
     }
     // Full picture — block 1 = Eloria (in projects[0]); block 2 = Blubay
     // (held aside); further blocks pull the next project.
-    const soloP = (block === 2 && blubay) ? blubay : projects[ptr++];
-    if (soloP) add(buildRow('solo', soloP));
+    const soloP = (block === 2 && blubayP) ? blubayP : projects[ptr++];
+    if (soloP) {
+      const row = buildRow('solo', soloP);
+      if (soloP.at) row.querySelector('img').style.objectPosition = soloP.at;
+      usedImgs.add(soloP.imgs[0]);
+      add(row);
+    }
     // Grid chunk — block 1 uses GRID1 (with videos) and pulls the
     // next GRID_N projects in line. Block 2+ uses GRID2 and draws
     // from the FULL project pool (including the ones grid 1 already
     // showed) so 17 cells spread across ~10 projects with at most ~2
     // repeats per project — no project appears 4× anymore.
     const chunk = block === 1
-      ? projects.slice(ptr, ptr + GRID_N)
+      ? (colourList.length ? colourList : projects.slice(ptr, ptr + GRID_N))
       : projects.slice();
     ptr += GRID_N;
     if (chunk.length) {
@@ -4115,8 +4175,8 @@ function whenEntered(fn){
 
   // ── Final section — full-width 3:4 picture of Ambiance Christmas
   //    (image 5.jpg explicitly), then footer ──
-  if (finalShot) {
-    const row = buildRow('solo', finalShot);
+  if (finalP) {
+    const row = buildRow('solo', finalP);
     const win = row.querySelector('.solo-window');
     if (win) win.style.aspectRatio = '3 / 4';
     add(row);
