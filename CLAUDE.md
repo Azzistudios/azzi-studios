@@ -143,8 +143,8 @@ The code is ours; the timings below were measured on their site. Keep them.
 - Entrance: words fade in and out, a fifth of the pictures appear, then the rest
   while the camera draws back over 2.2 s. Exit (`leave()`): 0.65 s fade, to 96%.
 - Hover: the old picture fades to white, then the new one fades in, 0.65 s each.
-  Six cells (three on phones) also flick by themselves, a straight cut
-  (`cell._cut`). Phones change one more picture every 2.8 s (`slowChange`).
+  Nothing changes by itself, on desktop or phones: "should only when hovering"
+  (Marc, 29 Dec 2026). Do not bring back automatic changes.
 - A click on a picture opens its project (`PROJECT_PAGE`); a click on white, the
   VIEW WORK button, a scroll, a swipe up or Enter opens the work page.
 - White haze on all four edges (`#room::after`). Marc wants it.

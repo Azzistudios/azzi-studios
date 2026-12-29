@@ -2735,25 +2735,6 @@ function buildRoom() {
     };
     cell.addEventListener('mouseenter', cell._swap);
 
-    // A straight cut to another picture of the same project — a few cells
-    // do this on their own, like frames of a contact sheet.
-    cell._cut = function(){
-      const now = cellUrl.get(cell), im = cell.querySelector('img.img-a');
-      if (swapping || !now || !im) return;
-      const same = ROOM.leads.concat(ROOM.pics, pos.side ? QUIET : []).filter(u =>
-        projectOf(u) === projectOf(now) && u !== now && !liveUrls.has(u) &&
-        (!IMG_ORI[u] || IMG_ORI[u] === cellOri));
-      if (!same.length) return;
-      const next = same[Math.floor(Math.random() * same.length)];
-      const pre = new Image();
-      liveUrls.add(next);          // reserved while it loads
-      swapping = true;
-      const free = () => { swapping = false; };
-      pre.onload = () => { im.src = pre.src; commit(cell, next); free(); };
-      pre.onerror = () => { liveUrls.delete(next); free(); };
-      pre.src = thumb(next, isLarge);
-    };
-
     return cell;
   }
 
@@ -2912,55 +2893,8 @@ function buildRoom() {
         const cue = document.getElementById('room-enter');
         if (cue) cue.classList.add('in');
       }, 3000);
-      flick();
     }));
   };
-
-  // ── A few pictures flick on their own ──
-  function flick(){
-    if (window.matchMedia('(prefers-reduced-motion:reduce)').matches ||
-        (navigator.connection && navigator.connection.saveData)) return;
-    const pool = Array.from(scene.querySelectorAll('.wcell:not(.wcell--empty)')).filter(c => c._cut && !c._lead);
-    for (let n = isMobileMQ.matches ? 3 : 6; n > 0 && pool.length; n--){
-      const c = pool.splice(Math.floor(Math.random() * pool.length), 1)[0];
-      const every = 1100 + Math.random() * 1500;
-      setTimeout(function tick(){
-        if (!alive) return;
-        if (!document.hidden) c._cut();
-        setTimeout(tick, every);
-      }, 3200 + Math.random() * 1200);
-    }
-  }
-
-  // ── Phones: the room changes by itself ──
-  // There is no hover on a phone, so every few seconds one picture on
-  // screen dissolves into another. Never the lead, never the same cell
-  // twice running, and not while a finger is down, a panel is open or the
-  // tab is hidden. Off for reduced motion and data saver.
-  (function slowChange(){
-    if (!isMobileMQ.matches ||
-        window.matchMedia('(prefers-reduced-motion:reduce)').matches ||
-        (navigator.connection && navigator.connection.saveData)) return;
-    const EVERY = 2800;
-    let last = null, finger = false;
-    document.addEventListener('touchstart', () => { finger = true; },  { passive: true });
-    ['touchend', 'touchcancel'].forEach(t =>
-      document.addEventListener(t, () => { finger = false; }, { passive: true }));
-    const timer = setInterval(() => {
-      if (!alive) { clearInterval(timer); return; }
-      if (finger || document.hidden || revealRoom ||
-          document.body.classList.contains('ov-open')) return;
-      const vw = window.innerWidth, vh = window.innerHeight;
-      const seen = Array.from(scene.querySelectorAll('.wcell.in:not(.wcell--empty)')).filter(c => {
-        if (c === last || !c._swap || c._lead || c.querySelector('video')) return false;
-        const r = c.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
-        return r.width > 40 && x > 0 && x < vw && y > 60 && y < vh;
-      });
-      if (!seen.length) return;
-      last = seen[Math.floor(Math.random() * seen.length)];
-      last._swap();
-    }, EVERY);
-  })();
 
   // ── The camera ──
   // The viewer stands still and turns the head: up to 6 degrees towards the
