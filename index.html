@@ -625,23 +625,28 @@ body[data-ov-panel="services"] .ov-close{top:calc(55vh + 0.5rem)}
    box dimensions changes. */
 @media(max-width:600px){
   :root{
-    /* The phone back wall has 4 columns of 26vw (PHONE_LAYOUTS): few,
-       big pictures, whole, with a sliver of both side walls. */
-    --box-w: 104vw;
+    /* A real room (Marc, 29 Dec 2026): the back wall stands far enough
+       back, at two thirds of the screen, that both side walls, the
+       ceiling and the floor all show. Pairs with the perspective below. */
+    --box-w: 100vw;
     /* vh fallback for browsers without dvh support — without it
        the cascade falls back to the desktop --box-h (~335px on
        a 390×844 phone), which left half the screen empty. */
     --box-h: 100vh;
     --box-h: 100dvh;
-    --box-d: 130vw;
-    --back-z: calc(var(--box-h) * -0.2);
+    /* Deep enough to run past the viewer: the screen cuts the four sides,
+       they never stop short of it. */
+    --box-d: 132vw;
+    --back-z: -85vw;
   }
+  #room #room-persp{perspective:165vw}
   /* Back wall: rows are sized to match column width so every
      cell stays square. grid-auto-rows takes over once the row
      count exceeds the inline grid-template-rows setting. */
   .wall-back .wall-grid{
     grid-template-rows: none !important;
-    grid-auto-rows: calc(var(--box-w) / 4) !important;
+    /* Eight rows, never taller than the wall: the floor must not cut one. */
+    grid-auto-rows: min(calc(var(--box-w) / 4), calc(var(--box-h) / 8)) !important;
   }
   /* Wider than the screen: without this it shrinks and sits off centre. */
   #room-scene{flex:none}
@@ -2261,6 +2266,13 @@ const ROOM = (() => {
   } catch (e) {}
   const asked = new URLSearchParams(location.search).get('room');
   const name = ROOMS[asked] ? asked : names[visit % names.length];
+  // Phones: the same room with every colour together, on Marc's word (29 Dec 2026).
+  if (!ROOMS[asked] && window.matchMedia('(max-width: 600px)').matches) {
+    const all = k => [...new Set(Object.values(ROOMS).flatMap(r => r[k]))];
+    const leads = names.flatMap((n, i) => ROOMS[n].leads);
+    return { name: 'mixed', visit, leads, pics: all('pics').filter(u => !leads.includes(u)),
+             lead: ROOMS[names[visit % names.length]].leads[Math.floor(visit / names.length) % 3] };
+  }
   const room = ROOMS[name];
   return { name, visit, ...room,
            lead: room.leads[Math.floor(visit / names.length) % room.leads.length] };
@@ -2306,31 +2318,45 @@ const WALL_LAYOUTS = {
 // Phones: four columns. The lead is two of them wide, not three (Marc,
 // 29 Dec 2026: no giant picture on phones), with one more picture its size.
 const PHONE_LAYOUTS = {
-  back: { cols:4, rows:9, cells: [
+  back: { cols:4, rows:8, cells: [
     {c:2, r:3, w:2, h:3, lead:true},
     {c:3, r:6, w:2, h:3},
-    {c:1, r:2, w:1, h:2},
+    {c:1, r:1, w:1, h:2},
     {c:3, r:1, w:1, h:2},
-    {c:4, r:3, w:1, h:2},
-    {c:1, r:5, w:1, h:2},
-    {c:2, r:7, w:1, h:2},
+    {c:4, r:2, w:1, h:2},
+    {c:1, r:4, w:1, h:2},
+    {c:2, r:6, w:1, h:2},
   ]},
-  left: { cols:6, rows:6, cells: [
-    {c:2, r:3, w:1, h:2},
-    {c:4, r:4, w:1, h:2},
-  ]},
-  right: { cols:6, rows:6, cells: [
+  // Left: column 4 meets the back wall, column 2 crosses the screen edge.
+  left: { cols:4, rows:8, cells: [
+    {c:4, r:1, w:1, h:2},
     {c:2, r:2, w:1, h:2},
     {c:3, r:4, w:1, h:2},
+    {c:4, r:6, w:1, h:2},
+    {c:2, r:6, w:1, h:2},
   ]},
-  top: { cols:4, rows:5, cells: [
-    {c:1, r:1, w:1, h:2},
+  // Right: column 1 meets the back wall, column 3 crosses the screen edge.
+  right: { cols:4, rows:8, cells: [
+    {c:1, r:2, w:1, h:2},
+    {c:3, r:3, w:1, h:2},
+    {c:2, r:5, w:1, h:2},
+    {c:3, r:7, w:1, h:2},
+  ]},
+  // Ceiling: row 6 meets the back wall, rows 2-3 cross the screen edge.
+  top: { cols:4, rows:6, cells: [
+    {c:2, r:5, w:1, h:2},
+    {c:4, r:4, w:1, h:2},
+    {c:1, r:2, w:1, h:2},
     {c:3, r:2, w:1, h:2},
   ]},
-  bottom: { cols:4, rows:5, cells: [
+  // Floor: row 1 meets the back wall, rows 4-5 cross the screen edge.
+  bottom: { cols:4, rows:6, cells: [
     {c:1, r:1, w:1, h:2},
-    {c:4, r:1, w:1, h:2},
+    {c:3, r:1, w:1, h:2},
     {c:2, r:3, w:1, h:2},
+    {c:4, r:3, w:1, h:2},
+    {c:1, r:4, w:1, h:2},
+    {c:3, r:4, w:1, h:2},
   ]},
 };
 

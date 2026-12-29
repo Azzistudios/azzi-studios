@@ -129,7 +129,7 @@ its post.
 - Hover swaps a cell's picture. A click on a picture opens its project
   (`PROJECT_PAGE`); a click on white, the VIEW WORK button, a scroll, a swipe up
   or Enter opens the work page.
-- One colour per visit (Marc, 29 Dec 2026): `ROOMS` holds red, white, blue and
+- One colour per visit, wider than 600px only (Marc, 29 Dec 2026): `ROOMS` holds red, white, blue and
   green, each with its lead pictures and its pool. Visits take the rooms in
   order, and each room its leads in turn (`azzi_room` in localStorage).
   `?room=blue` opens one for checking.
@@ -148,6 +148,10 @@ its post.
   use the `mz/m` size, load on-screen cells first and skip cells out of reach.
   One picture dissolves into another every 2.8 s (`slowChange`), as phones have
   no hover (Marc, 29 Dec 2026).
+- Phones mix all the colours: Marc does not want one colour per visit there. All
+  five sides of the room show, and the walls, ceiling and floor run past the
+  screen, never stopping short of it (`--box-d`). The white haze at the borders
+  stays (`#room::after`). All three are his words, 29 Dec 2026.
 - The work page's pictures are parked on `data-src` while the room is in front
   and hydrate on entry or 3.5 s after the reveal. This took the phone largest
   paint from 11.0 s to 4.2 s (PageSpeed, 10 Nov 2026). Do not preload them.
