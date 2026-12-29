@@ -175,3 +175,17 @@
    under "reach out" — the form has the second column to itself. */
 .ova-contact { margin-top: 2rem; }
 .ova-contact .ov-label { margin-bottom: 0.8rem; color: #111; }
+
+/* ── Page to page: a soft fade through white ─────────────
+   The browser's own transition, so links, buttons and Back all
+   get it and nothing can stay hidden. Browsers without it open
+   pages as before. */
+@view-transition { navigation: auto; }
+::view-transition { background: #fff; }
+::view-transition-old(root) { animation: az-page-out 0.28s ease-in both; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: az-page-in 0.45s ease-out 0.2s both; mix-blend-mode: normal; }
+@keyframes az-page-out { to { opacity: 0; } }
+@keyframes az-page-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}

@@ -124,6 +124,12 @@ its post.
   error code and message, never the URL or the key.
 - The bot commits to `main`: pull before every edit.
 
+## Page to page
+
+A soft fade through white, the browser's own view transition, at the end of
+`enhance.css`. No script, so nothing can stay hidden; browsers without it open
+pages as before, and reduced motion turns it off.
+
 ## The mosaic
 
 Marc, 29 Dec 2026, about cactusdigitale.com: "exactly the same room they have,
@@ -131,7 +137,7 @@ with the flow, the speed, the hover, the white haze, the entrance and exit".
 The code is ours; the timings below were measured on their site. Keep them.
 
 - Layout: one strict grid on five walls, filled like a checkerboard, small
-  pictures and white squares with three big ones (two on phones) off centre.
+  pictures and white squares with three big ones off centre (none on phones).
   "Messy but organized, and balanced." A module is 3:4, the shape of the photos,
   so little is cropped. `--m` is the module's width and everything hangs on it.
   Turned down the same day: whole uncropped pictures at mixed sizes, and a plain
@@ -162,8 +168,11 @@ The code is ours; the timings below were measured on their site. Keep them.
   `PROJECT_PAGE`, and its pictures' shapes in `IMG_ORI_STATIC`.
 - `#room-persp` and `#room-scene` carry `pointer-events:none` on purpose: they
   sit at z=0 and otherwise swallow the pointer for every cell behind them.
-- No giant picture on phones: nothing there is wider than two
-  columns, and a lead shows its object whole. Phones use the `mz/m` size, load
+- Phones follow Cactus Digitale's phone room: 17 pictures on the back wall, all
+  small, no big square; two wide cells and two half-height ones take their
+  picture from `STRIPS` (per colour, checked by eye to survive a horizontal
+  cut; replace a picture there when it leaves the site). A lead shows its
+  object whole. Phones use the `mz/m` size, load
   on-screen cells first and skip cells out of reach.
 - The work page's pictures are parked on `data-src` while the room is in front
   and hydrate on entry or 3.5 s after the reveal. This took the phone largest

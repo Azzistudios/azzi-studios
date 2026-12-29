@@ -671,6 +671,14 @@ body[data-ov-panel="services"] .ov-close{top:calc(55vh + 0.5rem)}
     linear-gradient(to right,  #fff 0, rgba(255,255,255,0.6) 3.5%, transparent 10%),
     linear-gradient(to left,   #fff 0, rgba(255,255,255,0.6) 3.5%, transparent 10%);
 }
+/* Phones: the haze reaches over the back wall's outer pictures. */
+:root.room-tall #room::after{
+  background:
+    linear-gradient(to bottom, #fff 0, rgba(255,255,255,0.75) 6%, transparent 17%),
+    linear-gradient(to top,    #fff 0, rgba(255,255,255,0.65) 5%, rgba(255,255,255,0.25) 12%, transparent 21%),
+    linear-gradient(to right,  #fff 0, rgba(255,255,255,0.7) 5%, rgba(255,255,255,0.3) 12%, transparent 26%),
+    linear-gradient(to left,   #fff 0, rgba(255,255,255,0.7) 5%, rgba(255,255,255,0.3) 12%, transparent 26%);
+}
 #room-persp{
   /* Not a hit target (nor is #room-scene): both sit flat at z=0 and
      swallowed the pointer for everything behind that plane — the
@@ -1489,7 +1497,7 @@ body.entered .archive-cell{opacity:1;transform:none}
   }
 }
 </style>
-<link rel="stylesheet" href="/enhance.css?v=75">
+<link rel="stylesheet" href="/enhance.css?v=76">
 <!-- Meta Pixel Code — gated by the same consent + self-exclusion
      as GA: only loads once the visitor has accepted cookies, and never
      on a studio device (azzi_noga). fbq still exists as a queue so inline
@@ -2323,43 +2331,97 @@ const WALL_LAYOUTS = {
   ]},
 };
 
-// Phones: the same, five modules across and eight down.
+// Phones: pictures that hold up cut to a horizontal, for the wide and the
+// half-height cells. Checked by eye, centre cut; never Plastik or YUNG.
+const STRIPS = {
+  red: [
+    'images/Project03_Ambiance_ChristmasCampaign/20.jpg',
+    'images/Project03_Ambiance_ChristmasCampaign/23.jpg',
+    'images/Project15_PinchMoi_TheGarden/DSC09822.JPG',
+    'images/Project15_PinchMoi_TheGarden/DSC09836.JPG',
+    'images/Project15_PinchMoi_TheGarden/DSC09882.JPG',
+    'images/Project21_Nara_InYourSkin/AZZISTUDIOS_Nara_InYourSkin_2026_03c.jpg',
+  ],
+  white: [
+    'images/Project09_Ambiance_WinterShoot/DSC03053.jpg',
+    'images/Project06_Ambiance_SpringShoot/IMG_2703.jpg',
+    'images/Project14_Eloria_Launch/image00023.png',
+    'images/Project14_Eloria_Launch/image00030.png',
+    'images/Project14_Eloria_Launch/image00040.png',
+    'images/Project23_VanessaDammous_GlassOverClay/AZZISTUDIOS_VanessaDammous_GlassOverClay_2026_02.jpg',
+  ],
+  green: [
+    'images/Project06_Ambiance_SpringShoot/IMG_2615.jpg',
+    'images/Project07_Ambiance_SummerShoot/016.jpg',
+    'images/Project07_Ambiance_SummerShoot/017.jpg',
+    'images/Project07_Ambiance_SummerShoot/018.jpg',
+    'images/Project06_Ambiance_SpringShoot/IMG_2600.jpg',
+    'images/Project09_Ambiance_WinterShoot/DSC03070.jpg',
+  ],
+  blue: [
+    'images/Project07_Ambiance_SummerShoot/0110.jpg',
+    'images/Project07_Ambiance_SummerShoot/011.jpg',
+    'images/Project15_PinchMoi_TheGarden/DSC09617.JPG',
+    'images/Project11_Blubay_Shoot/IMG_7893.JPG',
+    'images/Project11_Blubay_Shoot/IMG_7895.JPG',
+    'images/Project11_Blubay_Shoot/IMG_7901.JPG',
+  ],
+};
+
+// Phones: five modules across and eight down, all small. No big square (Marc,
+// 29 Dec 2026): two wide cells and two half-height ones break the rhythm.
 const PHONE_LAYOUTS = {
   back: { cols:5, rows:8, cells: [
-    {c:3, r:2, w:2, h:2, lead:true},
-    {c:2, r:6, w:2, h:2, lead:true},
-    {c:2, r:1, w:1, h:1},
-    {c:5, r:1, w:1, h:1},
+    // The wide and half ones come first, so no small one takes their pictures.
+    {c:4, r:1, w:1, h:1, half:'end', strip:true},
+    {c:3, r:3, w:2, h:1, strip:true},
+    {c:1, r:8, w:2, h:1, strip:true},
+    {c:5, r:8, w:1, h:1, half:'start', strip:true},
+    {c:2, r:1, w:1, h:1, lead:true},
     {c:1, r:2, w:1, h:1},
+    {c:3, r:2, w:1, h:1},
+    {c:5, r:2, w:1, h:1},
     {c:2, r:3, w:1, h:1},
-    {c:5, r:4, w:1, h:1},
+    {c:5, r:4, w:1, h:1, lead:true},
     {c:1, r:5, w:1, h:1},
     {c:4, r:5, w:1, h:1},
+    {c:2, r:6, w:1, h:1},
+    {c:3, r:6, w:1, h:1, lead:true},
     {c:5, r:6, w:1, h:1},
-    {c:1, r:8, w:1, h:1},
+    {c:3, r:7, w:1, h:1},
     {c:4, r:8, w:1, h:1},
   ]},
   left: { cols:4, rows:8, cells: [
-    {c:4, r:1, w:1, h:1},
+    {c:3, r:1, w:1, h:1},
+    {c:4, r:2, w:1, h:1},
     {c:4, r:3, w:1, h:1},
-    {c:3, r:4, w:1, h:1},
-    {c:4, r:7, w:1, h:1},
+    {c:3, r:5, w:1, h:1},
+    {c:4, r:6, w:1, h:1},
+    {c:3, r:7, w:1, h:1},
+    {c:4, r:8, w:1, h:1},
   ]},
   right: { cols:4, rows:8, cells: [
-    {c:1, r:2, w:1, h:1},
+    {c:1, r:1, w:1, h:1},
     {c:2, r:3, w:1, h:1},
-    {c:1, r:5, w:1, h:1},
+    {c:1, r:4, w:1, h:1},
+    {c:2, r:5, w:1, h:1},
+    {c:1, r:6, w:1, h:1},
     {c:1, r:7, w:1, h:1},
+    {c:2, r:8, w:1, h:1},
   ]},
   top: { cols:5, rows:3, cells: [
-    {c:3, r:3, w:1, h:1},
     {c:1, r:3, w:1, h:1},
+    {c:3, r:3, w:1, h:1},
+    {c:5, r:3, w:1, h:1},
+    {c:2, r:2, w:1, h:1},
     {c:4, r:2, w:1, h:1},
   ]},
   bottom: { cols:5, rows:3, cells: [
+    {c:1, r:1, w:1, h:1},
     {c:2, r:1, w:1, h:1},
-    {c:5, r:1, w:1, h:1},
+    {c:4, r:1, w:1, h:1},
     {c:3, r:2, w:1, h:1},
+    {c:5, r:2, w:1, h:1},
   ]},
 };
 
@@ -2503,9 +2565,13 @@ function buildRoom() {
   const QUIET = ROOM.leads === ROOMS.white.leads ? ROOMS.blue.pics.concat(ROOMS.green.pics, ROOMS.red.pics).filter(u => clientOf(u) !== 'Sayidaty')
                                                : ROOMS.white.leads.concat(ROOMS.white.pics);
   const REST  = Object.values(ROOMS).flatMap(r => r.pics);
-  function pickImage(currentUrl, wantOri, lead, mid, side){
+  function pickImage(currentUrl, wantOri, lead, mid, side, strip){
     if (lead && !currentUrl && !liveUrls.has(ROOM.lead)) return ROOM.lead;
     const open = list => list.filter(url => url !== currentUrl && !liveUrls.has(url));
+    if (strip) {
+      const own = STRIPS[ROOM.name];
+      if (open(own).length) return draw(open(own));
+    }
     // The big cell changes among the room's own leads.
     if (lead && open(ROOM.leads).length) return draw(open(ROOM.leads));
     // The mid-size cells, like the lead, never show Plastik's productions.
@@ -2560,8 +2626,9 @@ function buildRoom() {
     // to warrant the 880px tier; 1×1 cells keep the light 440px one.
     // Phones stay on the 440px one (a cell there is about 90 CSS px wide),
     // except for the lead and the other mid-size one.
-    const isLarge = pos.w > 1 || pos.h > 1;
+    const isLarge = !pos.strip && (pos.w > 1 || pos.h > 1);
     cell._lead = !!pos.lead;
+    if (pos.half) { cell.style.height = '50%'; cell.style.alignSelf = pos.half; }
     cell.dataset.orientation = cellOri;
     cell.className = 'wcell ' + ratioCls + (pos.empty ? ' wcell--empty' : '');
     cell.style.gridColumn = pos.c + ' / span ' + pos.w;
@@ -2621,7 +2688,7 @@ function buildRoom() {
       cell.appendChild(vid);
     } else {
       // ── Image cell ──
-      const initUrl = pickImage(null, cellOri, pos.lead, pos.w > 1 && pos.h > 1, pos.side);
+      const initUrl = pickImage(null, cellOri, pos.lead, pos.w > 1 && pos.h > 1, pos.side, pos.strip);
       // Safety: pickImage returns null when every picture is
       // already on screen (can happen on mobile where we generate
       // many extra cells). thumb(null) would throw, killing the
@@ -2673,7 +2740,7 @@ function buildRoom() {
     cell._swap = function(){
       if (swapping) return;
       const oldUrl = cellUrl.get(cell) || null;   // null for a video cell
-      const newUrl = pickImage(oldUrl, cellOri, pos.lead, pos.w > 1 && pos.h > 1, pos.side);
+      const newUrl = pickImage(oldUrl, cellOri, pos.lead, pos.w > 1 && pos.h > 1, pos.side, pos.strip);
       if (!newUrl || newUrl === oldUrl) return;
       swapping = true;
       liveUrls.add(newUrl);   // reserved now, so no other cell picks it meanwhile
