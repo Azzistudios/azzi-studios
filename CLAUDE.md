@@ -176,6 +176,11 @@ The code is ours; the timings below were measured on their site. Keep them.
   the screen's width (`--m` 13.6vw) and the haze ends 12% in from the sides. A
   bigger back wall or a wider haze hides the side walls again. They are five
   modules deep, so they run off the screen even at full turn.
+- iPhones seem not to draw a wall that stands exactly edge-on: with the room at
+  rest all four sides vanished (Marc's screenshot, 30 Dec 2026), and they came
+  back at the slightest turn. Chrome and Safari on a Mac do not show it, so a
+  desktop check proves nothing here. On touch screens each side wall opens
+  outwards by one degree (`--flare`), hinged at the back wall. Do not remove it.
 - One colour per visit, phones too (Marc changed his mind on 29 Dec 2026):
   `ROOMS` holds red, white, blue and green, each with its lead pictures and its
   pool. Visits take the rooms in order, and each room its leads in turn
