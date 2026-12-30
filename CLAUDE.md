@@ -171,6 +171,11 @@ The code is ours; the timings below were measured on their site. Keep them.
   Cells marked `far` fill the ends of the side walls seen only when it turns;
   they are built last so the quiet pictures go where they show at rest.
 - White haze on all four edges (`#room::after`). Marc wants it.
+- On phones all five surfaces show while the room is still (Marc, 30 Dec 2026:
+  "when it's still, I only see one surface"). The back wall is at most 68% of
+  the screen's width (`--m` 13.6vw) and the haze ends 12% in from the sides. A
+  bigger back wall or a wider haze hides the side walls again. They are five
+  modules deep, so they run off the screen even at full turn.
 - One colour per visit, phones too (Marc changed his mind on 29 Dec 2026):
   `ROOMS` holds red, white, blue and green, each with its lead pictures and its
   pool. Visits take the rooms in order, and each room its leads in turn
