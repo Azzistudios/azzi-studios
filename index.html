@@ -616,15 +616,10 @@ body[data-ov-panel="services"] .ov-close{top:calc(55vh + 0.5rem)}
   --box-d: calc(var(--m) * 4);
   --back-z: 0px;
   --side-z: calc(var(--m) * 2);
-  --flare: 0deg;
 }
-/* iPhones do not draw a wall that stands exactly edge-on, so with the room at
-   rest all four sides vanished. On touch screens each one opens outwards by one
-   degree, hinged where it meets the back wall: too little to see. */
-@media (hover:none), (pointer:coarse){ :root{ --flare: 1deg; } }
 /* The tall room, for upright screens. buildRoom() sets the class with the
    layout, so turning a tablet never mixes one with the other. */
-:root.room-tall{ --flare:1deg; --cols:5; --rows:8; --m: min(13.6vw, 7.3vh); --m: min(13.6vw, 7.3dvh); --eye: 8.9; }
+:root.room-tall{ --cols:5; --rows:8; --m: min(13.6vw, 7.3vh); --m: min(13.6vw, 7.3dvh); --eye: 8.9; }
 /* Its side walls run one module further, so a full turn of the finger never
    shows where they stop. */
 :root.room-tall :is(.wall-left, .wall-right){ --box-d: calc(var(--m) * 5); --side-z: calc(var(--m) * 2.5); }
@@ -711,25 +706,21 @@ body[data-ov-panel="services"] .ov-close{top:calc(55vh + 0.5rem)}
    behind it, so no strip can peek past the back wall's edge. */
 .wall-left{
   width:var(--box-d); height:var(--box-h);
-  transform: translateZ(var(--side-z)) translateX(calc(var(--box-d) / -2)) rotateY(90deg)
-             translateX(calc(var(--box-d) / 2)) rotateY(calc(var(--flare) * -1)) translateX(calc(var(--box-d) / -2));
+  transform: translateZ(var(--side-z)) translateX(calc(var(--box-d) / -2)) rotateY(90deg);
 }
 .wall-right{
   width:var(--box-d); height:var(--box-h);
   left: calc(var(--box-w) - var(--box-d));
-  transform: translateZ(var(--side-z)) translateX(calc(var(--box-d) / 2)) rotateY(-90deg)
-             translateX(calc(var(--box-d) / -2)) rotateY(var(--flare)) translateX(calc(var(--box-d) / 2));
+  transform: translateZ(var(--side-z)) translateX(calc(var(--box-d) / 2)) rotateY(-90deg);
 }
 .wall-top{
   width:var(--box-w); height:var(--box-d);
-  transform: translateZ(var(--side-z)) translateY(calc(var(--box-d) / -2)) rotateX(-90deg)
-             translateY(calc(var(--box-d) / 2)) rotateX(var(--flare)) translateY(calc(var(--box-d) / -2));
+  transform: translateZ(var(--side-z)) translateY(calc(var(--box-d) / -2)) rotateX(-90deg);
 }
 .wall-bottom{
   width:var(--box-w); height:var(--box-d);
   top: calc(var(--box-h) - var(--box-d));
-  transform: translateZ(var(--side-z)) translateY(calc(var(--box-d) / 2)) rotateX(90deg)
-             translateY(calc(var(--box-d) / -2)) rotateX(calc(var(--flare) * -1)) translateY(calc(var(--box-d) / 2));
+  transform: translateZ(var(--side-z)) translateY(calc(var(--box-d) / 2)) rotateX(90deg);
 }
 
 /* Wall grid — regular underlying grid (cols × rows set inline per wall);
@@ -3056,11 +3047,15 @@ function buildRoom() {
 
   // Turn about the viewer's own position, not about the room. `near` is how
   // much closer than its place the camera stands, 0 to 1.
+  // The room never stands at exactly zero: at rest the four steps below cancel
+  // out, and iPhones then drop the depth and draw the walls flat, as thin
+  // lines round the back wall. A quarter of a degree keeps it, unseen.
+  const REST_X = 0.15, REST_Y = 0.25;
   function applyTransform(near){
     scene.style.transform =
       'translateZ(' + eye.toFixed(1) + 'px) ' +
-      'rotateX(' + curX.toFixed(3) + 'deg) ' +
-      'rotateY(' + curY.toFixed(3) + 'deg) ' +
+      'rotateX(' + (curX + REST_X).toFixed(3) + 'deg) ' +
+      'rotateY(' + (curY + REST_Y).toFixed(3) + 'deg) ' +
       'translateZ(' + (eye * (near - 1)).toFixed(1) + 'px)';
   }
 

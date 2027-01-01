@@ -185,11 +185,12 @@ The code is ours; the timings below were measured on their site. Keep them.
   the screen's width (`--m` 13.6vw) and the haze ends 12% in from the sides. A
   bigger back wall or a wider haze hides the side walls again. They are five
   modules deep, so they run off the screen even at full turn.
-- iPhones seem not to draw a wall that stands exactly edge-on: with the room at
-  rest all four sides vanished (Marc's screenshot, 30 Dec 2026), and they came
-  back at the slightest turn. Chrome and Safari on a Mac do not show it, so a
-  desktop check proves nothing here. On touch screens each side wall opens
-  outwards by one degree (`--flare`), hinged at the back wall. Do not remove it.
+- The room never rests at exactly zero (`REST_X`, `REST_Y` in `applyTransform`). At
+  rest its four steps cancel out to no transform at all, and iPhones then drop the
+  perspective: the four sides go flat and vanish, or show as thin lines round the
+  back wall (Marc's screenshots, 30 Dec 2026 and 1 Jan 2027). A quarter of a degree
+  prevents it. Macs do not show the fault; to see it there, set `perspective:none`
+  on `#room-persp`. Opening the walls by a degree was tried first and was wrong.
 - One colour per visit, phones too (Marc changed his mind on 29 Dec 2026):
   `ROOMS` holds red, white, blue and green, each with its lead pictures and its
   pool. Visits take the rooms in order, and each room its leads in turn
