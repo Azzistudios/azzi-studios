@@ -143,6 +143,15 @@ A soft fade through white, the browser's own view transition, at the end of
 `enhance.css`. No script, so nothing can stay hidden; browsers without it open
 pages as before, and reduced motion turns it off.
 
+## The // mark (Marc, 1 Jan 2027)
+
+- Tab icon and home-screen icon: white // on black, `brand_assets/mark-*.png`. Images
+  are cached for a year, so a changed icon needs a new file name.
+- Loading screen: the // alone, black on white. The left stroke rises while the right
+  one falls (0.65 s), then it holds. The points come from the approved file in
+  `Brand Identity/Logos/Slashes/`: never redraw, thicken or tilt them.
+- The full name stays in the header. The design does not change with the mark.
+
 ## The mosaic
 
 Marc, 29 Dec 2026, about cactusdigitale.com: "exactly the same room they have,

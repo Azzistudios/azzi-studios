@@ -12,13 +12,13 @@
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://azzistudios.com/">
 
-<!-- Favicons — cropped tight so the monogram fills the tab icon -->
-<link rel="icon" type="image/png" sizes="16x16"  href="/brand_assets/favicon-16.png">
-<link rel="icon" type="image/png" sizes="32x32"  href="/brand_assets/favicon-32.png">
-<link rel="icon" type="image/png" sizes="96x96"  href="/brand_assets/favicon-96.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/brand_assets/favicon-192.png">
-<link rel="icon" type="image/png" sizes="256x256" href="/brand_assets/favicon-256.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/brand_assets/favicon-180.png">
+<!-- Tab icon: the // mark, white on black, larger at small sizes so it stays readable -->
+<link rel="icon" type="image/png" sizes="16x16"  href="/brand_assets/mark-16.png">
+<link rel="icon" type="image/png" sizes="32x32"  href="/brand_assets/mark-32.png">
+<link rel="icon" type="image/png" sizes="96x96"  href="/brand_assets/mark-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/brand_assets/mark-192.png">
+<link rel="icon" type="image/png" sizes="256x256" href="/brand_assets/mark-256.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/brand_assets/mark-180.png">
 <link rel="manifest" href="/manifest.json">
 
 <!-- Open Graph (WhatsApp / Facebook / LinkedIn / Slack previews) -->
@@ -157,40 +157,21 @@ a{color:inherit;text-decoration:none}
   transition:opacity 0.6s ease 0.25s;
 }
 #loader.out{opacity:0;pointer-events:none}
-#loader .ll-line{opacity:0;animation:llIn 0.55s ease 0.05s forwards}
 #loader.out .ll-line{opacity:0;animation:llOut 0.3s ease both}
-@keyframes llIn{to{opacity:1}}
 @keyframes llOut{from{opacity:1}to{opacity:0}}
 #loader.gone{display:none}
 
-.ll-line{
-  display:flex;flex-direction:column;align-items:center;gap:1.6em;
-  font-family:'Space Mono',monospace;
-  /* +10% from previous clamp(0.34rem, 1.15vw, 0.55rem) */
-  font-size:clamp(0.374rem,1.265vw,0.605rem);
-  font-weight:700;letter-spacing:0.2em;text-transform:uppercase;
-  line-height:1.35;color:#111;text-align:center;max-width:88vw;
-}
-.ll-top,.ll-bot,.ll-logo{display:block}
-.ll-top{
-  font-size:1.8em;
-}
-.ll-logo{
-  /* +10% from 88px */
-  width:97px;height:97px;
-  opacity:0;transform:scale(0.9);
-  animation:llPop 0.9s cubic-bezier(0.22,1,0.36,1) 0.1s forwards;
-}
-@keyframes llPop { to { opacity:1; transform:scale(1); } }
-.ll-bot{
-  font-size:1.1em;font-weight:400;
-  /* Services stacked one per line — all viewports. */
-  display:flex;flex-direction:column;align-items:center;
-  gap:0.4em;line-height:1;
-}
+/* The // mark alone, drawn from the approved file. Never redraw or thicken it. */
+.ll-mark{position:relative;width:min(40vw,160px);aspect-ratio:1}
+.ll-mark svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* Two strokes drawn at once: the left one rises, the right one falls.
+   The slashes are cut level at both ends, so a level wipe keeps their shape. */
+.ll-up{clip-path:inset(100% 0 0 0);animation:llDraw 0.65s cubic-bezier(0.65,0,0.35,1) 0.1s forwards}
+.ll-down{clip-path:inset(0 0 100% 0);animation:llDraw 0.65s cubic-bezier(0.65,0,0.35,1) 0.1s forwards}
+@keyframes llDraw{to{clip-path:inset(0 0 0 0)}}
 
 @media(prefers-reduced-motion:reduce){
-  .ll-logo,#loader .ll-line{opacity:1;transform:none;animation:none}
+  .ll-up,.ll-down{clip-path:none;animation:none}
   #loader{transition:opacity 0.4s ease}
 }
 
@@ -1542,8 +1523,10 @@ fbq('track', 'PageView');
 
 <div id="loader" role="status" aria-label="Loading Azzi Studios">
   <div class="ll-line">
-    <span class="ll-top">azzi studios</span>
-    <span class="ll-bot"><span>Campaign Production</span><span>Visual Content</span><span>Visual Identity</span><span>Social Media Management</span></span>
+    <div class="ll-mark" aria-hidden="true">
+      <svg class="ll-up" viewBox="0 0 1000 1000" focusable="false"><polygon points="98.2,980 176.2,980 521.8,20 443.8,20" fill="#111"/></svg>
+      <svg class="ll-down" viewBox="0 0 1000 1000" focusable="false"><polygon points="478.2,980 556.2,980 901.8,20 823.8,20" fill="#111"/></svg>
+    </div>
   </div>
 </div>
 
