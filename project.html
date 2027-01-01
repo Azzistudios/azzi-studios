@@ -26,7 +26,7 @@
 <meta property="og:url" content="https://azzistudios.com/project" id="og-url">
 <meta property="og:title" content="Project — Azzi Studios" id="og-title">
 <meta property="og:description" content="A project by Azzi Studios — a Beirut-based creative studio producing campaigns, visual content, visual identity and social media for fashion, beauty, lifestyle and hospitality brands." id="og-description">
-<meta property="og:image" content="https://azzistudios.com/brand_assets/og-image.png" id="og-image">
+<meta property="og:image" content="https://azzistudios.com/brand_assets/og/azzi-studios.jpg" id="og-image">
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="Azzi Studios">
 
@@ -34,7 +34,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Project — Azzi Studios" id="twitter-title">
 <meta name="twitter:description" content="A project by Azzi Studios — a Beirut-based creative studio producing campaigns, visual content, visual identity and social media for fashion, beauty, lifestyle and hospitality brands." id="twitter-description">
-<meta name="twitter:image" content="https://azzistudios.com/brand_assets/og-image.png" id="twitter-image">
+<meta name="twitter:image" content="https://azzistudios.com/brand_assets/og/azzi-studios.jpg" id="twitter-image">
 
 <!-- Resource hints — open TCP/TLS to the font hosts before
      the first image asks for them. Saves ~100-300ms on the LCP. -->
@@ -1294,7 +1294,7 @@ const PROJECTS = {
 
   const footer = `
     <footer class="proj-footer">
-      <span class="proj-footer__copy">&copy; 2026 Azzi Studios — All rights reserved</span>
+      <span class="proj-footer__copy">&copy; 2027 Azzi Studios — All rights reserved</span>
       <span class="proj-footer__center">Creative Studio</span>
       <div class="proj-footer__right">
         <a href="https://www.linkedin.com/company/azzi-studios/" target="_blank" rel="noopener">LinkedIn</a>
@@ -1358,10 +1358,10 @@ const PROJECTS = {
   ld.textContent = JSON.stringify(ldjson, null, 2);
   document.head.appendChild(ld);
 
-  // ── Nav-center reads "CLIENT · TITLE" — replaces the
+  // ── Nav-center reads "CLIENT // TITLE" — replaces the
   //    "Creative Studio" label used on every other page. ──
   const navTitle  = document.getElementById('navTitle');
-  const fullTitle = `${p.client} · ${p.title}`;
+  const fullTitle = `${p.client} // ${p.title}`;
   if (navTitle) navTitle.textContent = fullTitle;
 
   // ── Info panel: centered, labelled rows (Project / Client /

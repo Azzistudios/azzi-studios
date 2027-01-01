@@ -1530,7 +1530,7 @@ const PROJECTS = {
 
   const footer = `
     <footer class="proj-footer">
-      <span class="proj-footer__copy">&copy; 2026 Azzi Studios — All rights reserved</span>
+      <span class="proj-footer__copy">&copy; 2027 Azzi Studios — All rights reserved</span>
       <span class="proj-footer__center">Creative Studio</span>
       <div class="proj-footer__right">
         <a href="https://www.linkedin.com/company/azzi-studios/" target="_blank" rel="noopener">LinkedIn</a>
@@ -1594,10 +1594,10 @@ const PROJECTS = {
   ld.textContent = JSON.stringify(ldjson, null, 2);
   if (typeof window.__PROJECT_ID__ !== 'string') document.head.appendChild(ld);
 
-  // ── Nav-center reads "CLIENT · TITLE" — replaces the
+  // ── Nav-center reads "CLIENT // TITLE" — replaces the
   //    "Creative Studio" label used on every other page. ──
   const navTitle  = document.getElementById('navTitle');
-  const fullTitle = `${p.client} · ${p.title}`;
+  const fullTitle = `${p.client} // ${p.title}`;
   if (navTitle) navTitle.textContent = fullTitle;
 
   // ── Info panel: centered, labelled rows (Project / Client /
