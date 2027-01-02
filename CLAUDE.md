@@ -152,6 +152,16 @@ pages as before, and reduced motion turns it off.
   `Brand Identity/Logos/Slashes/`: never redraw, thicken or tilt them.
 - The full name stays in the header. The design does not change with the mark.
 
+## The client logo line and the list view
+
+- Each logo is repeated six times in `.clients` (only the first carries a label): add a
+  new one to all six, in the same place, and lengthen `clientsScroll` by about 10 s so
+  the speed stays the same. Real logo files only, one colour, on a transparent ground.
+- Not in the line, Marc's decision, 2 Jan 2027: The Local Kitchen and Batroun.
+- No new client's logo goes up without that client's OK.
+- List view: a row with no picture of its own must show none, never the last project's.
+  YUNG's row uses its single pages, whole at 4:5; its double-page spreads stay out.
+
 ## The mosaic
 
 Marc, 29 Dec 2026, about cactusdigitale.com: "exactly the same room they have,

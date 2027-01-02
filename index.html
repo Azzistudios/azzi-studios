@@ -1194,7 +1194,7 @@ body.entered .archive-cell{opacity:1;transform:none}
   /* Vertical headroom so a logo scaled 1.2 on hover never clips
      against the strip's overflow:hidden. */
   padding:0.7rem 0;
-  animation:clientsScroll 114s linear infinite;
+  animation:clientsScroll 124s linear infinite;
   will-change:transform;
 }
 .clients__set{display:flex;align-items:center}
@@ -1221,6 +1221,7 @@ body.entered .archive-cell{opacity:1;transform:none}
 .clients__logo--eclec{height:24px;width:86px}
 .clients__logo--eirene{height:40px;width:76px}
 .clients__logo--blubay{height:40px;width:60px}
+.clients__logo--yung{height:20px;width:69px}
 @keyframes clientsScroll{to{transform:translateX(-50%)}}
 @media(max-width:600px){
   .clients{padding:3.5rem 0 3rem}
@@ -1235,6 +1236,7 @@ body.entered .archive-cell{opacity:1;transform:none}
   .clients__logo--eclec{height:19px;width:68px}
   .clients__logo--eirene{height:32px;width:61px}
   .clients__logo--blubay{height:32px;width:48px}
+  .clients__logo--yung{height:16px;width:55px}
 }
 @media(prefers-reduced-motion:reduce){
   .clients__track{animation:none}
@@ -1398,6 +1400,8 @@ body.entered .archive-cell{opacity:1;transform:none}
   box-shadow:0 24px 60px -24px rgba(0,0,0,0.4);
 }
 #list-preview.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+/* YUNG: its pages are 4:5 and never cropped. */
+#list-preview.whole{height:auto;aspect-ratio:4/5;object-fit:contain}
 /* Only used when a NEW image is still downloading — most swaps
    skip this entirely because the picture is already in cache. */
 #list-preview.swapping{opacity:0.55;filter:blur(1px)}
@@ -1769,6 +1773,7 @@ fbq('track', 'PageView');
       <div class="clients__track">
         <div class="clients__set">
           <span class="clients__logo clients__logo--ambiance" role="img" aria-label="Ambiance" style="--m:url('/brand_assets/clients/ambiance.png')"></span>
+          <span class="clients__logo clients__logo--yung" role="img" aria-label="YUNG" style="--m:url('/brand_assets/clients/yung.png')"></span>
           <span class="clients__logo clients__logo--roadster" role="img" aria-label="Roadster Diner" style="--m:url('/brand_assets/clients/roadster-diner.png')"></span>
           <span class="clients__logo clients__logo--asteri" role="img" aria-label="Asteri Beauty" style="--m:url('/brand_assets/clients/asteri-beauty.png')"></span>
           <span class="clients__logo clients__logo--eloria" role="img" aria-label="Eloria" style="--m:url('/brand_assets/clients/eloria.png')"></span>
@@ -1779,6 +1784,7 @@ fbq('track', 'PageView');
           <span class="clients__logo clients__logo--eirene" role="img" aria-label="Eiréné" style="--m:url('/brand_assets/clients/eirene.png')"></span>
           <span class="clients__logo clients__logo--blubay" role="img" aria-label="Blubay Batroun" style="--m:url('/brand_assets/clients/blubay.png')"></span>
           <span class="clients__logo clients__logo--ambiance" style="--m:url('/brand_assets/clients/ambiance.png')"></span>
+          <span class="clients__logo clients__logo--yung" style="--m:url('/brand_assets/clients/yung.png')"></span>
           <span class="clients__logo clients__logo--roadster" style="--m:url('/brand_assets/clients/roadster-diner.png')"></span>
           <span class="clients__logo clients__logo--asteri" style="--m:url('/brand_assets/clients/asteri-beauty.png')"></span>
           <span class="clients__logo clients__logo--eloria" style="--m:url('/brand_assets/clients/eloria.png')"></span>
@@ -1789,6 +1795,7 @@ fbq('track', 'PageView');
           <span class="clients__logo clients__logo--eirene" style="--m:url('/brand_assets/clients/eirene.png')"></span>
           <span class="clients__logo clients__logo--blubay" style="--m:url('/brand_assets/clients/blubay.png')"></span>
           <span class="clients__logo clients__logo--ambiance" style="--m:url('/brand_assets/clients/ambiance.png')"></span>
+          <span class="clients__logo clients__logo--yung" style="--m:url('/brand_assets/clients/yung.png')"></span>
           <span class="clients__logo clients__logo--roadster" style="--m:url('/brand_assets/clients/roadster-diner.png')"></span>
           <span class="clients__logo clients__logo--asteri" style="--m:url('/brand_assets/clients/asteri-beauty.png')"></span>
           <span class="clients__logo clients__logo--eloria" style="--m:url('/brand_assets/clients/eloria.png')"></span>
@@ -1801,6 +1808,7 @@ fbq('track', 'PageView');
         </div>
         <div class="clients__set" aria-hidden="true">
           <span class="clients__logo clients__logo--ambiance" style="--m:url('/brand_assets/clients/ambiance.png')"></span>
+          <span class="clients__logo clients__logo--yung" style="--m:url('/brand_assets/clients/yung.png')"></span>
           <span class="clients__logo clients__logo--roadster" style="--m:url('/brand_assets/clients/roadster-diner.png')"></span>
           <span class="clients__logo clients__logo--asteri" style="--m:url('/brand_assets/clients/asteri-beauty.png')"></span>
           <span class="clients__logo clients__logo--eloria" style="--m:url('/brand_assets/clients/eloria.png')"></span>
@@ -1811,6 +1819,7 @@ fbq('track', 'PageView');
           <span class="clients__logo clients__logo--eirene" style="--m:url('/brand_assets/clients/eirene.png')"></span>
           <span class="clients__logo clients__logo--blubay" style="--m:url('/brand_assets/clients/blubay.png')"></span>
           <span class="clients__logo clients__logo--ambiance" style="--m:url('/brand_assets/clients/ambiance.png')"></span>
+          <span class="clients__logo clients__logo--yung" style="--m:url('/brand_assets/clients/yung.png')"></span>
           <span class="clients__logo clients__logo--roadster" style="--m:url('/brand_assets/clients/roadster-diner.png')"></span>
           <span class="clients__logo clients__logo--asteri" style="--m:url('/brand_assets/clients/asteri-beauty.png')"></span>
           <span class="clients__logo clients__logo--eloria" style="--m:url('/brand_assets/clients/eloria.png')"></span>
@@ -1821,6 +1830,7 @@ fbq('track', 'PageView');
           <span class="clients__logo clients__logo--eirene" style="--m:url('/brand_assets/clients/eirene.png')"></span>
           <span class="clients__logo clients__logo--blubay" style="--m:url('/brand_assets/clients/blubay.png')"></span>
           <span class="clients__logo clients__logo--ambiance" style="--m:url('/brand_assets/clients/ambiance.png')"></span>
+          <span class="clients__logo clients__logo--yung" style="--m:url('/brand_assets/clients/yung.png')"></span>
           <span class="clients__logo clients__logo--roadster" style="--m:url('/brand_assets/clients/roadster-diner.png')"></span>
           <span class="clients__logo clients__logo--asteri" style="--m:url('/brand_assets/clients/asteri-beauty.png')"></span>
           <span class="clients__logo clients__logo--eloria" style="--m:url('/brand_assets/clients/eloria.png')"></span>
@@ -3380,17 +3390,23 @@ function buildRoom() {
     return m ? m[1] : null;
   }
   const map = {};
+  const whole = new Set();   // projects shown uncropped, at their own 4:5
   document.querySelectorAll('#gallery .gal-cell').forEach(a => {
     const id = projectIdFrom(a.getAttribute('href'));
     const img = a.querySelector('img');
     if (!id || !img) return;
-    // No hover preview for a --whole tile: the preview box crops.
-    if (a.classList.contains('gal-cell--whole')) return;
+    // The YUNG carousel is not in IMGS: use its own single pages. Its spreads
+    // are two halves side by side, so they stay out.
+    const pages = [...a.querySelectorAll('img.asteri-slide')]
+      .map(i => i.getAttribute('data-src') || i.getAttribute('src'))
+      .filter(u => /^images-hd\/yung-/.test(u || ''));
+    if (pages.length) { map[id] = pages; whole.add(id); return; }
     const src = img.getAttribute('src') || '';
     // Tiles now ship 440px thumbs/ srcs (full-size static srcs were
     // wasted preload bandwidth) — accept either prefix here.
-    const folderMatch = src.match(/^(?:images|thumbs)\/([^\/]+)\//);
+    const folderMatch = src.match(/^(?:images|thumbs|thumbs-xl)\/([^\/]+)\//);
     const imgs = folderMatch ? (byFolder[folderMatch[1]] || []) : [];
+    if (!imgs.length && !src) return;   // no picture is better than another project's
     map[id] = imgs.length ? imgs.map(lg) : [src];
   });
 
@@ -3441,11 +3457,11 @@ function buildRoom() {
   // images (most of them — we preloaded above) swap instantly with
   // no flash; uncached ones briefly soft-fade until ready.
   let token = 0;
-  function showSrc(src) {
+  function showSrc(src, id, fresh) {
     const my = ++token;
     const wasVisible = preview.classList.contains('show');
-    preview.classList.add('show');
     if (preview.getAttribute('src') === src) {
+      preview.classList.add('show');
       preview.classList.remove('swapping');
       return;
     }
@@ -3458,6 +3474,8 @@ function buildRoom() {
     const apply = () => {
       if (my !== token) return;   // a newer hover superseded us
       preview.src = src;
+      preview.classList.toggle('whole', whole.has(id));
+      preview.classList.add('show');
       preview.classList.remove('swapping');
       // Soft pulse on swaps while already visible — cached images
       // would otherwise hard-cut. First appearance keeps the CSS
@@ -3472,7 +3490,9 @@ function buildRoom() {
     if (probe.complete && probe.naturalWidth > 0) {
       apply();
     } else {
-      preview.classList.add('swapping');
+      // On a new row, never leave the last project's picture up while waiting.
+      if (fresh) preview.classList.remove('show');
+      else preview.classList.add('swapping');
       probe.addEventListener('load',  apply, { once: true });
       probe.addEventListener('error', () => { if (my === token) preview.classList.remove('swapping'); }, { once: true });
     }
@@ -3493,7 +3513,7 @@ function buildRoom() {
       if (!raf) raf = requestAnimationFrame(glide);
       const next = (cursor[id] || 0) % imgs.length;
       cursor[id] = next + 1;
-      showSrc(imgs[next]);
+      showSrc(imgs[next], id, true);
       lastId = id;
       // While the cursor rests on a row, keep slowly paging through
       // that project's pictures with the same soft swap.
@@ -3501,7 +3521,7 @@ function buildRoom() {
       row._cycle = setInterval(() => {
         const n = (cursor[id] || 0) % imgs.length;
         cursor[id] = n + 1;
-        showSrc(imgs[n]);
+        showSrc(imgs[n], id, false);
       }, 900);
     });
     row.addEventListener('mousemove', e => {
