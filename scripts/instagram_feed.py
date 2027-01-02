@@ -39,6 +39,7 @@ VERSION = "v27.0"
 WANT = 9          # tiles after the pinned ones
 MINIMUM = 6       # fewer than this and the page keeps what it has
 WIDTH = 720
+HIDDEN = {"DhnBpkLuZqD"}  # posts Marc keeps off the website; they stay on Instagram
 FIELDS = ("id,media_type,media_url,thumbnail_url,permalink,timestamp,caption,"
           "children{media_type,media_url,thumbnail_url}")
 
@@ -137,7 +138,7 @@ def refresh(token):
     posts = data.get("data")
     if not isinstance(posts, list):
         sys.exit("Instagram answered without a list of posts; nothing changed.")
-    skip = pinned_codes()
+    skip = pinned_codes() | HIDDEN
     os.makedirs(OUT_DIR, exist_ok=True)
     old = {}
     if os.path.exists(OUT_JSON):
